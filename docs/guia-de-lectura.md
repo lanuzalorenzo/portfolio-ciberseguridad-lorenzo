@@ -4,11 +4,11 @@
 >
 > **Qué vas a encontrar:** el orden recomendado, un glosario mínimo y el enlace al mapa de los doce módulos. La guía no sustituye a la documentación de cada módulo: la ordena.
 >
-> **Última revisión:** 2026-11-26. Ver [mantenimiento](#10-mantenimiento).
+> **Última revisión:** 2026-11-28. Ver [mantenimiento](#10-mantenimiento).
 
 ## 1. La idea en cinco líneas
 
-Este portfolio no es una colección de herramientas. Es un **modelo de defensa en profundidad** aplicado a dos cargas con papeles distintos: la aplicación principal **Comicteca**, que recibe los controles compartidos cuando ya están probados, y el banco de pruebas **EcommerceApi**, donde se estrena y se mide cada control. En Comicteca están validados los controles por defecto; la validación de tokens está en verde en local y CI, y el alta con la cuenta real sigue **Pendiente**.
+Este portfolio no es una colección de herramientas. Es un **modelo de defensa en profundidad** aplicado a dos cargas con papeles distintos: la aplicación principal **Comicteca**, que recibe los controles compartidos cuando ya están probados, y el banco de pruebas **EcommerceApi**, donde se estrena y se mide cada control. En Comicteca están validados los controles por defecto; la validación de tokens está en verde en local y CI, y el alta con la cuenta real sigue **Pendiente**. El cliente Android, previsto en .NET MAUI, consumirá la misma API y el mismo Entra ID y está en **Diseño**.
 
 - El banco de pruebas EcommerceApi recorre identidad, código, red, entrega, detección y respuesta; la aplicación principal Comicteca aplica los controles ya probados.
 - Cada módulo estudia una capa y declara qué está probado y qué no.
@@ -49,6 +49,8 @@ Cada módulo sigue el mismo patrón, con las piezas que tenga: hay módulos sin 
 |---|---|
 | **API** | Contrato entre sistemas: un conjunto de endpoints para leer o modificar datos. |
 | **Endpoint** | Una URL y un método HTTP (`GET /api/orders`, `POST /api/products`). |
+| **APK** | Paquete instalable de Android: el cliente se distribuirá por este medio, sin Google Play. |
+| **.NET MAUI** | Marco de .NET para aplicaciones multiplataforma; con él se escribirá el cliente Android. |
 | **Token** | Credencial que el cliente presenta para acceder a la API. |
 | **SLO** | Objetivo de nivel de servicio: la latencia o disponibilidad que se promete medir y comparar. |
 | **CVSS** | Sistema común de puntuación de vulnerabilidades; el vector y la puntuación resumen impacto y explotabilidad. |
@@ -157,7 +159,7 @@ Si puedes responderlas sin mirar, ya tienes el hilo. Si no, vuelve a la Ruta 1.
 
 ## 10. Mantenimiento
 
-- **Última revisión:** 2026-11-26.
+- **Última revisión:** 2026-11-28.
 - **Actualizar cuando:** cambie el estado de un módulo, se añada o retire una evidencia o un caso de estudio, cambie la estructura de módulos o enlaces, o se añada una ruta de lectura.
 - **No actualizar por:** cambios internos que no afecten a lo que el lector necesita para orientarse.
 - **Fuente única:** el mapa y los estados están en el README; esta guía es la referencia para leerlos, y la web y el perfil resumen y enlazan.
