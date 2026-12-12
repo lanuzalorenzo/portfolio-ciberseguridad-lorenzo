@@ -12,6 +12,7 @@ Se practica cerradura a cerradura: primero en local y sin coste; después, Azure
 - [Plan de ejecución](plan-ejecucion.md): fases, gates, costes y limpieza.
 - [Herramientas](herramientas.md): qué se usa en cada caso, por qué y qué alternativas se descartaron.
 - [VM de pruebas](vm-de-pruebas.md): importar Kali, cifrar el disco del perfil y dejar un snapshot base.
+- [Segmentación por VLAN](segmentacion-vlan.md): qué aísla, qué no y cómo se probaría con namespaces y un bridge 802.1Q en Linux; **Diseño**, sin switch gestionado ni despliegue.
 - [Índice de evidencias](evidencias/README.md): qué se ejecutó, cuándo y dónde está la prueba.
 - [Plantilla de runbook](../plantillas/runbook-template.md) y [de evidencia](../plantillas/evidencia-template.md).
 
