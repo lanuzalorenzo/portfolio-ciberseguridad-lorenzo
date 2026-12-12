@@ -34,7 +34,7 @@ Se practica cerradura a cerradura: primero en local y sin coste; después, Azure
 | Repositorio | Responsabilidad |
 |---|---|
 | `portfolio-ciberseguridad-lorenzo` | Arquitectura, runbooks, plantillas, evidencias y narrativa. |
-| `comicteca` | Aplicación principal: web, API y cliente Android previsto en .NET MAUI —en **Diseño**, sin APK probado en un móvil—; código, tests, Docker y CI donde se aplican los controles probados. |
+| `comicteca` | Aplicación principal: web, API y cliente Android en .NET MAUI —**Parcial**: núcleo y pruebas en Linux, APK firmado instalado y abierto en el emulador (Android 15) el 2026-11-28, faltan el login con la cuenta real y la prueba en un móvil físico—; código, tests, Docker y CI donde se aplican los controles probados. |
 | `lab-api-local-azure` | Banco de pruebas: código, tests, Dockerfile, CI e IaC donde se estrena cada control. |
 | `lab-ia-aprendizaje` | Laboratorio de IA independiente; no forma parte del laboratorio de seguridad. |
 
