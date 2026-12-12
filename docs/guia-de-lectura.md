@@ -4,11 +4,11 @@
 >
 > **Qué vas a encontrar:** el orden recomendado, un glosario mínimo y el enlace al mapa de los doce módulos. La guía no sustituye a la documentación de cada módulo: la ordena.
 >
-> **Última revisión:** 2026-11-28. Ver [mantenimiento](#10-mantenimiento).
+> **Última revisión:** 2026-12-12. Ver [mantenimiento](#10-mantenimiento).
 
 ## 1. La idea en cinco líneas
 
-Este portfolio no es una colección de herramientas. Es un **modelo de defensa en profundidad** aplicado a dos cargas con papeles distintos: la aplicación principal **Comicteca**, que recibe los controles compartidos cuando ya están probados, y el banco de pruebas **EcommerceApi**, donde se estrena y se mide cada control. En Comicteca están validados los controles por defecto; la validación de tokens está en verde en local y CI, y el alta con la cuenta real sigue **Pendiente**. El cliente Android, previsto en .NET MAUI, consumirá la misma API y el mismo Entra ID y está en **Diseño**.
+Este portfolio no es una colección de herramientas. Es un **modelo de defensa en profundidad** aplicado a dos cargas con papeles distintos: la aplicación principal **Comicteca**, que recibe los controles compartidos cuando ya están probados, y el banco de pruebas **EcommerceApi**, donde se estrena y se mide cada control. En Comicteca están validados los controles por defecto y la validación de tokens va en verde en local y CI; su despliegue —infraestructura y red— quedó **Validado** el 28 de noviembre de 2026 y la sesión con Entra ID se probó contra el tenant real el 29 de noviembre. Quedan en **Diseño** los avisos de novedades, y el cliente Android, escrito en .NET MAUI para consumir la misma API y el mismo Entra ID, está en **Parcial**.
 
 - El banco de pruebas EcommerceApi recorre identidad, código, red, entrega, detección y respuesta; la aplicación principal Comicteca aplica los controles ya probados.
 - Cada módulo estudia una capa y declara qué está probado y qué no.
@@ -21,7 +21,7 @@ Si solo lees una frase, que sea esta: **cada módulo es una capa de la misma API
 ## 2. Qué no es este portfolio
 
 - **No es un curso.** No enseña ciberseguridad desde cero; documenta trabajo técnico y su evidencia.
-- **No es producción.** Los laboratorios son locales o de diseño; no hay recursos Azure desplegados.
+- **No es producción.** Los laboratorios son locales o de diseño; no hay recursos Azure del laboratorio desplegados.
 - **No es un pentest de terceros.** Todo se limita a un laboratorio propio y a datos sintéticos.
 - **No está todo validado.** Hay módulos validados, parciales, en diseño y pendientes. La [tabla de estado](../README.md#módulos-y-estado) lo dice.
 - **No contiene secretos ni datos reales.** Los identificadores y credenciales están redactados.
@@ -50,7 +50,7 @@ Cada módulo sigue el mismo patrón, con las piezas que tenga: hay módulos sin 
 | **API** | Contrato entre sistemas: un conjunto de endpoints para leer o modificar datos. |
 | **Endpoint** | Una URL y un método HTTP (`GET /api/orders`, `POST /api/products`). |
 | **APK** | Paquete instalable de Android: el cliente se distribuirá por este medio, sin Google Play. |
-| **.NET MAUI** | Marco de .NET para aplicaciones multiplataforma; con él se escribirá el cliente Android. |
+| **.NET MAUI** | Marco de .NET para aplicaciones multiplataforma; con él se ha escrito el cliente Android. |
 | **Token** | Credencial que el cliente presenta para acceder a la API. |
 | **SLO** | Objetivo de nivel de servicio: la latencia o disponibilidad que se promete medir y comparar. |
 | **CVSS** | Sistema común de puntuación de vulnerabilidades; el vector y la puntuación resumen impacto y explotabilidad. |
@@ -134,7 +134,7 @@ El portfolio distingue explícitamente entre **Diseño**, **Runbook preparado**,
 - [Índice de evidencias](../laboratorio-final/evidencias/README.md): qué se ejecutó, cuándo y con qué resultado.
 - **Runbooks:** cada comando no ejecutado está marcado como tal; no se inventan salidas.
 - **Tests y CI:** en el repositorio [lab-api-local-azure](https://github.com/lanuzalorenzo/lab-api-local-azure).
-- **Bicep:** la infraestructura está validada estáticamente; no se presenta como desplegada.
+- **Bicep:** la infraestructura está validada estáticamente y el despliegue de Comicteca se ejecutó y quedó **Validado** el 28 de noviembre de 2026; lo que no se ha desplegado se marca como tal.
 - **Datos:** sintéticos, sin secretos ni identificadores reales.
 
 Si una afirmación no apunta a una evidencia, trátala como hipótesis o diseño.
@@ -159,7 +159,7 @@ Si puedes responderlas sin mirar, ya tienes el hilo. Si no, vuelve a la Ruta 1.
 
 ## 10. Mantenimiento
 
-- **Última revisión:** 2026-11-28.
+- **Última revisión:** 2026-12-12.
 - **Actualizar cuando:** cambie el estado de un módulo, se añada o retire una evidencia o un caso de estudio, cambie la estructura de módulos o enlaces, o se añada una ruta de lectura.
 - **No actualizar por:** cambios internos que no afecten a lo que el lector necesita para orientarse.
 - **Fuente única:** el mapa y los estados están en el README; esta guía es la referencia para leerlos, y la web y el perfil resumen y enlazan.
