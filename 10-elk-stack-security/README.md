@@ -17,6 +17,15 @@ Los eventos son sintéticos, fechados el 2026-10-20 y con usuarios e IPs de los 
 - [Ingestión y normalización con Logstash](practicas/01-ingestion-logstash/README.md) — *validado en local*; runbook y evidencia.
 - [Visualización, detección y análisis con Kibana](practicas/02-kibana-deteccion/README.md) — *validado en local*; seis consultas y dashboard.
 
+## Bitácora
+
+- [Vigil con alertas de muestra](bitacora/2026-12-12-vigil-triage.md) — *diseño*; arranque ejecutado, triaje no ejecutado por falta de modelo.
+- [Sandbox de AiSOC](bitacora/2026-12-12-aisoc-sandbox.md) — *diseño*; demo offline ejecutada, los 16 servicios no se montaron.
+- [Ejecución del laboratorio ELK](bitacora/2026-10-19-ejecucion-elk.md) — pila local, consultas y dashboard.
+- [Preparación del runbook ELK](bitacora/2026-10-19-preparacion-runbook-elk.md) — pasos y variables del runbook.
+- [Cierre del módulo 10](bitacora/2026-10-10-cierre-modulo-10.md) — cierre del módulo.
+- [Inicio del módulo 10](bitacora/2026-10-10-inicio-modulo-10.md) — inicio del módulo.
+
 ## Límites
 
 El clúster es single-node, Elasticsearch va sin TLS ni autenticación y no se han creado reglas ni alertas: el módulo demuestra ingesta, consulta y visualización, no la operación de un SIEM. Tampoco se ha probado el acceso desde otra máquina ni con datos reales. La evidencia completa está en [2026-10-19-10-elk-ingesta](../laboratorio-final/evidencias/2026-10-19-10-elk-ingesta/README.md).
