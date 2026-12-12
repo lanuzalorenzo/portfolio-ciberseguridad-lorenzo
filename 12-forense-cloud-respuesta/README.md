@@ -29,6 +29,11 @@ Este módulo cubre la investigación de incidentes en Azure desde la recolecció
 - [Línea temporal y consultas KQL](practicas/02-timeline-kql/README.md) — *KQL revisado, no ejecutado*
 - [Playbook de respuesta y tabletop](practicas/03-playbook-respuesta/README.md) — *tabletop ejecutado el 2026-10-22; variante con roles pendiente*
 
+## Documentación
+
+- [Documento fechado: nota de vigilancia sobre NemesIIS e IIS2Bleed (2026-12-12)](docs/2026-12-12-nemesiis-iis2bleed.md) — *diseño; mecanismo, alcance y consultas de detección propuestas, sin ejecutar*
+- [Informe técnico: modelo de evidencia y consultas KQL](docs/informe-tecnico.md) — *KQL revisado, no ejecutado*
+
 ## Principios
 
 1. **Preservar antes de tocar:** exportar y hashear la evidencia antes de contener.
