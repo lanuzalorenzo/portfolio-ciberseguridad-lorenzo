@@ -87,6 +87,7 @@ El orden de lectura, el glosario y los criterios de verificación están en la [
 | **Automatización de CI** | Acciones y workflows compartidos: enlaces, anclas y compilación .NET → [`core`](https://github.com/lanuzalorenzo/core) |
 | **Controles compartidos** | Paquetes NuGet con CORS, cabeceras, límite por IP, ProblemDetails y salud → [`shared-dotnet`](https://github.com/lanuzalorenzo/shared-dotnet) |
 | **Plantillas de repositorio** | Esqueletos `dotnet new` con la línea base, CI y los controles compartidos → [`plantillas-dotnet`](https://github.com/lanuzalorenzo/plantillas-dotnet) |
+| **Biblioteca técnica** | Apuntes propios y una práctica sobre patrones de diseño aplicados con código y pruebas → [`biblioteca-tecnica`](https://github.com/lanuzalorenzo/biblioteca-tecnica/tree/main/contenido/patrones) |
 | **Perfil** | Trayectoria y stack → [`lanuzalorenzo`](https://github.com/lanuzalorenzo) |
 | **Web** | Portfolio visual y contacto → [`lanuzalorenzo.github.io`](https://lanuzalorenzo.github.io) |
 
