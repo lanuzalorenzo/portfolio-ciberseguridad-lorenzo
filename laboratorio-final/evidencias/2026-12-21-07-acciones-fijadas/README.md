@@ -4,7 +4,7 @@
 >
 > **Tipo:** ejecución (ruta A)
 >
-> **Resultado:** Parcial (local): 14 referencias mutables corregidas y auditoría local sin hallazgos; primera ejecución en CI pendiente
+> **Resultado:** Validado (local y CI): 14 referencias mutables corregidas, auditoría sin hallazgos y paso en verde en el run 50852280641 (PR #106)
 >
 > **Runbook:** no aplica; es una auditoría y remediación de cadena de suministro.
 
@@ -17,7 +17,7 @@ Una acción de GitHub referenciada por etiqueta es como dejar la llave colgada d
 - **Fecha:** 2026-12-21.
 - **Responsable:** autor del repositorio.
 - **Entorno local:** Ubuntu 26.04.1 LTS, Python 3.14.4, Git 2.53.0 y .NET SDK 10.0.404.
-- **Repositorio:** [lab-api-local-azure](https://github.com/lanuzalorenzo/lab-api-local-azure), rama `feat/acciones-fijadas` sobre `5a6da2e`; cambios locales sin push ni ejecución de CI en el momento de la evidencia.
+- **Repositorio:** [lab-api-local-azure](https://github.com/lanuzalorenzo/lab-api-local-azure), rama `feat/acciones-fijadas` sobre `5a6da2e`; commit `f656e5f` en la [PR #106](https://github.com/lanuzalorenzo/lab-api-local-azure/pull/106), con ejecución de CI del 2026-12-21.
 - **Alcance:** referencias `uses:` de `.github/workflows/*.yml`. Las acciones de terceros deben usar un SHA completo de 40 hex; las propias `lanuzalorenzo/core` pueden usar etiqueta de versión y las rutas locales no salen del repositorio.
 - **Datos:** sin datos personales, credenciales ni secretos.
 
@@ -68,8 +68,11 @@ La salida resumida y las pruebas de los casos negativos están en [`comandos.md`
 | Ruta local `./../fuera` | Salida 1 | 1 hallazgo, salida 1 | Detección esperada |
 | Acción de otro repo bajo `lanuzalorenzo` | Salida 1 | 1 hallazgo, salida 1 | Detección esperada |
 | `run` con JSON que contiene `"uses"` | Salida 0 | 0 referencias, 0 hallazgos, salida 0 | PASS (control) |
+| Ejecución en CI (PR #106) | Siete checks obligatorios en verde | [run 50852280641](https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641): siete checks `pass`; log del job `build-and-test` con `Autopruebas: OK` y 0 hallazgos | PASS |
 
 Las pruebas negativas confirman que el detector falla cuando debe; no son un PASS de la auditoría. Las autopruebas internas del script se ejecutan en cada llamada y deben dar `Autopruebas: OK`.
+
+En GitHub Actions, el [run 50852280641](https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641) del 2026-12-21 ejecutó el paso nuevo en el job `build-and-test` sobre el commit `f656e5f`: registró `Autopruebas: OK` y `Resumen: 27 referencias, 19 por SHA, 8 propias por etiqueta, 0 locales, 0 hallazgos`. Los siete checks obligatorios de la [PR #106](https://github.com/lanuzalorenzo/lab-api-local-azure/pull/106) quedaron en verde, así como los workflows de imagen y emulador de Service Bus. Las salidas están en [`comandos.md`](comandos.md).
 
 ## 4. Artefactos
 
@@ -90,11 +93,11 @@ Las pruebas negativas confirman que el detector falla cuando debe; no son un PAS
 
 ## 7. Conclusiones
 
-La auditoría encontró 14 referencias mutables a acciones de terceros y las corrigió a commit fijo. El mismo script queda como paso del job de compilación, ya requerido por el ruleset, de modo que una etiqueta o rama mutable vuelve a tumbar la entrega sin añadir un octavo check. En local, el paso pasa con 0 hallazgos y las pruebas negativas devuelven 1 o 2 según el caso.
+La auditoría encontró 14 referencias mutables a acciones de terceros y las corrigió a commit fijo. El mismo script queda como paso del job de compilación, ya requerido por el ruleset, de modo que una etiqueta o rama mutable vuelve a tumbar la entrega sin añadir un octavo check. En local, el paso pasa con 0 hallazgos y las pruebas negativas devuelven 1 o 2 según el caso. En CI, el run [50852280641](https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641) lo ejecutó dentro de `build-and-test` y los siete checks obligatorios de la [PR #106](https://github.com/lanuzalorenzo/lab-api-local-azure/pull/106) quedaron en verde.
 
 ## 8. Limitaciones y lo no ejecutado
 
-- La primera ejecución del paso en GitHub Actions queda pendiente: la evidencia es local y el cambio no se ha publicado.
+- La PR #106 se fusionó con squash; la validación en CI cubre el run del paso en la PR ([50852280641](https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641)) y los runs de `main` tras la fusión (CI [50853189544](https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50853189544) e imagen [50853189534](https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50853189534)). No se ha ejecutado ningún despliegue.
 - La comprobación lee las líneas `uses:` (también con la clave entre comillas), los mapas de flujo y rechaza `uses` en bloque escalar o sin valor en línea; omite el contenido de `run` y de otros bloques escalares. No interpreta YAML completo ni verifica que el SHA exista o que corresponda a una etiqueta concreta.
 - Las acciones propias de `lanuzalorenzo/core` siguen por etiqueta de versión, conforme a la convención de la plataforma; el dueño de esa etiqueta controla su contenido.
 - Queda fuera la auditoría de imágenes base, secretos y dependencias NuGet, que ya cubren Trivy, Gitleaks y Dependabot.
