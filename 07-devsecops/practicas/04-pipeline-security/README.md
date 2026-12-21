@@ -1,6 +1,6 @@
 # 04 | Pipeline segura y validación de entregas
 
-> **Estado:** **Parcial** (2026-11-12). Permisos mínimos y gates validados en CI; falta OIDC con Azure y el despliegue, que no están activos.
+> **Estado:** **Parcial** (2026-12-21). Permisos mínimos y gates validados en CI; la auditoría de acciones fijadas a SHA está validada en local, pendiente de su primer run de CI; falta OIDC con Azure y el despliegue, que no están activos.
 >
 > **Referencias:** MCSB DS-1, DS-2, GS-2, IM-1.
 
@@ -42,3 +42,4 @@ Una pipeline con permisos de escritura sobre todo el repositorio es una credenci
 - [Workflow de la API](https://github.com/lanuzalorenzo/lab-api-local-azure/blob/main/.github/workflows/devsecops-ci.yml)
 - [Workflow de publicación de la imagen](https://github.com/lanuzalorenzo/lab-api-local-azure/blob/main/.github/workflows/container-publish.yml)
 - [Diseño OIDC con Azure](https://github.com/lanuzalorenzo/lab-api-local-azure/blob/main/infra/README.md)
+- [Evidencia: acciones fijadas a SHA (local)](../../../laboratorio-final/evidencias/2026-12-21-07-acciones-fijadas/README.md)
