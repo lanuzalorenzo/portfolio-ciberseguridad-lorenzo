@@ -72,7 +72,7 @@ La [plantilla de evidencia](../../plantillas/evidencia-template.md) fija los apa
 | 2026-11-22 | 11 — Hacking ético de APIs | Agente autónomo contra la API: BOLA en 5–14 s en las tres tandas y escritura sin rol en una, sin salida a Internet; del lado azul, el log da ruta y código pero no identidad | Validado en local (ataque); Parcial (detección, sin SIEM) | [Ver evidencia](2026-11-22-11-api-agente/README.md) |
 | 2026-11-26 | 08 — Seguridad de red en Azure | Red desplegada y API en Container Apps: VNet, NSG y subredes; `/health` 200 y 401 sin token | Validado en la capa gratuita el 2026-11-26 y retirado el 2026-11-28; capa de pago en Diseño | [Ver evidencia](2026-11-26-08-red-y-api/README.md) |
 | 2026-11-26 | 01 — OAuth 2.0, PKCE y JWT | 01 — PKCE manual con cliente público: autorización, canje, validación JWKS y dos pruebas negativas | Validado en local | [Ver evidencia](../../01-seguridad-azure/practicas/01-pkce-manual/evidencias/2026-11-26-01-pkce-manual/README.md) |
-| 2026-12-21 | 07 — DevSecOps | 04 — Pipeline segura · acciones de terceros fijadas a SHA | Parcial: 14 referencias mutables corregidas; auditoría local con 0 hallazgos; primera ejecución en CI pendiente | [Ver evidencia](2026-12-21-07-acciones-fijadas/README.md) |
+| 2026-12-21 | 07 — DevSecOps | 04 — Pipeline segura · acciones de terceros fijadas a SHA | Validado en local y en CI: 14 referencias mutables corregidas; auditoría con 0 hallazgos; run 50852280641 con los siete checks en verde | [Ver evidencia](2026-12-21-07-acciones-fijadas/README.md) |
 
 ## Evidencias documentales y verificables
 

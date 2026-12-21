@@ -129,7 +129,7 @@ hash_salida=1
 
 ## 4. Verificación del repositorio
 
-Los once comandos de la sección §Verificación de [`AGENTS.md` de `lab-api-local-azure`](https://github.com/lanuzalorenzo/lab-api-local-azure/blob/main/AGENTS.md) pasaron sobre el árbol de trabajo. Resumen de la salida (las cuatro llamadas a `bicep build` van agrupadas):
+Los once comandos de la sección §Verificación de [`AGENTS.md` de `lab-api-local-azure`](https://github.com/lanuzalorenzo/lab-api-local-azure/blob/56feec16c48b516cd890fa4e57b2dda47072be38/AGENTS.md) (versión de `main` con la PR #106) pasaron sobre el árbol de trabajo. Resumen de la salida (las cuatro llamadas a `bicep build` van agrupadas):
 
 ```text
 dotnet restore EcommerceApi.sln: correcto
@@ -146,4 +146,55 @@ gitleaks detect: 161 commits, no leaks found
 
 ```text
 /tmp/acciones-fixture/ y /tmp/acciones-report.md eliminados al cerrar la ejecución
+```
+
+## 6. Ejecución en CI
+
+El run [50852280641](https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641) del 2026-12-21 ejecutó el commit `f656e5f` de la [PR #106](https://github.com/lanuzalorenzo/lab-api-local-azure/pull/106):
+
+```bash
+gh run view 50852280641 --job 156952210641 --log | grep -E "Autopruebas|Resumen: 27"
+```
+
+```text
+Autopruebas: OK
+Resumen: 27 referencias, 19 por SHA, 8 propias por etiqueta, 0 locales, 0 hallazgos
+```
+
+```bash
+gh pr checks 106 --required
+```
+
+```text
+Compilación, formato y pruebas (.NET 10)	pass	1m6s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952210641
+Detección de secretos (historial completo)	pass	5s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952209977
+Hardening y escaneo de contenedor	pass	1m9s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156953020960
+Revisión de dependencias (solo PR)	pass	7s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952210778
+SAST (CodeQL)	pass	2m52s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952210571
+SCA (dependencias NuGet)	pass	1m2s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952210436
+Seguridad de infraestructura como código (Bicep)	pass	28s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952210652
+```
+
+La salida completa de la PR confirma además que los workflows de imagen y emulador de Service Bus también terminaron en verde:
+
+```bash
+gh pr checks 106
+```
+
+```text
+CodeQL	pass	4s	https://github.com/lanuzalorenzo/lab-api-local-azure/runs/156954152974
+Compilación, formato y pruebas (.NET 10)	pass	1m6s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952210641
+Composición del publicador contra el emulador	pass	1m43s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280495/job/156952210322
+Construir y publicar la imagen	pass	1m19s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280551/job/156952210187
+Detección de secretos (historial completo)	pass	5s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952209977
+Hardening y escaneo de contenedor	pass	1m9s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156953020960
+SCA (dependencias NuGet)	pass	1m2s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952210436
+Fusionar parches y mejoras menores	skipping	0	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280490/job/156952313277
+Publicar y consumir contra el emulador	pass	1m30s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280495/job/156952209733
+Revisión de dependencias (solo PR)	pass	7s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952210778
+SAST (CodeQL)	pass	2m52s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952210571
+Trivy	pass	2s	https://github.com/lanuzalorenzo/lab-api-local-azure/runs/156952460755
+Firmar y atestar el artefacto	skipping	0	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280551/job/156953181405
+SBOM CycloneDX del artefacto	skipping	0	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280551/job/156953179829
+Seguridad de infraestructura como código (Bicep)	pass	28s	https://github.com/lanuzalorenzo/lab-api-local-azure/actions/runs/50852280641/job/156952210652
 ```
