@@ -53,4 +53,4 @@ Reglas: un comando no ejecutado se marca como tal; cada evidencia lleva fecha, r
 
 ## Commits
 
-Formato: `type(scope): imperative summary in English`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. Scopes: código o módulo (`01-azure`, `02-identity`, …, `compliance`), `lab`, `repo`.
+Formato: `type(scope): imperative summary in English`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. Scopes: código o módulo (`01-azure`, `02-identity`, …, `compliance`), `lab`, `deps`, `repo`. Asunto imperativo, conciso y en inglés. El título de la PR y el commit de squash siguen el mismo formato; Dependabot se normaliza a `chore(deps): bump ...`.
