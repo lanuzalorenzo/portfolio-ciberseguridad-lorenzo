@@ -10,7 +10,7 @@ Entrada pública: `docs/guia-de-lectura.md`. Este archivo es el contrato de trab
 - **Resumen en inglés:** tras la apertura, un párrafo `**In English.**` que la traduce fielmente. No añade afirmaciones, cifras ni estados que el texto español no tenga, y no se traduce el resto del documento.
 - Estados: **Validado**, **Parcial**, **Runbook preparado**, **Diseño**, **Pendiente**. Un diseño o runbook sin ejecutar no es validación.
 - Distingue ejecutado, observado, recomendado y planificado. No inventes evidencias; un hallazgo no es un PASS.
-- Sin secretos, datos de terceros, IPs internas ni identificadores reales. Los datos profesionales propios van al perfil y al CV, no a este repositorio. Explica con una analogía antes del detalle técnico.
+- Sin secretos, datos de terceros, IPs internas ni identificadores reales. Los datos profesionales propios van al perfil y al CV, no a este repositorio. Sin rutas locales del equipo (prefijos de directorio personal o `~`) ni menciones o enlaces a repositorios privados en archivos nuevos, modificados o commits nuevos; la exposición histórica se documenta y se sanea en el árbol actual, sin reescribir para ocultar errores. Explica con una analogía antes del detalle técnico.
 - **Apertura llana:** el documento de más de 80 líneas abre con dos o tres frases que se entiendan sin ser del oficio —qué problema resuelve, con una comparación cotidiana— y después entra en el detalle. La analogía abre la puerta, no sustituye el rigor: si el lector técnico solo leyera ese párrafo, no debe salir con una idea falsa. Sin rótulos del tipo «En fácil» ni «Resumen».
 - **Jerga en su primera aparición:** el término se conserva y se aclara entre paréntesis en una frase. Si no cabe, no se aclara a medias: se añade al glosario de `docs/guia-de-lectura.md`, que es el único.
 - **La claridad no cambia lo que se afirma:** estados, cifras, comandos, tablas y evidencias se conservan; lo que suena seguro y no está probado se marca **Parcial** o **Pendiente**, no se reescribe para que suene mejor.
@@ -45,7 +45,7 @@ Responsabilidades: `README.md` (por qué, alcance, estado y enlaces), `runbook.m
 
 Contrato mínimo del runbook: prerrequisitos y permisos; variables y nombres; comandos copiables; resultado esperado; evidencia a capturar; prueba negativa o de control; limpieza y restauración; coste y tiempo; limitaciones y lo no ejecutado.
 
-Reglas: un comando no ejecutado se marca como tal; cada evidencia lleva fecha, runbook, entorno, resultado y enlaces; sin secretos, IPs internas, IDs reales ni datos personales. Un despliegue de laboratorio requiere autorización, suscripción de lab, presupuesto, grupo de recursos temporal, datos sintéticos y plan de limpieza.
+Reglas: un comando no ejecutado se marca como tal; cada evidencia lleva fecha, runbook, entorno, resultado y enlaces; sin secretos, IPs internas, IDs reales, datos personales, rutas locales del equipo ni menciones a repositorios privados; los comandos usan rutas relativas al clon o variables. Un despliegue de laboratorio requiere autorización, suscripción de lab, presupuesto, grupo de recursos temporal, datos sintéticos y plan de limpieza.
 
 ## Guía de lectura
 
