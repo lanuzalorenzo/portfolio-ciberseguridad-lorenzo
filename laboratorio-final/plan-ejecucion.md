@@ -1,6 +1,6 @@
 # Plan de ejecución
 
-> **Estado:** Parcial (2026-11-28). Fase 0 cerrada el 2026-10-22. Fase 1 ejecutada en la capa gratuita el 2026-11-26 y retirada al eliminar el grupo de recursos el 2026-11-28; la capa de pago sigue en Diseño. Evidencias de ejecución y documentales, con fecha y resultado, en el [índice](evidencias/README.md).
+> **Estado:** Parcial (2026-12-23). Fase 0 cerrada el 2026-10-22. Fase 1 ejecutada en la capa gratuita el 2026-11-26 y retirada al eliminar el grupo de recursos el 2026-11-28; la capa de pago sigue en Diseño. Evidencias de ejecución y documentales, con fecha y resultado, en el [índice](evidencias/README.md).
 
 ## Principios
 
@@ -132,4 +132,4 @@ Reglas:
 
 ## Próximo paso
 
-La capa gratuita de la Fase 1 se ejecutó el 2026-11-26 y su grupo se eliminó el 2026-11-28; falta decidir si se enciende la capa de pago. En local quedan la recolección técnica del módulo 12 y confirmar el arreglo de `libunwind` en Ubuntu.
+La capa gratuita de la Fase 1 se ejecutó el 2026-11-26 y su grupo se eliminó el 2026-11-28; falta decidir si se enciende la capa de pago. En local queda la recolección técnica del módulo 12; el arreglo de `libunwind` en Ubuntu depende de una actualización de la distribución (comprobado el 2026-12-23: `libunwind8` sigue en 1.8.3-0ubuntu1, sin candidato con la corrección de `libunwind/libunwind#993`), así que la alternativa vigente para el SDK empaquetado por Ubuntu/snap es la mitigación `-m:1`, validada con 0 fallos en 30 tandas.

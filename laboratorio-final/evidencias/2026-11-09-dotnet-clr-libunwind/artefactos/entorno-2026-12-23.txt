@@ -1,0 +1,87 @@
+== fecha ==
+2026-12-23
+
+== sistema ==
+Ubuntu 26.04.1 LTS
+Linux 7.0.0-44-generic
+
+== libunwind instalado ==
+libunwind8 1.8.3-0ubuntu1
+
+== apt policy libunwind8 ==
+libunwind8:
+  Instalados: 1.8.3-0ubuntu1
+  Candidato:  1.8.3-0ubuntu1
+  Tabla de versión:
+ *** 1.8.3-0ubuntu1 500
+        500 http://es.archive.ubuntu.com/ubuntu resolute/main amd64 Packages
+        100 /var/lib/dpkg/status
+
+== actualizaciones disponibles de libunwind ==
+sin actualizaciones de libunwind
+
+== entrada 1.8.3-0ubuntu1 del changelog Debian (primeras líneas) ==
+libunwind (1.8.3-0ubuntu1) resolute; urgency=medium
+
+  * Non-maintainer upload.
+  * New upstream bug fix release.
+  * Apply upstream patch to fix ftbfs with GCC 15. Closes: #1097282.
+
+== fichero de biblioteca ==
+-rw-r--r-- 1 root root 72008 nov 15  2025 /usr/lib/x86_64-linux-gnu/libunwind.so.8.2.0
+
+== dotnet por defecto (instalación oficial) ==
+comando: <ruta del perfil del usuario>/dotnet
+destino: <ruta del perfil del usuario>/.dotnet/dotnet
+10.0.404
+Microsoft.AspNetCore.App 10.0.15 [<ruta del perfil del usuario>/.dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.15 [<ruta del perfil del usuario>/.dotnet/shared/Microsoft.NETCore.App]
+
+== fichero libcoreclr comprobado (oficial) ==
+-rwxr-xr-x 1 usuario usuario 7115176 nov 23 16:28 <ruta del perfil del usuario>/.dotnet/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so
+
+== NEEDED del libcoreclr oficial (readelf -d) ==
+libgcc_s.so.1
+libpthread.so.0
+librt.so.1
+libdl.so.2
+libstdc++.so.6
+libm.so.6
+libc.so.6
+ld-linux-x86-64.so.2
+
+== ldd completo del libcoreclr oficial ==
+	linux-vdso.so.1 (0x…)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x…)
+	libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x…)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x…)
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x…)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x…)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x…)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x…)
+	/lib64/ld-linux-x86-64.so.2 (0x…)
+ldd | grep -i unwind: sin coincidencias (grep_unwind_exit=1)
+
+== snap dotnet-sdk-100 ==
+10.0.115
+revisión 42
+Microsoft.AspNetCore.App 10.0.15 [/snap/dotnet-sdk-100/42/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.15 [/snap/dotnet-sdk-100/42/usr/lib/dotnet/shared/Microsoft.NETCore.App]
+
+== fichero libcoreclr comprobado (snap) ==
+-rw-r--r-- 1 root root 7038624 nov  8 19:04 /snap/dotnet-sdk-100/current/usr/lib/dotnet/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so
+
+== NEEDED del libcoreclr del snap (readelf -d, entre otras) ==
+libunwind-x86_64.so.8
+libunwind.so.8
+
+== ldd completo del libcoreclr del snap ==
+	linux-vdso.so.1 (0x…)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x…)
+	libunwind-x86_64.so.8 => /usr/lib/x86_64-linux-gnu/libunwind-x86_64.so.8 (0x…)
+	libunwind.so.8 => /usr/lib/x86_64-linux-gnu/libunwind.so.8 (0x…)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x…)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x…)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x…)
+	/lib64/ld-linux-x86-64.so.2 (0x…)
+	liblzma.so.5 => /usr/lib/x86_64-linux-gnu/liblzma.so.5 (0x…)
