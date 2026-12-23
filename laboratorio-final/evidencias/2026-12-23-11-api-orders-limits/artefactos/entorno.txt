@@ -1,0 +1,5 @@
+Fecha UTC: 2026-12-23T17:30:29Z
+Sistema: Ubuntu 26.04.1 LTS
+.NET SDK: 10.0.404
+API: EcommerceApi (Release, entorno Testing, clave RSA efímera)
+Puerto local: 5085

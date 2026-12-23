@@ -1,0 +1,15 @@
+HTTP/1.1 413 Payload Too Large
+Connection: close
+Content-Type: application/problem+json
+Date: Wed, 23 Dec 2026 17:30:28 GMT
+Cache-Control: no-cache,no-store
+Expires: -1
+Pragma: no-cache
+Transfer-Encoding: chunked
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Permissions-Policy: geolocation=(), microphone=(), camera=()
+Cross-Origin-Resource-Policy: same-origin
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+

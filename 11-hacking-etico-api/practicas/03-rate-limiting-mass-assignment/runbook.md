@@ -2,7 +2,7 @@
 
 > **Estado:** Validado en local. Ejecutado el 2026-11-05 contra la imagen del commit `b9176b0`.
 >
-> **Última revisión:** 2026-11-05.
+> **Última revisión:** 2026-12-23.
 >
 > **Objetivo de la sesión:** comprobar que la API corta con `429` al superar las 120 peticiones por minuto y por IP, que vuelve a atender al reiniciarse la ventana, que la cuota no se esquiva cambiando cabeceras del cliente y que el umbral se sostiene con clientes concurrentes sin cola ni error.
 
@@ -18,12 +18,12 @@ Validar el control de consumo de recursos (OWASP API4) en su forma más básica:
 - Cambiar `X-Forwarded-For` no abra una cuota nueva: la clave es la IP de conexión.
 - Con clientes concurrentes, el número de aceptadas no cambie y el rechazo no añada espera.
 
-El límite de cuerpo de 16 KB no formaba parte de la sesión del 2026-11-05; se validó aparte el 2026-11-12, con [evidencia](../../../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md). El límite por usuario sigue fuera de alcance.
+El límite de cuerpo de 16 KB no formaba parte de la sesión del 2026-11-05; se validó aparte el 2026-11-12 en catálogo y el 2026-12-23 en pedidos, con [evidencia de catálogo](../../../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md) y [evidencia de pedidos](../../../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md). El límite por usuario sigue fuera de alcance.
 
 ## 2. Alcance
 
 - **Incluido:** `GET /health` (anónimo) en el contenedor local de `EcommerceApi`, middleware global de rate limiting, con carga secuencial y concurrente.
-- **Excluido:** endpoints autenticados, calibración del umbral contra un SLO, límite de cuerpo, APIM (pasarela de APIs), WAF (cortafuegos de aplicación), Azure y tokens de Entra ID.
+- **Excluido:** endpoints autenticados, calibración del umbral contra un SLO, límite de cuerpo (medido en sesiones separadas; ver §1 y §7), APIM (pasarela de APIs), WAF (cortafuegos de aplicación), Azure y tokens de Entra ID.
 - **Entorno:** local, Docker en el equipo de trabajo; sin recursos cloud.
 - **Datos:** ninguno. La prueba solo lee un endpoint de salud que no consulta la base.
 
@@ -204,7 +204,7 @@ Repetir el paso 8 con `RATE=50`, `VUS=50` y `MAXVUS=100`, guardando en `carga-50
 
 ## 7. Validación
 
-| Prueba | Método | Resultado esperado | Resultado observado (2026-11-05) |
+| Prueba | Método | Resultado esperado | Resultado observado |
 |---|---|---|---|
 | Cuota exacta | 130 peticiones en una ventana | 120 × `200` | 120 × `200` |
 | Corte | Petición 121 | `429` | `429`, y las 9 siguientes |
@@ -217,7 +217,7 @@ Repetir el paso 8 con `RATE=50`, `VUS=50` y `MAXVUS=100`, guardando en `carga-50
 | Estados inesperados | Recuento de no `200`/`429` | 0 | 0 de 3 523 |
 | Latencia con carga | p95 de `200` | Sin degradación apreciable | 1,58 ms a 10/s; 1,90 ms a 50/s |
 | Coste del rechazo | p95 de `429` | Inmediato, sin cola | 1,09 ms a 10/s; 1,07 ms a 50/s |
-| Límite de cuerpo 16 KB | `POST` con 16 384 y 17 408 bytes | `201` y `413` | Validado el 2026-11-12; [evidencia](../../../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md) |
+| Límite de cuerpo 16 KB | `POST /api/products` y `POST /api/orders` con 16 384 y 17 408 bytes | `201` y `413` | Validado en catálogo el 2026-11-12 ([evidencia](../../../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md)) y en pedidos el 2026-12-23 ([evidencia](../../../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md)); prueba automática con Kestrel en proceso |
 
 ## 8. Evidencia
 

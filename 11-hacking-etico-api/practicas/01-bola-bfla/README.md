@@ -9,7 +9,7 @@ Una API autenticada que devuelve pedidos por identificador puede estar diciendo 
 | A crea un pedido; B pide el mismo ID | PASS: `UserCannotReadAnotherUsersOrder` (`404`) |
 | B lista sus pedidos | PASS: solo ve los suyos (`CreateOrder_ReturnsOnlyOwnOrders`) |
 | A pide su propio pedido | PASS: `200` |
-| ID inexistente | No ejecutado: sin prueba específica |
+| ID inexistente | PASS: `GetOrderById_WithUnknownId_ReturnsNotFound` (`404`); [evidencia](../../../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md) |
 | BFLA | Validado en local: matriz exacta de scopes/roles por endpoint (`catalog.read`, `catalog.write`, `orders.read`, `orders.write`, `mcp.read`); `403` sin el permiso exacto y `200`/`201` con él, sin implicación entre permisos |
 
 La remediación fue asignar `Order.UserId` desde el claim, marcarlo `[JsonIgnore]`, filtrar el listado y devolver `404` cuando el pedido no pertenece al usuario. Para H-03, `POST /api/products` exige `catalog.write` y la matriz se extendió a todos los endpoints de negocio y `/mcp` con permisos exactos en `scp` o `roles`; la [evidencia de JWT RS256 y permisos](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md) recoge los `403` sin permiso, los `200`/`201` con permiso y el `401` ante tokens inválidos o con otro algoritmo. La [evidencia previa de rol](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) conserva la primera prueba de `catalog.write`.

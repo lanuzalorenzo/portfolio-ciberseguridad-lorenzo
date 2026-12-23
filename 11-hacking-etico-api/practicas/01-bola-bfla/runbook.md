@@ -109,7 +109,7 @@ grep -rn "Authorize\|Roles\|Admin" EcommerceApi/Controllers/
 | Lectura de pedido ajeno | A crea un pedido; B solicita el mismo `id` | `404` | PASS — `UserCannotReadAnotherUsersOrder` |
 | Listado de pedidos ajenos | B lista `/api/orders` | Solo pedidos de B | PASS — `CreateOrder_ReturnsOnlyOwnOrders` |
 | Lectura del pedido propio | A solicita su pedido | `200` | PASS — misma prueba, aserción `OK` |
-| Pedido inexistente | A solicita un `id` no creado | `404` | No ejecutado: no hay prueba específica |
+| Pedido inexistente | A solicita un `id` no creado | `404` | PASS — `GetOrderById_WithUnknownId_ReturnsNotFound`; [evidencia](../../../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md) |
 | BFLA | Revisión de controladores y pruebas de permisos | Matriz exacta por endpoint, sin implicación | Validado en local — [`JwtBearerTests`](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md); tenant real y CI pendientes |
 | Rol en escritura de catálogo | Token sin permiso y con `catalog.write` | `403` sin permiso; `201` con permiso | PASS — `JwtBearerTests` (emisor local) y `ProductsEndpointsTests` |
 | Resto de la matriz | Tokens con y sin `catalog.read`, `orders.read`, `orders.write`, `mcp.read` | `403` sin permiso exacto; `200`/`201` con él | PASS — `JwtBearerTests` con pipeline real de `JwtBearer` |
@@ -124,7 +124,7 @@ grep -rn "Authorize\|Roles\|Admin" EcommerceApi/Controllers/
 - [x] Resultado y limitaciones.
 - [x] Enlace a la entrada del índice.
 
-Evidencias registradas: [`2026-10-21-11-api-bola`](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md) (BOLA y estado inicial de H-03), [`2026-12-23-11-api-bfla-roles`](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) (rol en `POST /api/products`) y [`2026-12-23-11-api-jwt-rs256-scopes`](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md) (allowlist `RS256` y matriz completa de scopes/roles).
+Evidencias registradas: [`2026-10-21-11-api-bola`](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md) (BOLA y estado inicial de H-03), [`2026-12-23-11-api-bfla-roles`](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) (rol en `POST /api/products`), [`2026-12-23-11-api-jwt-rs256-scopes`](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md) (allowlist `RS256` y matriz completa de scopes/roles) y [`2026-12-23-11-api-orders-limits`](../../../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md) (pedido inexistente `404` y límite de cuerpo en pedidos).
 
 ## 9. Limpieza
 

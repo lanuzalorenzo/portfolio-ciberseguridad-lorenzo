@@ -10,7 +10,7 @@ El cliente no debería decidir el ID de un producto ni cuántas peticiones puede
 | DTO de pedido | `CreateOrderRequest` con `ProductIds` | Validado |
 | Validación | DataAnnotations y `[ApiController]` | Validado |
 | Rate limit | 120 req/min por IP | Validado ([runbook](runbook.md)) |
-| Límite de cuerpo | 16 KB en `POST /api/products` | Validado ([evidencia](../../../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md)); pedidos no medido |
+| Límite de cuerpo | 16 KB en `POST /api/products` y `POST /api/orders` | Validado en local ([catálogo](../../../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md) · [pedidos](../../../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md)) |
 
 | Prueba | Resultado |
 |---|---|
@@ -19,9 +19,10 @@ El cliente no debería decidir el ID de un producto ni cuántas peticiones puede
 | 130 peticiones en una ventana | PASS: 120 × `200` y `429` desde la 121 |
 | 10 y 50 peticiones/s durante 50 s | PASS: 119 `200`, resto `429`, sin `5xx` |
 | `X-Forwarded-For` inventada | PASS: sigue `429` |
-| Cuerpo mayor de 16 KB en `POST /api/products` | PASS: 201 a 16 KB exactos y 413 a 17 KB; `POST /api/orders` no se midió |
+| Cuerpo mayor de 16 KB en `POST /api/products` | PASS: 201 a 16 KB exactos y 413 a 17 KB, medido en local el 2026-11-12; prueba de atributo con `RequestLimitTests` |
+| Cuerpo mayor de 16 KB en `POST /api/orders` | PASS: 201 a 16 KB exactos y 413 a 17 KB, prueba con Kestrel en proceso (`RequestBodyLimitTests`) y ejecución local el 2026-12-23 |
 
-Evidencias: [secuencial](../../../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit/README.md), [carga](../../../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit-carga/README.md) y [límite de cuerpo](../../../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md).
+Evidencias: [secuencial](../../../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit/README.md), [carga](../../../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit-carga/README.md), [límite de cuerpo en catálogo](../../../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md) y [límite de cuerpo y pedido inexistente en pedidos](../../../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md).
 
 H-03 quedó mitigado en local el 2026-12-23: `POST /api/products` exige `catalog.write` (`403` sin permiso, `201` con permiso) y la matriz de scopes/roles cubre el resto de endpoints (`catalog.read`, `orders.read`, `orders.write`, `mcp.read`) con `403`/`200`/`201` ([evidencia de JWT y permisos](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md); primera prueba de rol en [esta evidencia](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md)). No es mass assignment, es BFLA; la validación con tenant real y CI de este lote siguen pendientes.
 
