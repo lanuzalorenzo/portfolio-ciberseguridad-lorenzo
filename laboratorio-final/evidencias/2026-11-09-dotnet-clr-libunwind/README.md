@@ -18,7 +18,7 @@ Un fallo intermitente es como una bombilla que parpadea solo cuando la tocas: si
 - **Responsable:** autor del repositorio.
 - **Entorno:** Ubuntu 26.04.1 LTS, kernel 7.0.0-38-generic, glibc 2.43; .NET SDK 10.0.114 y runtime 10.0.14 empaquetados por Ubuntu (snap `dotnet-sdk-100`, revisión 40); `libunwind8` 1.8.3-0ubuntu1 (biblioteca de desenrollado de pila).
 - **Objetivo:** una solución .NET local de varios proyectos. No se publica su nombre ni su ruta; la prueba no se ejecutó sobre EcommerceApi.
-- **Alcance:** reproducir la caída, descartar dos hipótesis, leer un minivolcado y medir una mitigación. No se instalan binarios oficiales ni se cambia la distribución.
+- **Alcance:** reproducir la caída, descartar dos hipótesis, leer un minivolcado y medir una mitigación. En la ejecución del 2026-11-09 no se instalaron binarios oficiales ni se cambió la distribución.
 - **Datos:** no se usan datos personales, credenciales ni recursos cloud.
 - **Autorización:** no aplica; todo local.
 - **Procedencia:** criterio del [módulo 07](../../../07-devsecops/README.md) sobre lo que la pipeline no detecta; este README es el informe y no hay runbook previo. Las cifras del registro original se citan como contexto y no se reejecutaron aquí.
@@ -86,6 +86,8 @@ Cifras del issue, no de esta ejecución:
 
 La comprobación local del enlace coincide con esa explicación: `ldd` sobre `libcoreclr.so` resuelve `libunwind-x86_64.so.8` y `libunwind.so.8` al sistema, y `libunwind8` instalado es 1.8.3-0ubuntu1. No se pudo confirmar que esa versión incluya el arreglo de `libunwind/libunwind#993`; el seguimiento de Ubuntu no estaba resuelto cuando se cerró el issue upstream.
 
+Comprobación del 2026-12-23: `libunwind8` sigue en `1.8.3-0ubuntu1`, que es a la vez la versión instalada y el único candidato de `apt-cache policy`; `apt list --upgradable` no ofrece ninguna actualización de `libunwind`. El paquete instalado corresponde a la versión del 2025-11-15 (entrada de `1.8.3-0ubuntu1` del changelog Debian y fecha del fichero) y, según el enlace upstream del PR `libunwind/libunwind#993`, este se fusionó el 2026-04-24, posterior a esa versión; la entrada de `1.8.3-0ubuntu1` del changelog no menciona el arreglo. El entorno por defecto también cambió: el `dotnet` del PATH es ahora la instalación oficial de Microsoft (SDK 10.0.404, runtime 10.0.15); su `libcoreclr.so` existe, `readelf -d` no declara `libunwind` entre sus dependencias y el `ldd` completo no la enlaza. El snap `dotnet-sdk-100` 10.0.115, también instalado, sí enlaza `libunwind-x86_64.so.8` y `libunwind.so.8` del sistema. No se reejecutó la solución original con ninguno de los dos, así que no hay una cifra local nueva de fallos. Detalle en [`artefactos/entorno-2026-12-23.txt`](artefactos/entorno-2026-12-23.txt).
+
 ## 7. Mitigación medida
 
 | Configuración | Tandas | Fallos del CLR | Origen |
@@ -99,6 +101,8 @@ Las filas marcadas como registro original son mediciones previas del mismo entor
 
 `-m:1` fuerza un solo nodo en proceso y evita la ruta de nodos fuera de proceso. Es una mitigación, no un parche: no corrige la `libunwind` del sistema ni cambia el runtime. Su coste en esta solución fue despreciable; no se midió un impacto de rendimiento con una carga mayor.
 
+Comprobado el 2026-12-23 que Ubuntu no ofrece aún una versión de `libunwind8` con el arreglo, la mitigación con `-m:1` queda como alternativa vigente en este entorno, con los 0 fallos en 30 tandas ya medidos: 0 de 10 en esta evidencia y 0 de 20 en el registro original. No se reejecutó la medición ese día; las cifras son las ya registradas.
+
 ## 8. Validación
 
 | Prueba | Resultado esperado | Resultado observado | Veredicto |
@@ -110,12 +114,14 @@ Las filas marcadas como registro original son mediciones previas del mismo entor
 | Observar la ruta de nodos | hilos en `StartNewNode` | 4 y 5 hilos en los dos volcados | PASS como observación, no como prueba causal |
 | Medir la mitigación | 0 fallos con `-m:1` | 0 de 10 hoy y 0 de 20 en el registro original | PASS |
 | Probar binarios oficiales en local | 0 fallos | no ejecutado; solo se cita la cifra upstream | **No ejecutada** |
-| Confirmar el arreglo en Ubuntu | `libunwind` actualizada y 0 fallos | no ejecutado | **Pendiente** |
+| Confirmar el arreglo en Ubuntu | `libunwind` actualizada y 0 fallos | comprobado el 2026-12-23: `libunwind8` sigue en 1.8.3-0ubuntu1, sin candidato con el arreglo | **Pendiente** (depende de Ubuntu); mitigación documentada como alternativa |
+| Documentar la mitigación como alternativa | 0 fallos con `-m:1` mientras no haya actualización | 0 de 10 y 0 de 20 ya medidos; sin actualización de `libunwind8` el 2026-12-23 | PASS |
 
 ## 9. Artefactos
 
 - [`comandos.md`](comandos.md): comandos ejecutados y salida saneada.
 - [`artefactos/entorno.txt`](artefactos/entorno.txt): sistema, SDK, runtime, `libunwind` y enlace de `libcoreclr.so`.
+- [`artefactos/entorno-2026-12-23.txt`](artefactos/entorno-2026-12-23.txt): comprobación posterior de `libunwind8`, actualizaciones disponibles y binarios de .NET instalados.
 - [`artefactos/verificacion.txt`](artefactos/verificacion.txt): diez tandas con paralelismo por defecto.
 - [`artefactos/verificacion-m1.txt`](artefactos/verificacion-m1.txt): diez tandas con `-m:1`.
 - [`artefactos/dump-1055.txt`](artefactos/dump-1055.txt) y [`artefactos/dump-1030.txt`](artefactos/dump-1030.txt): extractos de `setthread`, `pe` y `clrstack -all`.
@@ -132,14 +138,15 @@ Los minivolcados originales no se publican por tamaño (unos 227 MiB, 238 MB, ca
 - **Coste cloud:** 0 €. No se crearon recursos, contenedores ni servicios.
 - **Ejecución:** las dos verificaciones tardaron 48 s y 43 s; la lectura de los volcados y la comprobación del enlace, menos de 10 min.
 - **Sesión completa (estimación):** 2–3 h con preparación, saneado, redacción y revisión.
-- **Limpieza:** no se modificó el entorno ni se instalaron binarios. Los minivolcados quedaron fuera del repositorio; aquí solo se conservan los extractos saneados.
+- **Limpieza:** en la ejecución del 2026-11-09 no se modificó el entorno ni se instalaron binarios. Los minivolcados quedaron fuera del repositorio; aquí solo se conservan los extractos saneados.
 
 ## 11. Límites y lo no ejecutado
 
 - Una máquina, una distribución y una solución. La muestra es pequeña y la tasa varía: 4 de 10 en las verificaciones previas y 2 de 10 hoy.
 - El hilo que aborta no deja pila gestionada. La ruta de nodos se observa en otros hilos; la atribución causal viene del issue upstream y de la desaparición con `-m:1`.
-- No se instalaron los binarios oficiales de Microsoft en local. La comparación 0/200 frente a 8/25 es del issue, no de esta ejecución.
-- No se actualizó `libunwind` ni se comprobó el arreglo en Ubuntu; el seguimiento de la distribución no estaba resuelto cuando se cerró `dotnet/runtime#130577`.
+- En la ejecución del 2026-11-09 no se instalaron los binarios oficiales de Microsoft en local. La comparación 0/200 frente a 8/25 es del issue, no de esta ejecución. La instalación oficial que aparece en la comprobación del 2026-12-23 es posterior.
+- No se actualizó `libunwind` ni se comprobó el arreglo en Ubuntu; el seguimiento de la distribución no estaba resuelto cuando se cerró `dotnet/runtime#130577`. El 2026-12-23 se comprobó que `libunwind8` sigue en 1.8.3-0ubuntu1, sin candidato de actualización en Ubuntu y anterior al PR `libunwind/libunwind#993`; la mitigación `-m:1` es la alternativa vigente.
+- El `dotnet` oficial de Microsoft 10.0.404/10.0.15 instalado después no enlaza `libunwind` del sistema, pero no se reejecutó con él la solución original; la cifra 0/200 sigue siendo del issue upstream.
 - No es un caso de forense cloud ni una práctica del módulo 12; no se toca ese módulo.
 - No se midió rendimiento con `-m:1` bajo carga. La mitigación se valida por ausencia de fallos, no por coste.
 - No se prueba que otras soluciones o distribuciones se comporten igual.

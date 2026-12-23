@@ -93,7 +93,7 @@ La [plantilla de evidencia](../../plantillas/evidencia-template.md) fija los apa
 - Módulo 11: ejecutar DAST activo y autenticado cuando exista tenant.
 - Módulo 11: probar una regla de detección con identidad y propiedad del dato (KQL/SIEM) sobre los logs del agente; hoy la detección es `grep` y queda en parcial.
 - Módulo 12: ejecutar la variante de laboratorio del tabletop y la recolección técnica con datos sintéticos.
-- Workload: confirmar el arreglo de `libunwind` en Ubuntu con una versión que incluya la corrección de `libunwind/libunwind#993`.
+- Workload: el arreglo de `libunwind` en Ubuntu depende de una actualización de la distribución; comprobado el 2026-12-23, `libunwind8` sigue en 1.8.3-0ubuntu1 sin candidato con la corrección de `libunwind/libunwind#993`. La alternativa vigente para el SDK empaquetado por Ubuntu/snap es la mitigación `-m:1`, validada con 0 fallos en 30 tandas.
 
 ## Plantilla
 

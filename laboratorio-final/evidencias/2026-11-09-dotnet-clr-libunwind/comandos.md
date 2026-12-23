@@ -142,6 +142,106 @@ HResult: 80131506
 
 En el volcado de las 10:30 se fijó el hilo 19 (`0x5AB6`) y la firma fue la misma. `clrstack -all` devolvió cuatro hilos en `StartNewNode` en el primero y cinco en el segundo.
 
-## 5. Limpieza
+## 5. Comprobación de `libunwind` y binarios de .NET (2026-12-23)
+
+```bash
+date -I
+dpkg-query -W -f='${Package} ${Version}\n' 'libunwind*'
+apt-cache policy libunwind8
+apt list --upgradable 2>/dev/null | grep -i unwind || echo "sin actualizaciones de libunwind"
+zcat /usr/share/doc/libunwind8/changelog.Debian.gz | head -8
+ls -l /usr/lib/x86_64-linux-gnu/libunwind.so.8*
+
+command -v dotnet
+readlink -f "$(command -v dotnet)"
+dotnet --version
+dotnet --list-runtimes
+DOTNET_ROOT="$(dirname "$(readlink -f "$(command -v dotnet)")")"
+ls -l "$DOTNET_ROOT/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so"
+readelf -d "$DOTNET_ROOT/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so" | grep NEEDED
+ldd "$DOTNET_ROOT/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so"
+ldd "$DOTNET_ROOT/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so" | grep -i unwind; echo "grep_unwind_exit=$?"
+
+ls -l /snap/dotnet-sdk-100/current/usr/lib/dotnet/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so
+/snap/dotnet-sdk-100/current/usr/bin/dotnet --version
+/snap/dotnet-sdk-100/current/usr/bin/dotnet --list-runtimes
+readelf -d /snap/dotnet-sdk-100/current/usr/lib/dotnet/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so | grep NEEDED
+ldd /snap/dotnet-sdk-100/current/usr/lib/dotnet/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so
+```
+
+Salida saneada:
+
+```text
+2026-12-23
+libunwind8 1.8.3-0ubuntu1
+
+libunwind8:
+  Instalados: 1.8.3-0ubuntu1
+  Candidato:  1.8.3-0ubuntu1
+
+sin actualizaciones de libunwind
+
+libunwind (1.8.3-0ubuntu1) resolute; urgency=medium
+
+  * Non-maintainer upload.
+  * New upstream bug fix release.
+  * Apply upstream patch to fix ftbfs with GCC 15. Closes: #1097282.
+
+-rw-r--r-- 1 root root 72008 nov 15  2025 /usr/lib/x86_64-linux-gnu/libunwind.so.8.2.0
+
+<ruta del perfil del usuario>/dotnet
+<ruta del perfil del usuario>/.dotnet/dotnet
+10.0.404
+Microsoft.AspNetCore.App 10.0.15 [<ruta del perfil del usuario>/.dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.15 [<ruta del perfil del usuario>/.dotnet/shared/Microsoft.NETCore.App]
+
+-rwxr-xr-x 1 usuario usuario 7115176 nov 23 16:28 <ruta del perfil del usuario>/.dotnet/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so
+
+NEEDED:
+  libgcc_s.so.1
+  libpthread.so.0
+  librt.so.1
+  libdl.so.2
+  libstdc++.so.6
+  libm.so.6
+  libc.so.6
+  ld-linux-x86-64.so.2
+
+ldd (completo, 9 líneas):
+	linux-vdso.so.1 (0x…)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x…)
+	libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x…)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x…)
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x…)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x…)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x…)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x…)
+	/lib64/ld-linux-x86-64.so.2 (0x…)
+grep_unwind_exit=1
+
+-rw-r--r-- 1 root root 7038624 nov  8 19:04 /snap/dotnet-sdk-100/current/usr/lib/dotnet/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so
+10.0.115
+Microsoft.AspNetCore.App 10.0.15 [/snap/dotnet-sdk-100/42/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.15 [/snap/dotnet-sdk-100/42/usr/lib/dotnet/shared/Microsoft.NETCore.App]
+
+NEEDED (entre otras):
+  libunwind-x86_64.so.8
+  libunwind.so.8
+
+ldd (completo, 9 líneas):
+	linux-vdso.so.1 (0x…)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x…)
+	libunwind-x86_64.so.8 => /usr/lib/x86_64-linux-gnu/libunwind-x86_64.so.8 (0x…)
+	libunwind.so.8 => /usr/lib/x86_64-linux-gnu/libunwind.so.8 (0x…)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x…)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x…)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x…)
+	/lib64/ld-linux-x86-64.so.2 (0x…)
+	liblzma.so.5 => /usr/lib/x86_64-linux-gnu/liblzma.so.5 (0x…)
+```
+
+La primera comprobación es sobre el `dotnet` oficial que está en el PATH (SDK 10.0.404, runtime 10.0.15); la segunda, sobre el runtime del snap `dotnet-sdk-100` 10.0.115. En ambos casos se comprueba que el fichero existe, se listan sus `NEEDED` con `readelf -d` y se muestra el `ldd` completo. El detalle está en [`artefactos/entorno-2026-12-23.txt`](artefactos/entorno-2026-12-23.txt).
+
+## 6. Limpieza
 
 No se crearon recursos cloud ni contenedores. Los volcados y las transcripciones se guardaron fuera del repositorio; el repositorio solo conserva los extractos saneados.
