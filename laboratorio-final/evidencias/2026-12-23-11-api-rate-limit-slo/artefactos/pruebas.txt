@@ -1,0 +1,51 @@
+# Salida redactada de las pruebas locales (2026-12-23)
+# Ejecutado en el árbol de trabajo de lab-api-local-azure con los cambios de rate limit.
+
+## Prueba dirigida
+$ dotnet test tests/EcommerceApi.Tests/EcommerceApi.Tests.csproj --filter "FullyQualifiedName~RateLimitTests" --nologo -v minimal
+Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  EcommerceApi.Contracts -> <ruta-local>
+  EcommerceApi.Domain -> <ruta-local>
+  EcommerceApi.Application -> <ruta-local>
+  EcommerceApi.Infrastructure -> <ruta-local>
+  EcommerceApi -> <ruta-local>
+  EcommerceApi.Tests -> <ruta-local>
+Serie de pruebas para <ruta-local> (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:     1, Omitido:     0, Total:     1, Duración: 299 ms - EcommerceApi.Tests.dll (net10.0)
+
+## Suite completa
+$ dotnet test --nologo -v minimal
+Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  EcommerceApi.Domain -> <ruta-local>
+  EcommerceApi.Contracts -> <ruta-local>
+  EcommerceApi.Application -> <ruta-local>
+  EcommerceApi.Infrastructure -> <ruta-local>
+  EcommerceApi.UnitTests -> <ruta-local>
+Serie de pruebas para <ruta-local> (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  EcommerceApi.Infrastructure.Tests -> <ruta-local>
+Serie de pruebas para <ruta-local> (.NETCoreApp,Version=v10.0)
+  EcommerceApi -> <ruta-local>
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  EcommerceApi.Tests -> <ruta-local>
+  EcommerceApi.Architecture.Tests -> <ruta-local>
+Serie de pruebas para <ruta-local> (.NETCoreApp,Version=v10.0)
+Serie de pruebas para <ruta-local> (.NETCoreApp,Version=v10.0)
+
+Correctas! - Con error:     0, Superado:    53, Omitido:     0, Total:    53, Duración: 101 ms - EcommerceApi.UnitTests.dll (net10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:     7, Omitido:     0, Total:     7, Duración: 28 ms - EcommerceApi.Architecture.Tests.dll (net10.0)
+
+Correctas! - Con error:     0, Superado:    13, Omitido:     0, Total:    13, Duración: 2 s - EcommerceApi.Infrastructure.Tests.dll (net10.0)
+
+Correctas! - Con error:     0, Superado:    78, Omitido:     0, Total:    78, Duración: 7 s - EcommerceApi.Tests.dll (net10.0)
+
+## Formato
+$ dotnet format --verify-no-changes
+rc=0
