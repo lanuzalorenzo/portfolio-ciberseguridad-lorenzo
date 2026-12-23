@@ -14,7 +14,7 @@ Todas las pruebas se ejecutan contra `lab-api-local-azure`, un laboratorio propi
 | JWT y claims | Allowlist `RS256`, firma, `iss`, `aud`, `exp` y matriz de permisos validados en local en el pipeline real de `JwtBearer`; token real de Entra ID y CI de este lote pendientes | [02](practicas/02-jwt-claims/README.md) |
 | Mass assignment y entrada | Validado localmente | [03](practicas/03-rate-limiting-mass-assignment/README.md) |
 | Consumo | Rate limit validado (secuencial y concurrente); límite de 16 KB validado (201 a 16 KB exactos, 413 a 17 KB) | [03](practicas/03-rate-limiting-mass-assignment/README.md) |
-| DAST (análisis dinámico) sin autenticar | Parcial: 0 FAIL y 0 WARN, 62 PASS; endpoints tras JWT sin cubrir | [Evidencia](../laboratorio-final/evidencias/2026-11-08-11-api-dast/README.md) |
+| DAST (análisis dinámico) autenticado | Validado en local (baseline ZAP con contrato OpenAPI): 0 FAIL y 0 WARN, 1 INFO justificado (`text/event-stream`), 9/9 operaciones con `2xx` y matriz de autorización 25/25; escaneo activo, tenant real/JWKS y CI pendientes | [Evidencia](../laboratorio-final/evidencias/2026-12-23-11-api-dast-autenticado/README.md) |
 | Inclusión de ficheros en PHP | Validado localmente en un laboratorio aparte | [Lab](lab/upload-progress-include/README.md) |
 | Agente autónomo contra la API | Validado localmente: BOLA en 5–14 s en las tres tandas; escritura sin rol en una. Detección parcial: el log no lleva identidad | [Evidencia](../laboratorio-final/evidencias/2026-11-22-11-api-agente/README.md) |
 | Informe | Documentado | [04](practicas/04-informe-final/README.md) |
@@ -25,7 +25,7 @@ El [laboratorio de inclusión de ficheros](lab/upload-progress-include/README.md
 
 ## Límites
 
-Las pruebas usan emisores locales de `LL.Security` (RSA para `RS256` y simétrico para el `HS256` rechazado) y el esquema de test, no tokens reales de Entra ID ni JWKS; el lote de allowlist y matriz está sin commitear y pendiente de CI. No hay despliegue con APIM ni WAF; y el rate limit se probó con ráfagas secuenciales y concurrentes, sin calibrar contra un SLO. El módulo demuestra el ciclo hallazgo-remediación-regresión en local, no un pentest de producción.
+Las pruebas usan emisores locales de `LL.Security` (RSA para `RS256` y simétrico para el `HS256` rechazado) y el esquema de test, no tokens reales de Entra ID ni JWKS; el lote de allowlist y matriz está sin commitear y pendiente de CI. El DAST autenticado es un baseline ZAP con contrato OpenAPI y tokens `RS256` sintéticos en `Testing`; queda como antecedente el [baseline anónimo](../laboratorio-final/evidencias/2026-11-08-11-api-dast/README.md), y el escaneo activo, el tenant real y el CI del lote siguen pendientes. No hay despliegue con APIM ni WAF; y el rate limit se probó con ráfagas secuenciales y concurrentes, sin calibrar contra un SLO. El módulo demuestra el ciclo hallazgo-remediación-regresión en local, no un pentest de producción.
 
 ---
 

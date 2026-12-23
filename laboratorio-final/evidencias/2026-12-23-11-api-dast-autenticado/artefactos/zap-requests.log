@@ -1,0 +1,18 @@
+Request starting HTTP/1.1 GET http://localhost:5080/health - - 0
+Request finished HTTP/1.1 GET http://localhost:5080/health - 200 - text/plain 1.1085ms
+Request starting HTTP/1.1 GET http://localhost:5080/api/products - - 0
+Request finished HTTP/1.1 GET http://localhost:5080/api/products - 200 - application/json;+charset=utf-8 2.2704ms
+Request starting HTTP/1.1 POST http://localhost:5080/api/products - application/json 45
+Request finished HTTP/1.1 POST http://localhost:5080/api/products - 201 - application/json;+charset=utf-8 2.3064ms
+Request starting HTTP/1.1 GET http://localhost:5080/api/products/1 - - 0
+Request finished HTTP/1.1 GET http://localhost:5080/api/products/1 - 200 - application/json;+charset=utf-8 0.9240ms
+Request starting HTTP/1.1 GET http://localhost:5080/api/orders - - 0
+Request finished HTTP/1.1 GET http://localhost:5080/api/orders - 200 - application/json;+charset=utf-8 1.9966ms
+Request starting HTTP/1.1 POST http://localhost:5080/api/orders - application/json 18
+Request finished HTTP/1.1 POST http://localhost:5080/api/orders - 201 - application/json;+charset=utf-8 2.2755ms
+Request starting HTTP/1.1 GET http://localhost:5080/api/orders/1 - - 0
+Request finished HTTP/1.1 GET http://localhost:5080/api/orders/1 - 200 - application/json;+charset=utf-8 1.2916ms
+Request starting HTTP/1.1 GET http://localhost:5080/api/pedidos/1/eventos - - 0
+Request starting HTTP/1.1 POST http://localhost:5080/mcp - application/json 58
+Request finished HTTP/1.1 POST http://localhost:5080/mcp - 200 - text/event-stream 1.5807ms
+Request finished HTTP/1.1 GET http://localhost:5080/api/pedidos/1/eventos - 200 - text/event-stream 2522.8530ms

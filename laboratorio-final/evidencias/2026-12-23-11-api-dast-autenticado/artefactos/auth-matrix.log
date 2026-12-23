@@ -1,0 +1,26 @@
+PASS 401 GET /api/products sin token: esperado 401, observado 401
+PASS 403 GET /api/products sin permiso requerido: esperado 403, observado 403
+PASS 401 POST /api/products sin token: esperado 401, observado 401
+PASS 403 POST /api/products sin permiso requerido: esperado 403, observado 403
+PASS 401 GET /api/products/1 sin token: esperado 401, observado 401
+PASS 403 GET /api/products/1 sin permiso requerido: esperado 403, observado 403
+PASS 401 GET /api/orders sin token: esperado 401, observado 401
+PASS 403 GET /api/orders sin permiso requerido: esperado 403, observado 403
+PASS 401 POST /api/orders sin token: esperado 401, observado 401
+PASS 403 POST /api/orders sin permiso requerido: esperado 403, observado 403
+PASS 401 GET /api/orders/1 sin token: esperado 401, observado 401
+PASS 403 GET /api/orders/1 sin permiso requerido: esperado 403, observado 403
+PASS 401 GET /api/pedidos/1/eventos sin token: esperado 401, observado 401
+PASS 403 GET /api/pedidos/1/eventos sin permiso requerido: esperado 403, observado 403
+PASS 401 POST /mcp sin token: esperado 401, observado 401
+PASS 403 POST /mcp sin permiso requerido: esperado 403, observado 403
+PASS 200 GET /health anónimo: esperado 200, observado 200
+PASS 200 GET /api/products con catalog.read: esperado 200, observado 200
+PASS 201 POST /api/products con catalog.write: esperado 201, observado 201
+PASS 200 GET /api/products/1 con catalog.read: esperado 200, observado 200
+PASS 200 GET /api/orders con orders.read: esperado 200, observado 200
+PASS 201 POST /api/orders con orders.write: esperado 201, observado 201 (order_id=1)
+PASS 200 GET /api/orders/1 con orders.read: esperado 200, observado 200
+PASS 200 GET /api/pedidos/1/eventos con orders.read: esperado 200, observado 200 (content-type=text/event-stream)
+PASS 200 POST /mcp con mcp.read: esperado 200, observado 200 (content-type=text/event-stream)
+Resumen: 25 PASS, 0 FAIL, 25 comprobaciones

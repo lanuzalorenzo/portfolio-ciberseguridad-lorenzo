@@ -1,0 +1,7 @@
+Fecha UTC: 2026-12-23T17:04:34Z
+Sistema: Ubuntu 26.04.1 LTS
+Docker: Docker version 29.1.3, build 29.1.3-0ubuntu4.1
+.NET SDK: 10.0.404
+Python: Python 3.14.4
+OpenSSL: OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+ZAP: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
