@@ -10,11 +10,11 @@ Una API autenticada que devuelve pedidos por identificador puede estar diciendo 
 | B lista sus pedidos | PASS: solo ve los suyos (`CreateOrder_ReturnsOnlyOwnOrders`) |
 | A pide su propio pedido | PASS: `200` |
 | ID inexistente | No ejecutado: sin prueba específica |
-| BFLA | Parcial: no hay endpoints admin, pero `POST /api/products` no exige rol (H-03) |
+| BFLA | Parcial: H-03 mitigado en `POST /api/products` con el rol `catalog.write` (`403` sin rol, `201` con rol); sin endpoints admin, resto de roles pendiente |
 
-La remediación fue asignar `Order.UserId` desde el claim, marcarlo `[JsonIgnore]`, filtrar el listado y devolver `404` cuando el pedido no pertenece al usuario.
+La remediación fue asignar `Order.UserId` desde el claim, marcarlo `[JsonIgnore]`, filtrar el listado y devolver `404` cuando el pedido no pertenece al usuario. Para H-03, `POST /api/products` exige el rol de aplicación `catalog.write`; la [evidencia de rol](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) recoge el `403` sin rol y el `201` con rol.
 
-Las pruebas usan el esquema `X-Test-User` y dos identidades falsas, no tokens de Entra ID; tampoco se han ejecutado contra APIM o WAF. El [runbook](runbook.md) y la [evidencia](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md) recogen los pasos y la salida.
+Las pruebas de BOLA usan el esquema `X-Test-User` y dos identidades falsas; las de rol añaden el emisor local de `LL.Security`, no tokens reales de Entra ID; tampoco se han ejecutado contra APIM o WAF. El [runbook](runbook.md) y las evidencias [BOLA](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md) y [rol](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) recogen los pasos y la salida.
 
 Si B recibiera el pedido de A, el fallo estaría en la consulta y no en el token: la identidad se validó y aun así el recurso se entregó. Esa distinción importa al buscar la causa.
 

@@ -10,13 +10,13 @@ El cierre del módulo pone en una tabla los diez riesgos de OWASP API, lo que se
 | **API2 Broken Authentication** | Validación JWT incompleta o laxa | Alta | Parcial | Configuración revisada; token real pendiente |
 | **API3 Mass Assignment** | Cliente controla `id`, `total` o `userId` | Alta | Mitigado | `CreateProduct_IgnoresClientSuppliedId` |
 | **API4 Resource Consumption** | Sin límites de peticiones ni de cuerpo | Media | Parcial | Rate limit 120/min validado, también con carga; límite de 16 KB validado (413) |
-| **API5 BFLA** | Sin políticas por rol; `POST /api/products` abierto a cualquier usuario | Alta | Parcial | Ver H-03 |
+| **API5 BFLA** | Solo `POST /api/products` exige el rol `catalog.write`; el resto de endpoints no tiene roles | Alta | Parcial | H-03 local: `403`/`201`; [evidencia](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) |
 | **API6 Business Flows** | Sin antifraude ni límites de negocio | Media | Pendiente | Fuera de alcance |
 | **API7 SSRF** | No aplica | — | No aplica | La API no consume URLs del usuario |
 | **API8 Misconfiguration** | CORS, headers, HTTPS, contenedor | Media | Parcial | CORS deny-by-default; WAF pendiente |
 | **API9 Inventory** | Swagger solo en Development | Baja | Parcial | Sin inventario formal de versiones |
 | **API10 Unsafe Consumption** | No aplica | — | No aplica | Sin APIs de terceros |
 
-Se ejecutaron el `401` sin token, las dos pruebas de BOLA, mass assignment, validación de entrada y las ráfagas secuenciales y concurrentes que cierran la cuota con `429`. Siguen pendientes el token real, la calibración contra un SLO y la prueba de BFLA con roles.
+Se ejecutaron el `401` sin token, las dos pruebas de BOLA, mass assignment, validación de entrada, el `403`/`201` por rol en `POST /api/products` y las ráfagas secuenciales y concurrentes que cierran la cuota con `429`. Siguen pendientes el token real, la calibración contra un SLO y completar la matriz de BFLA en el resto de endpoints.
 
-El ciclo hallazgo-remediación-regresión está cerrado para BOLA y mass assignment. Lo que falta no es documentación: es un tenant, un despliegue con APIM y una prueba de carga. Los detalles de cada hallazgo están en las prácticas [01](../01-bola-bfla/README.md), [02](../02-jwt-claims/README.md) y [03](../03-rate-limiting-mass-assignment/README.md).
+El ciclo hallazgo-remediación-regresión está cerrado para BOLA, mass assignment y H-03 en escritura de catálogo. Lo que falta no es documentación: es un tenant, un despliegue con APIM y una prueba de carga. Los detalles de cada hallazgo están en las prácticas [01](../01-bola-bfla/README.md), [02](../02-jwt-claims/README.md) y [03](../03-rate-limiting-mass-assignment/README.md).

@@ -37,7 +37,7 @@ La capa local (ELK) permite practicar ingesta, búsqueda y detección sin depend
 | 4. Datos y secretos | Key Vault, Storage, acceso privado | Workload → servicios de datos | **Diseño** |
 | 5. Observabilidad | Log Analytics, Application Insights, diagnóstico | Workload → plataforma de logs | **Diseño** |
 | 6. Detección y respuesta | Defender for Cloud, Sentinel, KQL, playbooks | Logs → SOC | **Diseño** |
-| 7. Validación ofensiva | BOLA/BFLA, mass assignment, pruebas de API | Pruebas controladas → API | **Validado en local**; BFLA parcial |
+| 7. Validación ofensiva | BOLA/BFLA, mass assignment, pruebas de API | Pruebas controladas → API | **Validado en local**; BFLA parcial (rol `catalog.write` en `POST /api/products`, resto pendiente) |
 | 8. Forense | Recolección, integridad, timeline, cadena de custodia | Incidente → evidencia | **Parcial**: tabletop de decisión; recolección pendiente |
 | 9. Laboratorio local | ELK, logs sintéticos, dashboards | Entorno local → analista | **Validado en local** |
 
