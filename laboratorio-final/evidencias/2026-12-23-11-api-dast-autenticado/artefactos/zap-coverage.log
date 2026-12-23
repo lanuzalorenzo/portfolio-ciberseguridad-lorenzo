@@ -1,0 +1,10 @@
+OK POST /api/products: [201]
+OK GET /api/orders: [200]
+OK GET /api/pedidos/1/eventos: [200]
+OK GET /health: [200]
+OK POST /api/orders: [201]
+OK GET /api/products/1: [200]
+OK GET /api/products: [200]
+OK GET /api/orders/1: [200]
+OK POST /mcp: [200]
+OK: ZAP cubrió las 9 operaciones exigidas con respuesta 2xx

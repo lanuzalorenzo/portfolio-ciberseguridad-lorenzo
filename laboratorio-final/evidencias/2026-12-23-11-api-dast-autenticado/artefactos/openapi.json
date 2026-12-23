@@ -1,0 +1,242 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "EcommerceApi DAST contract",
+    "version": "1.0.0",
+    "description": "Superficie HTTP que el escaneo DAST autenticado recorre contra la API local en entorno Testing. No es documentación de producción."
+  },
+  "servers": [
+    { "url": "http://localhost:5080" }
+  ],
+  "security": [
+    { "bearerAuth": [] }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "security": [],
+        "responses": {
+          "200": { "description": "Salud de la API" }
+        }
+      }
+    },
+    "/api/products": {
+      "get": {
+        "operationId": "getProducts",
+        "responses": {
+          "200": {
+            "description": "Catálogo sintético",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Product" } }
+              }
+            }
+          },
+          "401": { "description": "Sin token o token inválido" },
+          "403": { "description": "Sin el permiso catalog.read" }
+        }
+      },
+      "post": {
+        "operationId": "createProduct",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateProductRequest" },
+              "example": { "name": "Dast Mouse", "price": 29.99, "stock": 5 }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Producto creado" },
+          "400": { "description": "Entrada inválida" },
+          "401": { "description": "Sin token o token inválido" },
+          "403": { "description": "Sin el permiso catalog.write" }
+        }
+      }
+    },
+    "/api/products/{id}": {
+      "get": {
+        "operationId": "getProductById",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "example": 1 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Producto sintético",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Product" }
+              }
+            }
+          },
+          "401": { "description": "Sin token o token inválido" },
+          "403": { "description": "Sin el permiso catalog.read" },
+          "404": { "description": "No encontrado" }
+        }
+      }
+    },
+    "/api/orders": {
+      "get": {
+        "operationId": "getOrders",
+        "responses": {
+          "200": {
+            "description": "Pedidos del sujeto del token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": { "type": "array", "items": { "$ref": "#/components/schemas/Order" } },
+                    "nextCursor": { "type": "integer", "nullable": true }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Sin token o token inválido" },
+          "403": { "description": "Sin el permiso orders.read" }
+        }
+      },
+      "post": {
+        "operationId": "createOrder",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateOrderRequest" },
+              "example": { "productIds": [1] }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Pedido creado" },
+          "400": { "description": "Entrada inválida" },
+          "401": { "description": "Sin token o token inválido" },
+          "403": { "description": "Sin el permiso orders.write" }
+        }
+      }
+    },
+    "/api/orders/{id}": {
+      "get": {
+        "operationId": "getOrderById",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "example": 1 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido propio",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Order" }
+              }
+            }
+          },
+          "401": { "description": "Sin token o token inválido" },
+          "403": { "description": "Sin el permiso orders.read" },
+          "404": { "description": "No encontrado o pertenece a otro sujeto" }
+        }
+      }
+    },
+    "/api/pedidos/{id}/eventos": {
+      "get": {
+        "operationId": "getOrderEvents",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "example": 1 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Flujo SSE con los eventos del pedido",
+            "content": {
+              "text/event-stream": {
+                "schema": { "type": "string" }
+              }
+            }
+          },
+          "401": { "description": "Sin token o token inválido" },
+          "403": { "description": "Sin el permiso orders.read" },
+          "404": { "description": "No encontrado o pertenece a otro sujeto" }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "mcpJsonRpc",
+        "parameters": [
+          {
+            "name": "Accept",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string", "example": "application/json, text/event-stream" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" },
+              "example": { "jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {} }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Respuesta JSON-RPC del servidor MCP en stateless",
+            "content": {
+              "text/event-stream": { "schema": { "type": "string" } },
+              "application/json": { "schema": { "type": "object" } }
+            }
+          },
+          "401": { "description": "Sin token o token inválido" },
+          "403": { "description": "Sin el permiso mcp.read" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "schemas": {
+      "Product": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "price": { "type": "number" },
+          "stock": { "type": "integer" }
+        }
+      },
+      "CreateProductRequest": {
+        "type": "object",
+        "required": ["name", "price", "stock"],
+        "properties": {
+          "name": { "type": "string", "example": "Dast Mouse" },
+          "price": { "type": "number", "example": 29.99 },
+          "stock": { "type": "integer", "example": 5 }
+        }
+      },
+      "CreateOrderRequest": {
+        "type": "object",
+        "required": ["productIds"],
+        "properties": {
+          "productIds": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "example": [1]
+          }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "productIds": { "type": "array", "items": { "type": "integer" } },
+          "total": { "type": "number" }
+        }
+      }
+    }
+  }
+}

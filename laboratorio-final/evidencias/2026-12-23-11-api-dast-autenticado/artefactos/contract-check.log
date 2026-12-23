@@ -1,0 +1,4 @@
+OK: OpenAPI contiene las 9 operaciones exigidas y declara 401/403 en los endpoints protegidos
+OK: zap-rules.conf solo clasifica 100001 como INFO con motivo; no ignora ninguna regla
+OK: dast.yml ejecuta el runner, que invoca zap-api-scan.py con la imagen fijada por digest
+Resumen: contrato DAST válido
