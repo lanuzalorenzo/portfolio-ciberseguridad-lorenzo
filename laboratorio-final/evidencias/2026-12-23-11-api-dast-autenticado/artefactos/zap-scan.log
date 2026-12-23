@@ -119,7 +119,7 @@ PASS: Cloud Metadata Potentially Exposed [90034]
 PASS: Server Side Template Injection [90035]
 PASS: Server Side Template Injection (Blind) [90036]
 PASS: Remote OS Command Injection (Time Based) [90037]
-INFO-NEW: Unexpected Content-Type was returned [100001] x 2 
+INFO-NEW: Unexpected Content-Type was returned [100001] x 2
 	http://localhost:5080/api/pedidos/1/eventos (200 OK)
 	http://localhost:5080/mcp (200 OK)
 FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 0	WARN-INPROG: 0	INFO: 1	IGNORE: 0	PASS: 119

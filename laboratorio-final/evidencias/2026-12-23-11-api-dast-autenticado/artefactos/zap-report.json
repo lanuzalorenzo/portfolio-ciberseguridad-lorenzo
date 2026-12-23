@@ -69,13 +69,13 @@
 			"statistic": "9"
 		}
 	],
-	"site":[ 
+	"site":[
 		{
 			"@name": "http://localhost:5080",
 			"@host": "localhost",
 			"@port": "5080",
 			"@ssl": "false",
-			"alerts": [ 
+			"alerts": [
 				{
 					"pluginid": "100001",
 					"alertRef": "100001",
@@ -85,7 +85,7 @@
 					"confidence": "3",
 					"riskdesc": "Low (High)",
 					"desc": "<p>A Content-Type of text/event-stream was returned by the server.</p><p>This is not one of the types expected to be returned by an API.</p><p>Raised by the 'Alert on Unexpected Content Types' script</p>",
-					"instances":[ 
+					"instances":[
 						{
 							"id": "0",
 							"uri": "http://localhost:5080/api/pedidos/1/eventos",
@@ -125,7 +125,7 @@
 					"confidence": "2",
 					"riskdesc": "Informational (Medium)",
 					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
-					"instances":[ 
+					"instances":[
 						{
 							"id": "6",
 							"uri": "http://localhost:5080/api/orders/1",
