@@ -1,6 +1,6 @@
 # Índice de evidencias
 
-> **Evidencias registradas:** 24: 18 de ejecución y 6 documentales o verificables.
+> **Evidencias registradas:** 25: 19 de ejecución y 6 documentales o verificables.
 
 Este directorio centraliza las evidencias del laboratorio final. Cada entrada debe poder rastrearse hasta un runbook, un informe o un run de CI, y hasta un entorno concreto. No es un repositorio de capturas sueltas.
 
@@ -74,6 +74,7 @@ La [plantilla de evidencia](../../plantillas/evidencia-template.md) fija los apa
 | 2026-11-26 | 01 — OAuth 2.0, PKCE y JWT | 01 — PKCE manual con cliente público: autorización, canje, validación JWKS y dos pruebas negativas | Validado en local | [Ver evidencia](../../01-seguridad-azure/practicas/01-pkce-manual/evidencias/2026-11-26-01-pkce-manual/README.md) |
 | 2026-12-21 | 07 — DevSecOps | 04 — Pipeline segura · acciones de terceros fijadas a SHA | Validado en local y en CI: 14 referencias mutables corregidas; auditoría con 0 hallazgos; run 50852280641 con los siete checks en verde | [Ver evidencia](2026-12-21-07-acciones-fijadas/README.md) |
 | 2026-12-23 | 11 — Hacking ético de APIs | 01 — BOLA/BFLA · 04 — Informe final | Validado en local (H-03 en `POST /api/products`): rol `catalog.write` obligatorio, `403` sin rol y `201` con rol; resto de endpoints y tenant real pendientes | [Ver evidencia](2026-12-23-11-api-bfla-roles/README.md) |
+| 2026-12-23 | 11 — Hacking ético de APIs | 01 — BOLA/BFLA · 02 — JWT y claims | Validado en local: allowlist `RS256`, rechazo de `alg:none`, HS256, firma ajena, otro tenant, audiencia incorrecta y expirado; matriz exacta de scopes/roles por endpoint (`catalog.read`, `catalog.write`, `orders.read`, `orders.write`, `mcp.read`) y BOLA con `404`; tenant real, JWKS y CI de este lote pendientes | [Ver evidencia](2026-12-23-11-api-jwt-rs256-scopes/README.md) |
 
 ## Evidencias documentales y verificables
 
@@ -91,7 +92,7 @@ La [plantilla de evidencia](../../plantillas/evidencia-template.md) fija los apa
 ## Pendiente
 
 - Módulo 06: ejecutar los controles con licencia P1/P2; hoy son diseño y no hay resultados que tabular.
-- Módulo 11: validar el rol `catalog.write` con un tenant real de Entra ID y completar scopes y roles por endpoint; hoy solo `POST /api/products` exige rol y la prueba es local.
+- Módulo 11: validar con un tenant real de Entra ID y JWKS la allowlist `RS256` y la matriz exacta de scopes/roles (`catalog.read`, `catalog.write`, `orders.read`, `orders.write`, `mcp.read`) y ejecutar ese lote en CI; hoy está validado en local con emisores de prueba y sin run de CI de este lote.
 - Módulo 11: ejecutar DAST activo y autenticado cuando exista tenant.
 - Módulo 11: probar una regla de detección con identidad y propiedad del dato (KQL/SIEM) sobre los logs del agente; hoy la detección es `grep` y queda en parcial.
 - Módulo 12: ejecutar la variante de laboratorio del tabletop y la recolección técnica con datos sintéticos.
