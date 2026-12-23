@@ -23,7 +23,7 @@ El cliente no debería decidir el ID de un producto ni cuántas peticiones puede
 
 Evidencias: [secuencial](../../../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit/README.md), [carga](../../../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit-carga/README.md) y [límite de cuerpo](../../../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md).
 
-H-03 quedó mitigado en local el 2026-12-23: `POST /api/products` exige el rol `catalog.write` (`403` sin rol, `201` con rol) ([evidencia](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md)). No es mass assignment, es BFLA; el resto de endpoints sigue sin roles.
+H-03 quedó mitigado en local el 2026-12-23: `POST /api/products` exige `catalog.write` (`403` sin permiso, `201` con permiso) y la matriz de scopes/roles cubre el resto de endpoints (`catalog.read`, `orders.read`, `orders.write`, `mcp.read`) con `403`/`200`/`201` ([evidencia de JWT y permisos](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md); primera prueba de rol en [esta evidencia](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md)). No es mass assignment, es BFLA; la validación con tenant real y CI de este lote siguen pendientes.
 
 El rate limit es por IP: los usuarios detrás de NAT (salida compartida) comparten cuota y las IPs distribuidas lo esquivan. La ventana fija permite hasta 240 peticiones en el borde entre dos minutos, y la respuesta `429` no incluye `Retry-After`. Con 10 y 50 peticiones por segundo el umbral no cambió; sin un SLO, 120/min sigue sin calibrar.
 

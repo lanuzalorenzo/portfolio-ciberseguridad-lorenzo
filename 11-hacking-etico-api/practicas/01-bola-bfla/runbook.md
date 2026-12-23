@@ -1,6 +1,6 @@
 # Runbook — BOLA/BFLA: aislamiento de pedidos
 
-> **Estado:** Validado en local (BOLA); H-03 mitigado en local el 2026-12-23. Ejecutado el 2026-10-21 con la suite de integración de `lab-api-local-azure` y ampliado el 2026-12-23 con las pruebas de rol.
+> **Estado:** Validado en local (BOLA y matriz de scopes/roles); H-03 mitigado en local el 2026-12-23. Ejecutado el 2026-10-21 con la suite de integración de `lab-api-local-azure` y ampliado el 2026-12-23 con las pruebas de rol, la allowlist `RS256` y la matriz de permisos por endpoint.
 >
 > **Última revisión:** 2026-12-23.
 >
@@ -15,8 +15,9 @@ Validar el control de autorización a nivel de objeto (BOLA/IDOR: pedir el recur
 - Un usuario B reciba `404` al solicitar un pedido de A.
 - El listado de B no incluya pedidos de A.
 - El propietario siga recibiendo `200` para su propio pedido.
-- No existan endpoints administrativos accesibles sin política de rol.
-- `POST /api/products` exija el rol de aplicación `catalog.write`: `403` sin rol y `201` con rol.
+- No existan endpoints administrativos accesibles sin política de permiso.
+- Cada endpoint exija su permiso exacto (`catalog.read`, `catalog.write`, `orders.read`, `orders.write`, `mcp.read`) en `scp` o en `roles`, con `403` sin él y `200`/`201` con él.
+- El pipeline real de `JwtBearer` acepte solo `RS256` y devuelva `401` ante tokens inválidos o con otro algoritmo.
 
 ## 2. Alcance
 
@@ -45,6 +46,7 @@ La autorización y los criterios de parada están en [`docs/alcance-y-autorizaci
 | `API_REPO` | `/ruta/a/lab-api-local-azure` | Ruta local del clon del workload |
 | `TEST_PROJECT` | `tests/EcommerceApi.Tests/EcommerceApi.Tests.csproj` | Proyecto de pruebas de integración |
 | `TEST_USER_HEADER` | `X-Test-User` | Cabecera del esquema de autenticación de test |
+| `TEST_SCOPE_HEADER` | `X-Test-Scope` | Cabecera opcional del esquema de test para fijar el scope exacto; `X-Test-Role` fija el rol |
 
 Los valores son locales; no se usan identidades reales ni tokens.
 
@@ -57,7 +59,7 @@ Cliente de prueba B ──X-Test-User: other-*──┘                         
                                                                                 └── filtra por UserId del claim
 ```
 
-- `TestAuthHandler` sustituye a Entra ID y emite los claims de identidad (los datos que identifican al usuario dentro del token); las pruebas de rol usan `X-Test-Role` o el emisor local de `LL.Security` con el pipeline real de `JwtBearer`.
+- `TestAuthHandler` sustituye a Entra ID y emite los claims de identidad (los datos que identifican al usuario dentro del token) con `X-Test-User`, `X-Test-Role` y `X-Test-Scope` explícitos, sin conceder nada por defecto; la suite `JwtBearerTests` usa el pipeline real de `JwtBearer` con un emisor RSA local y `LocalJwtIssuer` para HS256.
 - `OrdersController` resuelve el propietario desde el claim y devuelve `404` cuando el pedido no pertenece al usuario.
 - `Order.UserId` no se serializa (`[JsonIgnore]`), por lo que el cliente no puede fijar el propietario.
 
@@ -90,7 +92,7 @@ dotnet test "$TEST_PROJECT" --nologo \
 dotnet test "$TEST_PROJECT" --nologo --logger "console;verbosity=normal"
 ```
 
-**Resultado esperado:** 125 pruebas superadas, 0 con error.
+**Resultado esperado:** 147 pruebas superadas, 0 con error.
 
 ### Paso 4 — Revisar la superficie administrativa
 
@@ -98,7 +100,7 @@ dotnet test "$TEST_PROJECT" --nologo --logger "console;verbosity=normal"
 grep -rn "Authorize\|Roles\|Admin" EcommerceApi/Controllers/
 ```
 
-**Resultado esperado:** los controladores exigen autenticación; `POST /api/products` exige además la política de rol `permission:catalog.write` y no hay endpoints administrativos.
+**Resultado esperado:** los controladores exigen autenticación y la política de permiso exacto de cada endpoint (`catalog.read`, `catalog.write`, `orders.read`, `orders.write`, `mcp.read`), sin implicación entre permisos y sin endpoints administrativos.
 
 ## 7. Validación
 
@@ -108,8 +110,10 @@ grep -rn "Authorize\|Roles\|Admin" EcommerceApi/Controllers/
 | Listado de pedidos ajenos | B lista `/api/orders` | Solo pedidos de B | PASS — `CreateOrder_ReturnsOnlyOwnOrders` |
 | Lectura del pedido propio | A solicita su pedido | `200` | PASS — misma prueba, aserción `OK` |
 | Pedido inexistente | A solicita un `id` no creado | `404` | No ejecutado: no hay prueba específica |
-| BFLA | Revisión de controladores y pruebas de rol | Sin endpoints admin; `POST /api/products` exige `catalog.write` | Parcial — H-03 mitigado en local; resto de roles pendiente |
-| Rol en escritura de catálogo | Token sin rol y con claim `roles` = `catalog.write` | `403` sin rol; `201` con rol | PASS — `JwtBearerTests` (emisor local) y `ProductsEndpointsTests` |
+| BFLA | Revisión de controladores y pruebas de permisos | Matriz exacta por endpoint, sin implicación | Validado en local — [`JwtBearerTests`](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md); tenant real y CI pendientes |
+| Rol en escritura de catálogo | Token sin permiso y con `catalog.write` | `403` sin permiso; `201` con permiso | PASS — `JwtBearerTests` (emisor local) y `ProductsEndpointsTests` |
+| Resto de la matriz | Tokens con y sin `catalog.read`, `orders.read`, `orders.write`, `mcp.read` | `403` sin permiso exacto; `200`/`201` con él | PASS — `JwtBearerTests` con pipeline real de `JwtBearer` |
+| Algoritmo y token inválido | `alg:none`, HS256, firma ajena, otro tenant, audiencia incorrecta, expirado | `401` | PASS — `JwtBearerTests` |
 | Control de autenticación | `GET /api/products` sin token | `401` | PASS — `GetProducts_WithoutToken_ReturnsUnauthorized` |
 
 ## 8. Evidencia
@@ -120,7 +124,7 @@ grep -rn "Authorize\|Roles\|Admin" EcommerceApi/Controllers/
 - [x] Resultado y limitaciones.
 - [x] Enlace a la entrada del índice.
 
-Evidencias registradas: [`2026-10-21-11-api-bola`](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md) (BOLA y estado inicial de H-03) y [`2026-12-23-11-api-bfla-roles`](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) (rol en `POST /api/products`).
+Evidencias registradas: [`2026-10-21-11-api-bola`](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md) (BOLA y estado inicial de H-03), [`2026-12-23-11-api-bfla-roles`](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) (rol en `POST /api/products`) y [`2026-12-23-11-api-jwt-rs256-scopes`](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md) (allowlist `RS256` y matriz completa de scopes/roles).
 
 ## 9. Limpieza
 
@@ -137,8 +141,8 @@ Las pruebas no crean ficheros, cuentas ni recursos: los pedidos y productos vive
 
 ## 11. Limitaciones
 
-- El esquema `X-Test-User` sustituye a Entra ID; las pruebas de rol usan el emisor local de `LL.Security` con `JwtBearer`, sin validar un token real de Entra ID ni JWKS.
-- BFLA cubre `POST /api/products` con el rol `catalog.write`; no hay endpoints administrativos ni matriz de roles en el resto de endpoints.
+- El esquema `X-Test-User`/`X-Test-Scope`/`X-Test-Role` sustituye a Entra ID; las pruebas de JWT usan un pipeline real de `JwtBearer` con emisor RSA local y `LocalJwtIssuer` para HS256, sin validar un token real de Entra ID ni JWKS.
+- BFLA cubre la matriz completa de scopes/roles en local; la validación con tenant real y la ejecución de este lote en CI están pendientes.
 - No se ha ejecutado contra APIM, WAF ni un entorno con dos usuarios delegados.
 - La prueba no cubre rate limiting ni consumo de recursos.
 
