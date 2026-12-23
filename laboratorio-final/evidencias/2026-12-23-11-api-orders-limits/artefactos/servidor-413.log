@@ -1,0 +1,2 @@
+warn: EcommerceApi.ErrorHandling.BadHttpRequestExceptionHandler[0]
+      Microsoft.AspNetCore.Server.Kestrel.Core.BadHttpRequestException: Request body too large. The max request body size is 16384 bytes.

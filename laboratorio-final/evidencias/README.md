@@ -1,6 +1,6 @@
 # Índice de evidencias
 
-> **Evidencias registradas:** 26: 20 de ejecución y 6 documentales o verificables.
+> **Evidencias registradas:** 27: 21 de ejecución y 6 documentales o verificables.
 
 Este directorio centraliza las evidencias del laboratorio final. Cada entrada debe poder rastrearse hasta un runbook, un informe o un run de CI, y hasta un entorno concreto. No es un repositorio de capturas sueltas.
 
@@ -76,6 +76,7 @@ La [plantilla de evidencia](../../plantillas/evidencia-template.md) fija los apa
 | 2026-12-23 | 11 — Hacking ético de APIs | 01 — BOLA/BFLA · 04 — Informe final | Validado en local (H-03 en `POST /api/products`): rol `catalog.write` obligatorio, `403` sin rol y `201` con rol; resto de endpoints y tenant real pendientes | [Ver evidencia](2026-12-23-11-api-bfla-roles/README.md) |
 | 2026-12-23 | 11 — Hacking ético de APIs | 01 — BOLA/BFLA · 02 — JWT y claims | Validado en local: allowlist `RS256`, rechazo de `alg:none`, HS256, firma ajena, otro tenant, audiencia incorrecta y expirado; matriz exacta de scopes/roles por endpoint (`catalog.read`, `catalog.write`, `orders.read`, `orders.write`, `mcp.read`) y BOLA con `404`; tenant real, JWKS y CI de este lote pendientes | [Ver evidencia](2026-12-23-11-api-jwt-rs256-scopes/README.md) |
 | 2026-12-23 | 11 — Hacking ético de APIs | DAST autenticado con JWT — baseline ZAP | Validado en local: 0 FAIL y 0 WARN, 1 INFO justificado (`100001` en SSE/MCP); 9/9 operaciones con `2xx` y matriz de autorización 25/25; escaneo activo, tenant real/JWKS y CI pendientes | [Ver evidencia](2026-12-23-11-api-dast-autenticado/README.md) |
+| 2026-12-23 | 11 — Hacking ético de APIs | Límites en pedidos: `POST /api/orders` acepta 16 384 bytes (`201`) y rechaza 17 408 (`413`); pedido inexistente `404` | Validado en local; CI pendiente | [Ver evidencia](2026-12-23-11-api-orders-limits/README.md) |
 
 ## Evidencias documentales y verificables
 
