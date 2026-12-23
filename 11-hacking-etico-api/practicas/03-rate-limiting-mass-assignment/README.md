@@ -23,7 +23,7 @@ El cliente no debería decidir el ID de un producto ni cuántas peticiones puede
 
 Evidencias: [secuencial](../../../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit/README.md), [carga](../../../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit-carga/README.md) y [límite de cuerpo](../../../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md).
 
-Queda un hueco: `POST /api/products` exige autenticación pero no rol, así que cualquier usuario válido crea productos de hasta 1.000.000. No es mass assignment, es BFLA (H-03).
+H-03 quedó mitigado en local el 2026-12-23: `POST /api/products` exige el rol `catalog.write` (`403` sin rol, `201` con rol) ([evidencia](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md)). No es mass assignment, es BFLA; el resto de endpoints sigue sin roles.
 
 El rate limit es por IP: los usuarios detrás de NAT (salida compartida) comparten cuota y las IPs distribuidas lo esquivan. La ventana fija permite hasta 240 peticiones en el borde entre dos minutos, y la respuesta `429` no incluye `Retry-After`. Con 10 y 50 peticiones por segundo el umbral no cambió; sin un SLO, 120/min sigue sin calibrar.
 

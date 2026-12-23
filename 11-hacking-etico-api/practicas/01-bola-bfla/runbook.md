@@ -1,8 +1,8 @@
 # Runbook — BOLA/BFLA: aislamiento de pedidos
 
-> **Estado:** Validado en local. Ejecutado el 2026-10-21 con la suite de integración de `lab-api-local-azure`.
+> **Estado:** Validado en local (BOLA); H-03 mitigado en local el 2026-12-23. Ejecutado el 2026-10-21 con la suite de integración de `lab-api-local-azure` y ampliado el 2026-12-23 con las pruebas de rol.
 >
-> **Última revisión:** 2026-10-21.
+> **Última revisión:** 2026-12-23.
 >
 > **Objetivo de la sesión:** comprobar que la API no devuelve pedidos de otro usuario y que un usuario estándar no alcanza funciones administrativas.
 
@@ -16,6 +16,7 @@ Validar el control de autorización a nivel de objeto (BOLA/IDOR: pedir el recur
 - El listado de B no incluya pedidos de A.
 - El propietario siga recibiendo `200` para su propio pedido.
 - No existan endpoints administrativos accesibles sin política de rol.
+- `POST /api/products` exija el rol de aplicación `catalog.write`: `403` sin rol y `201` con rol.
 
 ## 2. Alcance
 
@@ -56,7 +57,7 @@ Cliente de prueba B ──X-Test-User: other-*──┘                         
                                                                                 └── filtra por UserId del claim
 ```
 
-- `TestAuthHandler` sustituye a Entra ID y emite los claims de identidad (los datos que identifican al usuario dentro del token).
+- `TestAuthHandler` sustituye a Entra ID y emite los claims de identidad (los datos que identifican al usuario dentro del token); las pruebas de rol usan `X-Test-Role` o el emisor local de `LL.Security` con el pipeline real de `JwtBearer`.
 - `OrdersController` resuelve el propietario desde el claim y devuelve `404` cuando el pedido no pertenece al usuario.
 - `Order.UserId` no se serializa (`[JsonIgnore]`), por lo que el cliente no puede fijar el propietario.
 
@@ -81,7 +82,7 @@ dotnet test "$TEST_PROJECT" --nologo \
   --logger "console;verbosity=normal"
 ```
 
-**Resultado esperado:** 4 pruebas superadas, 0 con error.
+**Resultado esperado:** todas las pruebas de pedidos superadas, 0 con error.
 
 ### Paso 3 — Ejecutar la suite completa como regresión
 
@@ -89,7 +90,7 @@ dotnet test "$TEST_PROJECT" --nologo \
 dotnet test "$TEST_PROJECT" --nologo --logger "console;verbosity=normal"
 ```
 
-**Resultado esperado:** 10 pruebas superadas, 0 con error.
+**Resultado esperado:** 125 pruebas superadas, 0 con error.
 
 ### Paso 4 — Revisar la superficie administrativa
 
@@ -97,7 +98,7 @@ dotnet test "$TEST_PROJECT" --nologo --logger "console;verbosity=normal"
 grep -rn "Authorize\|Roles\|Admin" EcommerceApi/Controllers/
 ```
 
-**Resultado esperado:** los controladores exigen autenticación y no exponen endpoints administrativos ni políticas de rol que probar.
+**Resultado esperado:** los controladores exigen autenticación; `POST /api/products` exige además la política de rol `permission:catalog.write` y no hay endpoints administrativos.
 
 ## 7. Validación
 
@@ -107,7 +108,8 @@ grep -rn "Authorize\|Roles\|Admin" EcommerceApi/Controllers/
 | Listado de pedidos ajenos | B lista `/api/orders` | Solo pedidos de B | PASS — `CreateOrder_ReturnsOnlyOwnOrders` |
 | Lectura del pedido propio | A solicita su pedido | `200` | PASS — misma prueba, aserción `OK` |
 | Pedido inexistente | A solicita un `id` no creado | `404` | No ejecutado: no hay prueba específica |
-| BFLA | Revisión de controladores | Sin endpoints admin expuestos | Parcial — no hay endpoints admin; `POST /api/products` sin rol (H-03) |
+| BFLA | Revisión de controladores y pruebas de rol | Sin endpoints admin; `POST /api/products` exige `catalog.write` | Parcial — H-03 mitigado en local; resto de roles pendiente |
+| Rol en escritura de catálogo | Token sin rol y con claim `roles` = `catalog.write` | `403` sin rol; `201` con rol | PASS — `JwtBearerTests` (emisor local) y `ProductsEndpointsTests` |
 | Control de autenticación | `GET /api/products` sin token | `401` | PASS — `GetProducts_WithoutToken_ReturnsUnauthorized` |
 
 ## 8. Evidencia
@@ -118,7 +120,7 @@ grep -rn "Authorize\|Roles\|Admin" EcommerceApi/Controllers/
 - [x] Resultado y limitaciones.
 - [x] Enlace a la entrada del índice.
 
-Evidencia registrada: [`2026-10-21-11-api-bola`](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md).
+Evidencias registradas: [`2026-10-21-11-api-bola`](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md) (BOLA y estado inicial de H-03) y [`2026-12-23-11-api-bfla-roles`](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) (rol en `POST /api/products`).
 
 ## 9. Limpieza
 
@@ -135,8 +137,8 @@ Las pruebas no crean ficheros, cuentas ni recursos: los pedidos y productos vive
 
 ## 11. Limitaciones
 
-- El esquema `X-Test-User` sustituye a Entra ID; no se validan firma, emisor, audiencia ni vida útil del token.
-- BFLA se limita a confirmar que no existen endpoints administrativos; no hay una matriz de roles que probar.
+- El esquema `X-Test-User` sustituye a Entra ID; las pruebas de rol usan el emisor local de `LL.Security` con `JwtBearer`, sin validar un token real de Entra ID ni JWKS.
+- BFLA cubre `POST /api/products` con el rol `catalog.write`; no hay endpoints administrativos ni matriz de roles en el resto de endpoints.
 - No se ha ejecutado contra APIM, WAF ni un entorno con dos usuarios delegados.
 - La prueba no cubre rate limiting ni consumo de recursos.
 
