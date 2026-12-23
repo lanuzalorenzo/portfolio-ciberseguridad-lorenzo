@@ -1,0 +1,8 @@
+fecha_utc=2026-12-23T20:37:51Z
+kernel=Linux 7.0.0-44-generic
+docker=Docker version 29.1.3, build 29.1.3-0ubuntu4.1
+k6=k6 v2.3.0 (commit/e088784614, go1.27.1, linux/amd64)
+commit=6d61462
+api_arbol=main 6d61462 + cambios del lote sin commitear
+imagen=ecommerce-api:p46 sha256:11383dd45e319c3e159e8b6b5eccd12ce26bc0275ce837ba32db10584445429b
+contenedor=lab-api-p46 (puerto host 18080)
