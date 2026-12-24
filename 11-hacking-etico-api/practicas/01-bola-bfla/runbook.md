@@ -2,7 +2,7 @@
 
 > **Estado:** Validado en local (BOLA y matriz de scopes/roles); H-03 mitigado en local el 2026-12-23. Ejecutado el 2026-10-21 con la suite de integración de `lab-api-local-azure` y ampliado el 2026-12-23 con las pruebas de rol, la allowlist `RS256` y la matriz de permisos por endpoint.
 >
-> **Última revisión:** 2026-12-23.
+> **Última revisión:** 2026-12-24.
 >
 > **Objetivo de la sesión:** comprobar que la API no devuelve pedidos de otro usuario y que un usuario estándar no alcanza funciones administrativas.
 
@@ -92,7 +92,7 @@ dotnet test "$TEST_PROJECT" --nologo \
 dotnet test "$TEST_PROJECT" --nologo --logger "console;verbosity=normal"
 ```
 
-**Resultado esperado:** 147 pruebas superadas, 0 con error.
+**Resultado esperado:** 163 pruebas superadas, 0 con error.
 
 ### Paso 4 — Revisar la superficie administrativa
 
@@ -124,7 +124,7 @@ grep -rn "Authorize\|Roles\|Admin" EcommerceApi/Controllers/
 - [x] Resultado y limitaciones.
 - [x] Enlace a la entrada del índice.
 
-Evidencias registradas: [`2026-10-21-11-api-bola`](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md) (BOLA y estado inicial de H-03), [`2026-12-23-11-api-bfla-roles`](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) (rol en `POST /api/products`), [`2026-12-23-11-api-jwt-rs256-scopes`](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md) (allowlist `RS256` y matriz completa de scopes/roles) y [`2026-12-23-11-api-orders-limits`](../../../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md) (pedido inexistente `404` y límite de cuerpo en pedidos).
+Evidencias registradas: [`2026-10-21-11-api-bola`](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md) (BOLA y estado inicial de H-03), [`2026-12-23-11-api-bfla-roles`](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md) (rol en `POST /api/products`), [`2026-12-23-11-api-jwt-rs256-scopes`](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md) (allowlist `RS256` y matriz completa de scopes/roles), [`2026-12-23-11-api-orders-limits`](../../../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md) (pedido inexistente `404` y límite de cuerpo en pedidos) y [`2026-12-24-11-api-audit-identity`](../../../laboratorio-final/evidencias/2026-12-24-11-api-audit-identity/README.md) (auditoría con identidad, estado final y `traceId`).
 
 ## 9. Limpieza
 
