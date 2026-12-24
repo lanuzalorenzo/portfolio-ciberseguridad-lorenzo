@@ -1,0 +1,5 @@
+user-a-catalogo GET /api/products?token=query-secret -> 200 (esperado 200)
+user-a-pedidos-sin-permiso GET /api/orders -> 403 (esperado 403)
+user-b-pedidos GET /api/orders -> 200 (esperado 200)
+anonimo-catalogo GET /api/products -> 401 (esperado 401)
+user-b-catalogo-sin-permiso POST /api/products -> 403 (esperado 403)

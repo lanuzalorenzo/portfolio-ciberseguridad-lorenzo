@@ -1,0 +1,7 @@
+fecha_utc=2026-12-24T09:41:47Z
+dotnet=10.0.404
+kernel=Linux 7.0.0-44-generic
+so=Ubuntu 26.04.1 LTS
+api_commit=e3b2a6a
+api_rama=feat/audit-identity
+api_cambios_sin_commit=18

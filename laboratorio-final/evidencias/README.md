@@ -1,6 +1,6 @@
 # Índice de evidencias
 
-> **Evidencias registradas:** 28: 22 de ejecución y 6 documentales o verificables.
+> **Evidencias registradas:** 29: 23 de ejecución y 6 documentales o verificables.
 
 Este directorio centraliza las evidencias del laboratorio final. Cada entrada debe poder rastrearse hasta un runbook, un informe o un run de CI, y hasta un entorno concreto. No es un repositorio de capturas sueltas.
 
@@ -78,6 +78,7 @@ La [plantilla de evidencia](../../plantillas/evidencia-template.md) fija los apa
 | 2026-12-23 | 11 — Hacking ético de APIs | DAST autenticado con JWT — baseline ZAP | Validado en local: 0 FAIL y 0 WARN, 1 INFO justificado (`100001` en SSE/MCP); 9/9 operaciones con `2xx` y matriz de autorización 25/25; escaneo activo, tenant real/JWKS y CI pendientes | [Ver evidencia](2026-12-23-11-api-dast-autenticado/README.md) |
 | 2026-12-23 | 11 — Hacking ético de APIs | Límites en pedidos: `POST /api/orders` acepta 16 384 bytes (`201`) y rechaza 17 408 (`413`); pedido inexistente `404` | Validado en local; CI pendiente | [Ver evidencia](2026-12-23-11-api-orders-limits/README.md) |
 | 2026-12-23 | 11 — Hacking ético de APIs | Rate limit con SLO y `Retry-After`: 120 `200` y `429` desde la 121 con `Retry-After: 60` y cuerpo vacío; a 10 y 50 peticiones/s, 0 `5xx` y todos los `429` con `Retry-After` válido | Validado en local (SLO medido); umbral sin calibrar en producción y CI de este lote pendiente | [Ver evidencia](2026-12-23-11-api-rate-limit-slo/README.md) |
+| 2026-12-24 | 11 — Hacking ético de APIs | Auditoría con identidad: línea `AUDIT` con `user`, método, ruta, estado final y `traceId` en 200, 401 y 403; 5 solicitudes sintéticas verificadas desde el log real y 163 pruebas en verde | Validado en local (línea y pruebas); Parcial en el módulo: sin SIEM, almacén inmutable ni CI de este lote | [Ver evidencia](2026-12-24-11-api-audit-identity/README.md) |
 
 ## Evidencias documentales y verificables
 
@@ -97,7 +98,7 @@ La [plantilla de evidencia](../../plantillas/evidencia-template.md) fija los apa
 - Módulo 06: ejecutar los controles con licencia P1/P2; hoy son diseño y no hay resultados que tabular.
 - Módulo 11: validar con un tenant real de Entra ID y JWKS la allowlist `RS256` y la matriz exacta de scopes/roles (`catalog.read`, `catalog.write`, `orders.read`, `orders.write`, `mcp.read`) y ejecutar ese lote en CI; hoy está validado en local con emisores de prueba y sin run de CI de este lote.
 - Módulo 11: ejecutar el escaneo activo de ZAP y validar el DAST con un tenant real/JWKS y en CI; el baseline autenticado ya está validado en local con tokens RS256 sintéticos.
-- Módulo 11: probar una regla de detección con identidad y propiedad del dato (KQL/SIEM) sobre los logs del agente; hoy la detección es `grep` y queda en parcial.
+- Módulo 11: llevar la línea `AUDIT` con identidad a un SIEM y probar una regla con propiedad del dato (KQL/SIEM); hoy la identidad ya está en el log, pero la detección es un script local y el almacén no es inmutable.
 - Módulo 12: ejecutar la variante de laboratorio del tabletop y la recolección técnica con datos sintéticos.
 - Workload: el arreglo de `libunwind` en Ubuntu depende de una actualización de la distribución; comprobado el 2026-12-23, `libunwind8` sigue en 1.8.3-0ubuntu1 sin candidato con la corrección de `libunwind/libunwind#993`. La alternativa vigente para el SDK empaquetado por Ubuntu/snap es la mitigación `-m:1`, validada con 0 fallos en 30 tandas.
 

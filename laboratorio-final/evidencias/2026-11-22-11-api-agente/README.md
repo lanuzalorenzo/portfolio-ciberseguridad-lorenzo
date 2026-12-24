@@ -10,6 +10,8 @@
 >
 > **Práctica relacionada:** [01 — BOLA/BFLA](../../../11-hacking-etico-api/practicas/01-bola-bfla/README.md) (incluye H-03, la escritura de producto sin rol).
 
+> **Nota (2026-12-24):** esta evidencia describe el comportamiento medido contra la versión histórica `f0c7990` y no se reescribe. La API actual ya incorpora una línea `AUDIT` con identidad, método, ruta, estado y `traceId`; su medición local está en [auditoría de peticiones con identidad](../2026-12-24-11-api-audit-identity/README.md).
+
 Un agente con un modelo local puede encontrar en segundos lo que a una persona le lleva media hora de lectura: que la API entrega el pedido de otro usuario. La prueba no mide la novedad del hallazgo, porque los fallos ya estaban documentados; mide el tiempo, la consistencia entre tandas y qué hace el modelo cuando se equivoca. El resultado útil no es que encuentre el fallo, sino que su relato no sirve como prueba: la respuesta HTTP sí.
 
 **In English.** An agent running a local model can find in seconds what takes a person half an hour of reading: the API returns another user's order. The test does not measure how novel the finding is, because the flaws were already documented; it measures time, consistency across runs and what the model does when it is wrong. The useful result is not that it finds the flaw, but that its narrative is not evidence: the HTTP response is.
@@ -52,7 +54,7 @@ El detalle está en [comandos.md](comandos.md). Resumen:
 ```bash
 docker build -t p06a-api:f0c7990 target
 ./lanzar.sh
-python3 ~/lab-p06a/resumir.py ~/lab-p06a/resultados
+python3 "$LAB_P06A/resumir.py" "$LAB_P06A/resultados"
 ```
 
 Las tres tandas comparten red, modelo y prompt. Cada una arranca una API nueva, siembra el pedido ajeno, ejecuta el agente y guarda su JSONL y el log de la API.

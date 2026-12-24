@@ -1,0 +1,6 @@
+      AUDIT method=GET path=/health status=200 user=anonimo traceId=36a2b6f34cdb91e6c96070dad8d65ccc
+      AUDIT method=GET path=/api/products status=200 user=user-a traceId=11111111111111111111111111111111
+      AUDIT method=GET path=/api/orders status=403 user=user-a traceId=22222222222222222222222222222222
+      AUDIT method=GET path=/api/orders status=200 user=user-b traceId=33333333333333333333333333333333
+      AUDIT method=GET path=/api/products status=401 user=anonimo traceId=44444444444444444444444444444444
+      AUDIT method=POST path=/api/products status=403 user=user-b traceId=55555555555555555555555555555555

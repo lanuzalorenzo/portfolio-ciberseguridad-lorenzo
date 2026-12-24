@@ -1,0 +1,28 @@
+# Salida redactada de las pruebas locales (2026-12-24)
+# Ejecutado en el árbol de trabajo de lab-api-local-azure con los cambios de auditoría.
+
+## Prueba dirigida
+$ dotnet test tests/EcommerceApi.Tests/EcommerceApi.Tests.csproj -c Release --no-build --no-restore --filter "FullyQualifiedName~AuditLogTests|FullyQualifiedName~ClaimsPrincipalExtensionsTests" --nologo -v minimal
+Serie de pruebas para <ruta-local>/tests/EcommerceApi.Tests/bin/Release/net10.0/EcommerceApi.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:    12, Omitido:     0, Total:    12, Duración: 618 ms - EcommerceApi.Tests.dll (net10.0)
+
+## Suite completa
+$ dotnet test EcommerceApi.sln -c Release --no-build --no-restore --nologo -v minimal
+Serie de pruebas para <ruta-local>/tests/EcommerceApi.UnitTests/bin/Release/net10.0/EcommerceApi.UnitTests.dll (.NETCoreApp,Version=v10.0)
+Serie de pruebas para <ruta-local>/tests/EcommerceApi.Tests/bin/Release/net10.0/EcommerceApi.Tests.dll (.NETCoreApp,Version=v10.0)
+Serie de pruebas para <ruta-local>/tests/EcommerceApi.Architecture.Tests/bin/Release/net10.0/EcommerceApi.Architecture.Tests.dll (.NETCoreApp,Version=v10.0)
+Serie de pruebas para <ruta-local>/tests/EcommerceApi.Infrastructure.Tests/bin/Release/net10.0/EcommerceApi.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+1 archivos de prueba en total coincidieron con el patrón especificado.
+1 archivos de prueba en total coincidieron con el patrón especificado.
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:    53, Omitido:     0, Total:    53, Duración: 75 ms - EcommerceApi.UnitTests.dll (net10.0)
+
+Correctas! - Con error:     0, Superado:     7, Omitido:     0, Total:     7, Duración: 38 ms - EcommerceApi.Architecture.Tests.dll (net10.0)
+
+Correctas! - Con error:     0, Superado:    13, Omitido:     0, Total:    13, Duración: 2 s - EcommerceApi.Infrastructure.Tests.dll (net10.0)
+
+Correctas! - Con error:     0, Superado:    90, Omitido:     0, Total:    90, Duración: 7 s - EcommerceApi.Tests.dll (net10.0)

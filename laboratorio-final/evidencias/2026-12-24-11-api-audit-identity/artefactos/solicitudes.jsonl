@@ -1,0 +1,5 @@
+{"caso":"user-a-catalogo","metodo":"GET","ruta":"/api/products?token=query-secret","trace_id":"11111111111111111111111111111111","identidad_esperada":"user-a","estado_esperado":200,"estado_observado":200}
+{"caso":"user-a-pedidos-sin-permiso","metodo":"GET","ruta":"/api/orders","trace_id":"22222222222222222222222222222222","identidad_esperada":"user-a","estado_esperado":403,"estado_observado":403}
+{"caso":"user-b-pedidos","metodo":"GET","ruta":"/api/orders","trace_id":"33333333333333333333333333333333","identidad_esperada":"user-b","estado_esperado":200,"estado_observado":200}
+{"caso":"anonimo-catalogo","metodo":"GET","ruta":"/api/products","trace_id":"44444444444444444444444444444444","identidad_esperada":"anonimo","estado_esperado":401,"estado_observado":401}
+{"caso":"user-b-catalogo-sin-permiso","metodo":"POST","ruta":"/api/products","trace_id":"55555555555555555555555555555555","identidad_esperada":"user-b","estado_esperado":403,"estado_observado":403}

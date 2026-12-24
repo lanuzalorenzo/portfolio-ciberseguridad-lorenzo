@@ -1,0 +1,16 @@
+lineas_audit_parseadas=6
+identidades_observadas={"anonimo": 2, "user-a": 2, "user-b": 2}
+estados_observados={"200": 3, "401": 1, "403": 2}
+
+user-a-catalogo: OK log=(GET /api/products 200 user-a 11111111111111111111111111111111)
+user-a-pedidos-sin-permiso: OK log=(GET /api/orders 403 user-a 22222222222222222222222222222222)
+user-b-pedidos: OK log=(GET /api/orders 200 user-b 33333333333333333333333333333333)
+anonimo-catalogo: OK log=(GET /api/products 401 anonimo 44444444444444444444444444444444)
+user-b-catalogo-sin-permiso: OK log=(POST /api/products 403 user-b 55555555555555555555555555555555)
+
+lineas_extra=1 (sonda de disponibilidad)
+sonda: log=(GET /health 200 anonimo 36a2b6f34cdb91e6c96070dad8d65ccc)
+
+resultado=OK
+solicitudes_verificadas=5
+marcadores_sensibles_en_log=0
