@@ -25,7 +25,7 @@ Este módulo cubre la investigación de incidentes en Azure desde la recolecció
 
 ## Prácticas
 
-- [Recolección y preservación de evidencia](practicas/01-recoleccion-logs-azure/README.md) — *diseño; Bicep con diagnóstico, no desplegado*
+- [Recolección y preservación de evidencia](practicas/01-recoleccion-logs-azure/README.md) — *runbook preparado; Bicep con diagnóstico sin desplegar y exportación real pendiente*
 - [Línea temporal y consultas KQL](practicas/02-timeline-kql/README.md) — *KQL revisado, no ejecutado*
 - [Playbook de respuesta y tabletop](practicas/03-playbook-respuesta/README.md) — *tabletop ejecutado el 2026-10-22; variante con roles pendiente*
 
