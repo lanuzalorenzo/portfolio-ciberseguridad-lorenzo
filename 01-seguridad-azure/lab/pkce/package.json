@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test:token": "node -e \"const { validateAccessToken } = require('./utils/validateToken'); console.log(typeof validateAccessToken);\""
+    "test:token": "node scripts/test-token-evidence.js"
   },
   "keywords": [
     "azure-ad",

@@ -51,11 +51,10 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  console.error('Error no manejado:', err);
+  console.error('Error no manejado:', err?.name || 'Error');
   res.status(500).json({
     ok: false,
     message: 'Error interno del servidor.',
-    error: err.message,
   });
 });
 

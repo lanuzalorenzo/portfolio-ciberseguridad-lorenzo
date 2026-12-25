@@ -22,7 +22,7 @@ Solo el laboratorio Node.js; la validación JWT de la API .NET sigue fuera de CI
 
 - El generador partía el `code_verifier` en dos líneas: el canje falla con `AADSTS501481` si el salto viaja dentro del valor.
 - Un cliente SPA no canjea desde `curl` (`AADSTS9002327`) y un registro en «Web» pide secreto (`AADSTS7000218`): el cliente público va en su plataforma.
-- La API valida firma, emisor y audiencia; el scope no se comprueba.
+- La API valida firma, emisor, audiencia, `oid` y `azp`; el scope no se comprueba.
 
 ## Más detalle
 
