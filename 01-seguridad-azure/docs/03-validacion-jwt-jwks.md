@@ -30,7 +30,7 @@ flowchart LR
     Q -- sí --> K["clave pública"]
     K --> F{"¿firma válida?"}
     F -- no --> R["401"]
-    F -- sí --> C{"¿iss, aud, exp<br/>y nbf correctos?"}
+    F -- sí --> C{"¿iss, aud, exp, nbf,<br/>oid y azp correctos?"}
     C -- no --> R
     C -- sí --> OK["200 · acceso al recurso"]
 ```
@@ -44,10 +44,14 @@ La verificación de la firma es solo el primer paso. Para garantizar la segurida
 | **`iss`** (Issuer) | Identifica al emisor del token. | Debe coincidir exactamente con el tenant: `https://login.microsoftonline.com/<tenant-id>/v2.0`. |
 | **`aud`** (Audience) | Identifica el destinatario esperado. | Debe ser el Client ID de la API (o su Application ID URI). Rechaza tokens de otras APIs (ej. Microsoft Graph). |
 | **`exp` / `nbf`** | Control de tiempos. | El token no debe haber caducado y su tiempo de "not before" debe ser válido. |
+| **`oid`** | Objeto usuario o entidad de servicio del token. | Debe estar presente y tener formato GUID; su valor no se publica en la evidencia. |
+| **`azp`** | Aplicación cliente que solicitó el token. | Debe coincidir con el client ID del cliente público esperado, no con el de la API. |
 | **`scp`** (Scopes) | Permisos delegados (cuando hay un usuario). | Verificar que contiene el permiso exacto del endpoint; en la API: `catalog.read`, `orders.read` o `mcp.read`. |
 | **`roles`** (App Roles) | Permisos de aplicación (daemon/M2M). | En flujos de *Client Credentials*, se validan los roles asignados en lugar de scopes; en la API: `catalog.write`, `orders.write` o `mcp.read`. |
 
 La API fija `RS256` como único algoritmo aceptado en `PostConfigure<JwtBearerOptions>` y aplica una política de permiso exacto por endpoint, sin implicación entre permisos. La allowlist y la matriz están validadas en local con el pipeline real de `JwtBearer` y emisores de prueba ([evidencia](../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md)); la validación con el tenant real y JWKS sigue pendiente.
+
+El script [`validate-token-evidence.js`](../lab/pkce/scripts/validate-token-evidence.js) aplica la allowlist `RS256`, valida firma contra el JWKS del tenant, `iss`, `aud`, `exp`/`nbf`, `oid` y `azp` sin imprimir el token, y guarda una evidencia JSON sanitizada. Está probado en local con un emisor RSA y JWKS ficticios (`npm run test:token`); la ejecución con un token real del tenant queda pendiente y se documenta en el [runbook de JWT y claims](../../11-hacking-etico-api/practicas/02-jwt-claims/runbook.md).
 
 ## Gestión del Ciclo de Vida de Claves
 Microsoft Entra ID rota sus claves de firma de forma periódica y automática por seguridad. La API implementa una estrategia de caché para las respuestas JWKS, pero fuerza una recarga contra el endpoint `/keys` si recibe un token firmado con un `kid` desconocido, garantizando cero interrupciones durante la rotación.

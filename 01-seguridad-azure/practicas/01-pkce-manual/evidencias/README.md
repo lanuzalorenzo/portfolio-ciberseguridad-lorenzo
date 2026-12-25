@@ -3,6 +3,8 @@
 > **Estado:** Validado (2026-11-26). La evidencia está en [2026-11-26-01-pkce-manual](2026-11-26-01-pkce-manual/README.md); la ejecución histórica sigue en la [bitácora](../../../bitacora/2026-09-02-lab-azuread-oauth2-pkce-api.md).
 >
 > **Runbook:** [../runbook.md](../runbook.md).
+>
+> **Validación de token real:** [runbook de JWT y claims](../../../../11-hacking-etico-api/practicas/02-jwt-claims/runbook.md) (preparado, pendiente de ejecutar).
 
 ## La evidencia
 

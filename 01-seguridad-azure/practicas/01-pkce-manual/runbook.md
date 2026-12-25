@@ -10,7 +10,7 @@
 
 ## 1. Prerrequisitos y permisos
 
-- Node.js 18 o superior y npm.
+- Node.js 20.19 o superior (recomendado 22) y npm.
 - `curl`, `openssl`, `bash` y, opcionalmente, `jq`.
 - Un tenant de Microsoft Entra ID con permisos para registrar aplicaciones.
 - Dos registros de aplicación:
@@ -129,6 +129,10 @@ curl -i -H "Authorization: Bearer ${TAMPERED_TOKEN}" \
 
 **Resultado esperado:** `HTTP/1.1 401 Unauthorized` con un mensaje de firma o claims no válidos.
 
+### 3.7 Validación fechada con evidencia sanitizada (preparado, no ejecutado en 2026-11-26)
+
+Para validar un token real y guardar evidencia fechada de firma JWKS, `iss`, `aud`, `exp`, `oid` y `azp` sin exponer el token, sigue el [runbook de JWT y claims](../../../11-hacking-etico-api/practicas/02-jwt-claims/runbook.md) con el script `lab/pkce/scripts/validate-token-evidence.js`. No forma parte de la ejecución histórica del 2026-11-26 y no se marca como validado hasta ejecutarlo con un token real.
+
 ## 4. Resultado esperado
 
 - La API arranca y expone `/health` y `/api/products`.
@@ -186,6 +190,7 @@ rm -f /tmp/azure-pkce-token-response.json /tmp/pkce.txt /tmp/call-api-*.txt
 
 - La ejecución del 2026-11-26 está en [la evidencia](evidencias/2026-11-26-01-pkce-manual/README.md); la histórica del 2026-09-02 sigue en la bitácora.
 - La validación JWT de la API .NET queda fuera de CI y pendiente de ejecutar con este tenant.
-- El laboratorio no tiene pruebas de comportamiento; el CI comprueba la carga del módulo y audita las dependencias.
+- El script de evidencia sanitizada se prueba en local con emisor y JWKS ficticios; su ejecución con token real sigue pendiente.
+- El laboratorio no tiene pruebas de comportamiento; el CI comprueba la carga del módulo, ejecuta la prueba local del script y audita las dependencias.
 - La API es local y HTTP; no incluye TLS ni configuración de producción.
 - La validación de scopes y roles granulares no forma parte de este laboratorio.

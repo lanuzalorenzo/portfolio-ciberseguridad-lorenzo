@@ -20,12 +20,14 @@ lab/pkce/
 └── scripts/
     ├── generate-pkce.sh
     ├── exchange-token.sh
-    └── call-api.sh
+    ├── call-api.sh
+    ├── validate-token-evidence.js
+    └── test-token-evidence.js
 ```
 
 ## Requisitos
 
-- Node.js 18 o superior y npm.
+- Node.js 20.19 o superior (recomendado 22) y npm.
 - `curl` y `openssl`.
 - Un tenant de Microsoft Entra ID con dos registros de aplicación:
   - cliente público con redirect URI `http://localhost/callback`;
@@ -50,15 +52,25 @@ Endpoints:
 
 El middleware `utils/validateToken.js` comprueba:
 
-- firma RS256/RS384/RS512 contra JWKS;
-- `iss` contra `VALID_ISSUERS` o `AZURE_ISSUER`;
-- `aud` contra `API_AUDIENCE`, `AZURE_API_CLIENT_ID` o `AZURE_CLIENT_ID`;
-- `exp` y `nbf`.
+- firma `RS256` contra JWKS, con `AZURE_JWKS_URI` explícito y sin `common`;
+- `iss` contra `VALID_ISSUERS` o `AZURE_ISSUER`, sin `common`, `organizations` ni `consumers`;
+- `aud` contra `API_AUDIENCE` o `AZURE_API_CLIENT_ID` (GUID y `api://<guid>`);
+- `exp` y `nbf`; `oid` con formato GUID; `azp` frente a `AZURE_CLIENT_ID`.
 
 La prueba negativa es llamar a `/api/products` sin token (`401`) o con un token manipulado (`401`).
+
+Para una validación fechada de un token real con evidencia sanitizada está `scripts/validate-token-evidence.js`:
+
+- acepta el token por fichero (`TOKEN_FILE`, recomendado) o variable (`ACCESS_TOKEN`) y lo lee sin imprimirlo;
+- exige configuración explícita del tenant y del cliente, sin `common`, y valida solo `RS256` contra el JWKS del tenant;
+- comprueba firma, `iss`, `aud`, `exp`/`nbf`, `oid` y `azp` frente a `AZURE_CLIENT_ID`;
+- escribe en `EVIDENCE_OUT` un JSON con el resultado y el estado de cada comprobación, sin token, claims crudos, identificadores ni rutas locales.
+
+Se prueba en local con un emisor RSA y un JWKS efímeros mediante `npm run test:token`; la ejecución con un token real del tenant sigue pendiente y se guía con el [runbook de JWT y claims](../../../11-hacking-etico-api/practicas/02-jwt-claims/runbook.md).
 
 ## Limitaciones
 
 - Requiere un tenant real; la ejecución del 2026-11-26 está en la evidencia de la práctica.
-- El CI del repositorio comprueba la carga del módulo y audita las dependencias; no prueba el flujo.
+- El script de evidencia está validado en local con emisor/JWKS ficticios; no se ha ejecutado todavía con un token real del tenant.
+- El CI del repositorio comprueba la carga del módulo, ejecuta la prueba local del script y audita las dependencias; no prueba el flujo contra Entra ID.
 - La seguridad de la API es de laboratorio: HTTP local, sin TLS.
