@@ -26,6 +26,8 @@ El [laboratorio de inclusión de ficheros](lab/upload-progress-include/README.md
 
 ## Límites
 
+Strix (agente de pentest automático) con `llama3.1:8b` (modelo de lenguaje local) sigue en **Diseño**: no se ha ejecutado ni validado el *tool calling* (que el modelo invoque herramientas) y no hay una VM desechable preparada; Docker rootless no está disponible en el entorno local, aunque VirtualBox sí está instalado. El detalle de la comprobación y de los límites está en la [bitácora](bitacora/2026-12-25-strix-evaluacion.md).
+
 Las pruebas usan emisores locales de `LL.Security` (RSA para `RS256` y simétrico para el `HS256` rechazado) y el esquema de test, no tokens reales de Entra ID ni JWKS; el lote de allowlist y matriz está sin commitear y pendiente de CI. El DAST autenticado es un baseline ZAP con contrato OpenAPI y tokens `RS256` sintéticos en `Testing`; queda como antecedente el [baseline anónimo](../laboratorio-final/evidencias/2026-11-08-11-api-dast/README.md), y el escaneo activo, el tenant real y el CI del lote siguen pendientes. La línea `AUDIT` con identidad y `traceId` se validó en local el 2026-12-24 con pruebas y una ejecución en `Testing`, pero sigue en el log de aplicación, sin SIEM ni almacén inmutable, y su CI está pendiente. No hay despliegue con APIM ni WAF; el rate limit se probó con ráfagas secuenciales y concurrentes y un SLO local medido el 2026-12-23, sin calibrar en producción. El módulo demuestra el ciclo hallazgo-remediación-regresión en local, no un pentest de producción.
 
 ---
