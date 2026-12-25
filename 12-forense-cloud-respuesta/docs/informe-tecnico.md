@@ -98,18 +98,9 @@ union
 
 ## 3. Cadena de custodia
 
-```text
-Incidente: INC-YYYY-MM-DD-001
-Analista:
-Fecha/hora UTC:
-Fuente:
-Consulta:
-Rango temporal:
-Destino de exportación:
-SHA-256:
-Acceso restringido a:
-Observaciones:
-```
+La ficha y el registro de transferencias están en la [plantilla de custodia](../practicas/01-recoleccion-logs-azure/plantilla-custodia.md). El [runbook de recolección](../practicas/01-recoleccion-logs-azure/runbook.md) prepara la exportación de Activity Log con SHA-256; no se ha ejecutado contra Azure.
+
+Cada exportación registra incidente, analista, fecha y hora UTC, fuente, consulta, ámbito, rango temporal, archivo, tamaño, SHA-256, verificación de integridad, acceso restringido y transferencias. La copia bruta contiene identificadores reales y no se publica sin redactar.
 
 ## 4. Correlación
 
