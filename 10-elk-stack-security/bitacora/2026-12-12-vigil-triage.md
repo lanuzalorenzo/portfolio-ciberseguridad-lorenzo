@@ -115,3 +115,4 @@ Se eliminaron los contenedores `deeptempo-*`, la red y los cuatro volúmenes del
 - Catálogo MCP de la versión probada: `mcp-config.json` del repositorio.
 - Módulo relacionado: [ELK Stack Security](../README.md).
 - Prueba comparada: [sandbox de AiSOC](2026-12-12-aisoc-sandbox.md).
+- Continuación con modelo local: [triaje con llama3.1:8b](2026-12-25-vigil-triage-local.md).

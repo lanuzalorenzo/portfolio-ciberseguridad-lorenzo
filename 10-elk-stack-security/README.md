@@ -20,6 +20,7 @@ Los eventos son sintéticos, fechados el 2026-10-20 y con usuarios e IPs de los 
 ## Bitácora
 
 - [Vigil con alertas de muestra](bitacora/2026-12-12-vigil-triage.md) — *diseño*; arranque ejecutado, triaje no ejecutado por falta de modelo.
+- [Vigil con llama3.1:8b: triaje local](bitacora/2026-12-25-vigil-triage-local.md) — *parcial*; 8 alertas de muestra con veredicto persistido, con fallos de formato y límites del modelo local.
 - [Sandbox de AiSOC](bitacora/2026-12-12-aisoc-sandbox.md) — *diseño*; demo offline ejecutada, los 16 servicios no se montaron.
 - [Ejecución del laboratorio ELK](bitacora/2026-10-19-ejecucion-elk.md) — pila local, consultas y dashboard.
 - [Preparación del runbook ELK](bitacora/2026-10-19-preparacion-runbook-elk.md) — pasos y variables del runbook.
