@@ -4,6 +4,8 @@
 >
 > **Última revisión:** 2026-12-24.
 >
+> **Evidencia:** [BOLA](../../../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md), [roles](../../../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md), [JWT RS256 y permisos](../../../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md) y [límites de pedidos](../../../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md).
+>
 > **Objetivo de la sesión:** comprobar que la API no devuelve pedidos de otro usuario y que un usuario estándar no alcanza funciones administrativas.
 
 > Este runbook comprueba que un cliente no puede leer el pedido de otro cambiando un número en la dirección, y que no hay una puerta administrativa abierta al pasar. Es como probar las habitaciones de un hotel con la llave de la tuya: la de al lado debe negarse, y el mostrador no debe abrir a cualquiera. La prueba se ejecuta en local, contra el código, sin Azure ni datos reales.
