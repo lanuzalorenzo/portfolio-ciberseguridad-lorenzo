@@ -23,7 +23,7 @@ Entrada pública: `docs/guia-de-lectura.md`. Este archivo es el contrato de trab
 - No abras módulos nuevos hasta consolidar los existentes.
 - Mantén el estado coherente entre la puerta del módulo, la guía de lectura, el índice y la web/perfil.
 - **Definición de módulo cerrado:** 0 enlaces internos rotos (rutas y anclas relativas, con la acción compartida de [`core`](https://github.com/lanuzalorenzo/core)); estado coherente; sin duplicados página-informe; sin restos de plantilla; los tres checks del pipeline en verde (secretos, enlaces y laboratorio PKCE).
-- `main` exige PR, los tres checks del pipeline y rama actualizada; solo el propietario fusiona, salvo las PRs de Dependabot de parche y minor, que fusiona el flujo automático si pasan los checks.
+- `main` exige PR, los tres checks del pipeline y rama actualizada; solo el propietario fusiona, salvo las PRs de Dependabot de parche y minor, que fusiona el flujo automático si pasan los checks. La línea base pública se aplica sin excepción: Gitleaks sobre el historial completo, Dependabot con auto-merge de parche y minor, política de eventos para `pull_request_target`, permisos mínimos y `main` protegida.
 
 ## Estructura y formatos
 
