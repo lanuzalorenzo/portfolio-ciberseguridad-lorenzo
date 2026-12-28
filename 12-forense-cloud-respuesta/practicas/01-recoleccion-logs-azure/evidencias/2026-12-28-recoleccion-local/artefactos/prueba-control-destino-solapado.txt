@@ -1,0 +1,14 @@
+# Control: origen y destino solapados — 2026-12-28
+
+## Destino dentro del origen
+$ ./12-forense-cloud-respuesta/lab/recoleccion-local/recolectar-local.sh --caso INC-2026-012-LOCAL --origen 12-forense-cloud-respuesta/lab/recoleccion-local/muestra --destino 12-forense-cloud-respuesta/lab/recoleccion-local/muestra/copia --analista "Lorenzo Lanuza"
+Error: el origen y el destino no pueden ser iguales ni contener uno al otro
+código: 1
+¿se creó el destino?: no
+
+## Origen dentro del destino
+$ tmp=$(mktemp -d); mkdir -p "$tmp/padre"; cp -a 12-forense-cloud-respuesta/lab/recoleccion-local/muestra "$tmp/padre/muestra"
+$ ./12-forense-cloud-respuesta/lab/recoleccion-local/recolectar-local.sh --caso INC-2026-012-LOCAL --origen "$tmp/padre/muestra" --destino "$tmp/padre" --analista "Lorenzo Lanuza"
+Error: el origen y el destino no pueden ser iguales ni contener uno al otro
+código: 1
+¿se creó evidencia en el destino?: no

@@ -2,7 +2,7 @@
 
 > **Estado:** Runbook preparado (2026-12-25). No ejecutado contra Azure.
 >
-> **Última ejecución:** no ejecutado. La ventana Azure solo tiene que lanzar la exportación y completar la evidencia; no hay resultados ni hashes reales todavía.
+> **Última ejecución:** no ejecutado contra Azure. El procedimiento local de copia, hash y custodia se ejecutó el 2026-12-28 con datos sintéticos ([evidencia](evidencias/2026-12-28-recoleccion-local/README.md)); la ventana Azure solo tiene que lanzar la exportación y completar la evidencia.
 >
 > **Tipo:** exportación de solo lectura del registro de actividad de Azure (Activity Log), con SHA-256 y borrador de cadena de custodia.
 
@@ -160,7 +160,8 @@ Cuando la ventana termine, crea la evidencia en `laboratorio-final/evidencias/YY
 | Negativa: archivo alterado | Cambiar una copia de `actividad.json` y verificar | `sha256sum -c` falla | No ejecutado |
 | Control: directorio con evidencia | Repetir el script sobre el mismo directorio | Se detiene sin sobrescribir | No ejecutado |
 | Control: sin sesión o sin permiso | Ejecutar con una sesión sin acceso de lectura | Código distinto de 0, sin `actividad.json` final | No ejecutado |
-| Comprobación local previa | `bash -n` y ejecución con un `az` simulado en local | Script válido y salida coherente, sin tocar Azure | No registrado como evidencia fechada; no es evidencia Azure |
+| Comprobación local previa (script Azure) | `bash -n` y ejecución con un `az` simulado en local | Script válido y salida coherente, sin tocar Azure | No registrado como evidencia fechada; no es evidencia Azure |
+| Recolección local sintética (laboratorio) | `recolectar-local.sh` sobre la muestra, `verificar-custodia.sh` y pruebas negativas | Copia íntegra, hashes `OK`, alteración y archivo añadido detectados | PASS en local el 2026-12-28 ([evidencia](evidencias/2026-12-28-recoleccion-local/README.md)); no es evidencia Azure |
 
 ## 8. Limpieza
 
@@ -178,7 +179,7 @@ No se crean ni modifican recursos Azure. El script borra sus temporales al termi
 
 ## 10. Limitaciones y lo no ejecutado
 
-- La exportación real, el hash y la cadena de custodia **no se han ejecutado**; el estado es runbook preparado.
+- La exportación real de Activity Log **no se ha ejecutado** contra Azure; el estado del runbook Azure sigue preparado. El procedimiento de copia, hash y cadena de custodia sí se validó en local con datos sintéticos el 2026-12-28 ([evidencia](evidencias/2026-12-28-recoleccion-local/README.md)), sin Azure ni red.
 - Solo cubre Activity Log. Entra ID (`SigninLogs`, `AuditLogs`), Key Vault, App Service y NSG flow logs requieren sus propias exportaciones o consultas KQL.
 - La retención del Activity Log es finita; exportar tarde puede perder eventos anteriores a la ventana.
 - Una ventana muy amplia puede superar el tope de 5 000 eventos que pide el script; en ese caso falla sin guardar evidencia: dividir la ventana en tramos y custodiar cada uno por separado.

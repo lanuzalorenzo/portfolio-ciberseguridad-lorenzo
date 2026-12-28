@@ -1,0 +1,14 @@
+host: vm-lab-api-01 (sintético)
+capturado_en: 2026-10-21T09:20:00Z
+procesos:
+  PID  USUARIO      COMANDO
+  1042 www-data     dotnet EcommerceApi.dll
+  1150 root         sshd: /usr/sbin/sshd -D
+  1187 operador-lab /bin/bash -c id
+  1201 operador-lab curl -s http://198.51.100.77:8080/health
+conexiones:
+  Proto Local             Remota               Estado
+  tcp   192.0.2.15:8080    198.51.100.77:443    ESTABLISHED
+  tcp   192.0.2.15:22      203.0.113.45:51022   ESTABLISHED
+sesiones:
+  operador-lab pts/0 2026-10-21 09:18 (203.0.113.45)

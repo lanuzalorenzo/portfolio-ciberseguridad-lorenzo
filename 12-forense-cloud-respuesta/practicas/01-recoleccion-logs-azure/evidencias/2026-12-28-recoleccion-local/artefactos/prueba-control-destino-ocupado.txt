@@ -1,0 +1,2 @@
+Error: el destino no está vacío; usa uno nuevo para no mezclar evidencia
+codigo_salida=1

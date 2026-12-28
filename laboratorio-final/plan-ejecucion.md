@@ -22,7 +22,7 @@
 | Runbook de ELK (módulo 10) | Validado en local |
 | Ejecución de ELK con logs sintéticos | Validado en local: ingesta, 6 consultas KQL, dashboard y exportación |
 | Runbook del tabletop forense (módulo 12) | Validado: runbook y acta `2026-10-22-12-tabletop` |
-| Ejecución del tabletop y acta | Validado: tabletop de decisión, sin recolección técnica |
+| Ejecución del tabletop y acta | Validado: tabletop de decisión, sin recolección técnica en esa fecha (la recolección local sintética se validó aparte el 2026-12-28) |
 | Primera entrada del índice de evidencias | Validado: tres evidencias de ejecución enlazadas al cierre |
 
 **Gate de salida:** cumplido el 2026-10-22.
@@ -132,4 +132,4 @@ Reglas:
 
 ## Próximo paso
 
-La capa gratuita de la Fase 1 se ejecutó el 2026-11-26 y su grupo se eliminó el 2026-11-28; falta decidir si se enciende la capa de pago. En local queda la recolección técnica del módulo 12; el arreglo de `libunwind` en Ubuntu depende de una actualización de la distribución (comprobado el 2026-12-23: `libunwind8` sigue en 1.8.3-0ubuntu1, sin candidato con la corrección de `libunwind/libunwind#993`), así que la alternativa vigente para el SDK empaquetado por Ubuntu/snap es la mitigación `-m:1`, validada con 0 fallos en 30 tandas.
+La capa gratuita de la Fase 1 se ejecutó el 2026-11-26 y su grupo se eliminó el 2026-11-28; falta decidir si se enciende la capa de pago. En local la recolección sintética del módulo 12 ya está validada (2026-12-28) y queda pendiente la exportación real en Azure, la variante del tabletop con roles y las consultas KQL; el arreglo de `libunwind` en Ubuntu depende de una actualización de la distribución (comprobado el 2026-12-23: `libunwind8` sigue en 1.8.3-0ubuntu1, sin candidato con la corrección de `libunwind/libunwind#993`), así que la alternativa vigente para el SDK empaquetado por Ubuntu/snap es la mitigación `-m:1`, validada con 0 fallos en 30 tandas.
