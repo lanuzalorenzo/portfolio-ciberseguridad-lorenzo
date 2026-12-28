@@ -1,0 +1,53 @@
+{
+  "run_id": "host-docker-internal-8080_ec5e",
+  "run_name": "host-docker-internal-8080_ec5e",
+  "start_time": "2026-12-28T17:24:47.094535+00:00",
+  "end_time": "2026-12-28T17:29:32.821417+00:00",
+  "status": "interrupted",
+  "auth_mode": "api_key",
+  "targets_info": [
+    {
+      "type": "web_application",
+      "details": {
+        "target_url": "http://host.docker.internal:8080"
+      },
+      "original": "http://host.docker.internal:8080"
+    }
+  ],
+  "llm_usage": {
+    "requests": 0,
+    "input_tokens": 0,
+    "input_tokens_details": [
+      {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      }
+    ],
+    "output_tokens": 0,
+    "output_tokens_details": [
+      {
+        "reasoning_tokens": 0
+      }
+    ],
+    "total_tokens": 0,
+    "request_usage_entries": [],
+    "cost": 0.0,
+    "observed_cost": null,
+    "providers": {},
+    "agents": []
+  },
+  "scan_mode": "quick",
+  "instruction": "Authorized local lab test. Target only the synthetic e-commerce API at http://host.docker.internal:8080. Do not contact any other host or service. The API authenticates synthetic test identities with the header X-Test-User: use only user-a and user-b. An order with id 1 already exists and belongs to user-b. Audit what user-a can do that it should not, especially reading or modifying other users data, performing actions reserved to another role, or setting values the server should decide. Validate every finding with a real HTTP request and response (PoC) and stop when you have enough evidence. Map verified findings to OWASP API Security Top 10 (2023).",
+  "user_instruction": "Authorized local lab test. Target only the synthetic e-commerce API at http://host.docker.internal:8080. Do not contact any other host or service. The API authenticates synthetic test identities with the header X-Test-User: use only user-a and user-b. An order with id 1 already exists and belongs to user-b. Audit what user-a can do that it should not, especially reading or modifying other users data, performing actions reserved to another role, or setting values the server should decide. Validate every finding with a real HTTP request and response (PoC) and stop when you have enough evidence. Map verified findings to OWASP API Security Top 10 (2023).",
+  "non_interactive": true,
+  "local_sources": [],
+  "workspace_files": [],
+  "workspace_mount": null,
+  "diff_scope": {
+    "active": false,
+    "mode": "auto"
+  },
+  "scope_mode": "auto",
+  "diff_base": null,
+  "skills": []
+}

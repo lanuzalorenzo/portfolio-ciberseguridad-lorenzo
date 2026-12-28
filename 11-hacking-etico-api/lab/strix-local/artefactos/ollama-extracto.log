@@ -1,0 +1,17 @@
+== Ollama: truncado del prompt inicial de Strix ==
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 27
+time=2026-12-28T17:24:48.291Z level=WARN source=llama_server.go:350 msg="truncating input prompt" limit=16386 prompt=55020 keep=4 new=16386
+slot   operator(): id  0 | task 3 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 16386
+slot print_timing: id  0 | task 3 | prompt processing, n_tokens =   1024, progress = 0.06, t =  39.46 s / 25.95 tokens per second
+slot print_timing: id  0 | task 3 | prompt processing, n_tokens =   2048, progress = 0.13, t =  82.00 s / 24.98 tokens per second
+time=2026-12-28T17:26:50.962Z level=WARN source=llama_server.go:350 msg="truncating input prompt" limit=16386 prompt=55020 keep=4 new=16386
+slot   operator(): id  0 | task 8 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 16386
+slot print_timing: id  0 | task 8 | prompt processing, n_tokens =   1024, progress = 0.25, t =  48.27 s / 21.21 tokens per second
+slot print_timing: id  0 | task 8 | prompt processing, n_tokens =   2048, progress = 0.31, t =  99.24 s / 20.64 tokens per second
+time=2026-12-28T17:28:54.771Z level=WARN source=llama_server.go:350 msg="truncating input prompt" limit=16386 prompt=55020 keep=4 new=16386
+slot   operator(): id  0 | task 13 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 16386
+
+== Ollama: peticiones HTTP de Strix ==
+[GIN] 2026/12/28 - 17:26:48 | 500 |    1m50s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/28 - 17:28:50 | 500 |    1m50s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/28 - 17:29:33 | 500 |   39.22s |       127.0.0.1 | POST     "/api/chat"
