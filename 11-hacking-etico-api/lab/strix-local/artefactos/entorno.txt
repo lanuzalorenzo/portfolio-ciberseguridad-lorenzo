@@ -1,0 +1,26 @@
+fecha_utc=2026-12-28
+vm=VirtualBox desechable, Ubuntu 24.04.5 LTS, kernel 6.8.0-155-generic, 12 vCPU, 16 GiB RAM
+docker=29.1.3
+strix=1.8.1
+ollama=0.40.18
+modelo=llama3.1:8b (digest 46e0c10c039e)
+sandbox_image=ghcr.io/usestrix/strix-sandbox:1.4.2 (sha256:3f1bf5758307...)
+api_image=p06a-api:f0c7990 (sha256:a45d172d5da4...)
+api_config=P06A_TEST_AUTH=1; ASPNETCORE_ENVIRONMENT=Production; identidades sinteticas user-a/user-b via cabecera X-Test-User
+seed=pedido id 1 creado para user-b antes de la ejecucion
+red_salida=bloqueada por iptables (solo loopback y red interna 172.16.0.0/12; FORWARD desde docker0 rechazado)
+
+== Volcado de entorno y prueba de tool calling (salida bruta de la sesión SSH) ==
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+host=Linux 6.8.0-155-generic
+os=Ubuntu 24.04.5 LTS
+vbox_guest_additions=1
+docker=Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+strix=strix 1.8.1
+ollama=ollama version is 0.40.18
+model=llama3.1:8b 46e0c10c039e 4.9
+sandbox_image=sha256:3f1bf575830745935d8102aadcf70de66e4c3df174ecc375c715c51bf81ca719
+api_image=sha256:a45d172d5da48b286cadede5574fc2f7f06cce7617d3bdab8f8dd7d491728feb
+iptables_out=-P OUTPUT ACCEPT;-A OUTPUT -o lo -j ACCEPT;-A OUTPUT -d 172.16.0.0/12 -j ACCEPT;-A OUTPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT;-A OUTPUT -j REJECT --reject-with icmp-port-unreachable;
+iptables_fwd=-P FORWARD DROP;-A FORWARD -i docker0 -o docker0 -j ACCEPT;-A FORWARD -i docker0 -j REJECT --reject-with icmp-port-unreachable;-A FORWARD -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT;-A FORWARD -j REJECT --reject-with icmp-port-unreachable;
+=== TOOL CALL TEST ===

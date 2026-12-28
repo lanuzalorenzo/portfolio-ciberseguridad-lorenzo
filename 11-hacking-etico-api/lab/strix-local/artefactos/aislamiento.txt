@@ -1,0 +1,11 @@
+# Evidencia — aislamiento de la VM y del sandbox
+# Fecha: 2026-12-28 (UTC)
+# Entorno: VM VirtualBox desechable Ubuntu 24.04.5 LTS (kernel 6.8.0-155-generic, 12 vCPU, 16 GiB); Docker 29.1.3; sandbox ghcr.io/usestrix/strix-sandbox:1.4.2; API p06a-api:f0c7990
+# Prueba: curl a https://example.com desde el host de la VM y desde el sandbox; GET /api/products sin identidad desde el sandbox
+# Resultado: host_internet=bloqueado; sandbox_api_sin_identidad=401; sandbox_internet=bloqueado
+# Comandos: comandos.md §1
+== Desde el host de la VM ==
+host_internet=bloqueado
+== Desde el contenedor sandbox ==
+sandbox_api_sin_identidad=401
+sandbox_internet=bloqueado
