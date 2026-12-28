@@ -1,0 +1,4 @@
+evidencia/http-accesos.log: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+FAIL: una o más huellas SHA-256 no coinciden
+codigo_salida=1

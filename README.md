@@ -41,7 +41,7 @@ Los controles transversales —CORS cerrado por defecto, validación JWT, cabece
 | 09 | [Microsoft Sentinel](09-microsoft-sentinel/README.md) | ¿Cómo se detecta con KQL y se automatiza? | Diseño: workspace y diagnósticos en IaC; Sentinel sin habilitar |
 | 10 | [ELK Stack Security](10-elk-stack-security/README.md) | ¿Cómo se centralizan logs y se consultan? | Validado en local |
 | 11 | [Hacking ético de APIs](11-hacking-etico-api/README.md) | ¿Cómo se prueban BOLA, BFLA y mass assignment? | Validado en local: BOLA, allowlist `RS256` y matriz exacta de scopes/roles por endpoint (`catalog.read`, `catalog.write`, `orders.read`, `orders.write`, `mcp.read`), sin implicación; token real/JWKS y CI de este lote pendientes; rate limit pendiente de SLO, DAST autenticado baseline validado en local (activo y tenant real pendientes), límite de 16 KB validado en catálogo y pedidos, pedido inexistente `404` y detección del agente parcial; Strix en local **Parcial**: aislamiento y *tool calling* de `llama3.1:8b` validados, ejecución interrumpida sin respuestas ni hallazgos |
-| 12 | [Forense cloud y respuesta](12-forense-cloud-respuesta/README.md) | ¿Cómo se preserva evidencia y se responde? | Parcial: tabletop ejecutado; recolección técnica pendiente |
+| 12 | [Forense cloud y respuesta](12-forense-cloud-respuesta/README.md) | ¿Cómo se preserva evidencia y se responde? | Parcial: tabletop ejecutado (2026-10-22) y recolección local sintética con hash y custodia validada en local (2026-12-28); exportación real en Azure y KQL pendientes |
 
 El orden de lectura, el glosario y los criterios de verificación están en la [guía de lectura](docs/guia-de-lectura.md).
 **Criterio:** [Estados de validación](#estado-de-validación) — no se presenta un diseño como una validación.

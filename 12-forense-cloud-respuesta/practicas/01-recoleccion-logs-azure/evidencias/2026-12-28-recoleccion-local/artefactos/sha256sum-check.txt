@@ -1,0 +1,4 @@
+evidencia/activity-log.json: OK
+evidencia/host-procesos.txt: OK
+evidencia/http-accesos.log: OK
+evidencia/keyvault-audit.json: OK

@@ -1,0 +1,38 @@
+[
+  {
+    "eventTimestamp": "2026-10-21T08:15:04Z",
+    "operationName": "Microsoft.KeyVault/vaults/accessPolicies/write",
+    "status": "Succeeded",
+    "caller": "cuenta-operaciones@example.test",
+    "resourceGroup": "rg-lab-forense",
+    "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-lab-forense/providers/Microsoft.KeyVault/vaults/kv-lab-forense",
+    "sourceIp": "192.0.2.10"
+  },
+  {
+    "eventTimestamp": "2026-10-21T09:12:31Z",
+    "operationName": "Microsoft.Network/networkSecurityGroups/securityRules/write",
+    "status": "Succeeded",
+    "caller": "cuenta-operaciones@example.test",
+    "resourceGroup": "rg-lab-forense",
+    "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-lab-forense/providers/Microsoft.Network/networkSecurityGroups/nsg-app/securityRules/Allow-SSH-Any",
+    "sourceIp": "203.0.113.45"
+  },
+  {
+    "eventTimestamp": "2026-10-21T09:14:02Z",
+    "operationName": "Microsoft.Network/networkSecurityGroups/securityRules/write",
+    "status": "Succeeded",
+    "caller": "cuenta-operaciones@example.test",
+    "resourceGroup": "rg-lab-forense",
+    "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-lab-forense/providers/Microsoft.Network/networkSecurityGroups/nsg-app/securityRules/Deny-Outbound-All",
+    "sourceIp": "203.0.113.45"
+  },
+  {
+    "eventTimestamp": "2026-10-21T09:40:18Z",
+    "operationName": "Microsoft.Network/networkSecurityGroups/securityRules/write",
+    "status": "Succeeded",
+    "caller": "analista@example.test",
+    "resourceGroup": "rg-lab-forense",
+    "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-lab-forense/providers/Microsoft.Network/networkSecurityGroups/nsg-app/securityRules/Allow-SSH-Any",
+    "sourceIp": "192.0.2.20"
+  }
+]

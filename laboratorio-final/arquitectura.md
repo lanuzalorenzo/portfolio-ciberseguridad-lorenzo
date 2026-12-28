@@ -38,7 +38,7 @@ La capa local (ELK) permite practicar ingesta, búsqueda y detección sin depend
 | 5. Observabilidad | Log Analytics, Application Insights, diagnóstico | Workload → plataforma de logs | **Diseño** |
 | 6. Detección y respuesta | Defender for Cloud, Sentinel, KQL, playbooks | Logs → SOC | **Diseño** |
 | 7. Validación ofensiva | BOLA/BFLA, mass assignment, pruebas de API | Pruebas controladas → API | **Validado en local**; BFLA parcial (rol `catalog.write` en `POST /api/products`, resto pendiente) |
-| 8. Forense | Recolección, integridad, timeline, cadena de custodia | Incidente → evidencia | **Parcial**: tabletop de decisión; recolección pendiente |
+| 8. Forense | Recolección, integridad, timeline, cadena de custodia | Incidente → evidencia | **Parcial**: tabletop de decisión y recolección local sintética con hash y custodia (2026-12-28); exportación real en Azure, timeline KQL y variante del tabletop con roles pendientes |
 | 9. Laboratorio local | ELK, logs sintéticos, dashboards | Entorno local → analista | **Validado en local** |
 
 ## Flujos principales

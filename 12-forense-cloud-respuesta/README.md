@@ -1,6 +1,6 @@
 # 12 | Forense cloud y respuesta a incidentes
 
-> **Estado:** **Parcial**. Playbook, runbook y KQL documentados, y **tabletop ejecutado el 2026-10-22** con [acta](../laboratorio-final/evidencias/2026-10-22-12-tabletop/README.md). Pendiente: variante de laboratorio, recolección técnica y ejecución de las consultas en un workspace de Sentinel con datos.
+> **Estado:** **Parcial**. Playbook, runbook y KQL documentados; **tabletop ejecutado el 2026-10-22** con [acta](../laboratorio-final/evidencias/2026-10-22-12-tabletop/README.md) y **recolección local con datos sintéticos, SHA-256 y cadena de custodia ejecutada el 2026-12-28** con [evidencia](practicas/01-recoleccion-logs-azure/evidencias/2026-12-28-recoleccion-local/README.md). Pendiente: exportación real en Azure, variante de laboratorio con roles y ejecución de las consultas en un workspace de Sentinel con datos.
 
 Este módulo cubre la investigación de incidentes en Azure desde la recolección de evidencia hasta la respuesta. Se apoya en la telemetría que ya define la arquitectura de referencia: Activity Log, Entra ID, Defender, App Service, Key Vault y flujos de red.
 
@@ -25,7 +25,7 @@ Este módulo cubre la investigación de incidentes en Azure desde la recolecció
 
 ## Prácticas
 
-- [Recolección y preservación de evidencia](practicas/01-recoleccion-logs-azure/README.md) — *runbook preparado; Bicep con diagnóstico sin desplegar y exportación real pendiente*
+- [Recolección y preservación de evidencia](practicas/01-recoleccion-logs-azure/README.md) — *recolección local con datos sintéticos, hash y custodia ejecutada el 2026-12-28; Bicep con diagnóstico sin desplegar y exportación real en Azure pendiente*
 - [Línea temporal y consultas KQL](practicas/02-timeline-kql/README.md) — *KQL revisado, no ejecutado*
 - [Playbook de respuesta y tabletop](practicas/03-playbook-respuesta/README.md) — *tabletop ejecutado el 2026-10-22; variante con roles pendiente*
 
@@ -52,6 +52,7 @@ Este módulo cubre la investigación de incidentes en Azure desde la recolecció
 
 - No hay workspace de Sentinel ni tenant con datos de laboratorio en esta iteración.
 - Las consultas KQL están revisadas sintácticamente, pero no ejecutadas.
+- La recolección local ejecutada usa datos sintéticos y no contacta con Azure; la exportación real de Activity Log sigue pendiente.
 - El tabletop se ejecutó sobre documentación; falta la variante con reparto de roles y entorno real.
 - La retención y el coste de Log Analytics no se han calibrado.
 

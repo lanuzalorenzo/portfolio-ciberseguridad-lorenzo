@@ -1,0 +1,7 @@
+Recolección local completada (sin Azure ni red).
+Destino: 12-forense-cloud-respuesta/practicas/01-recoleccion-logs-azure/evidencias/2026-12-28-recoleccion-local/artefactos/custodia
+Archivos: 4 (3549 bytes)
+Manifiesto: 12-forense-cloud-respuesta/practicas/01-recoleccion-logs-azure/evidencias/2026-12-28-recoleccion-local/artefactos/custodia/manifiesto.sha256
+SHA-256 manifiesto: e2f2e5cfb2c1db47bd9cc029b6d1e394ebd83337e071c49ff81b30f0a3697341
+Verificación: OK (sha256sum -c)
+Cadena de custodia: 12-forense-cloud-respuesta/practicas/01-recoleccion-logs-azure/evidencias/2026-12-28-recoleccion-local/artefactos/custodia/custodia.md
