@@ -11,6 +11,7 @@ Se practica cerradura a cerradura: primero en local y sin coste; después, Azure
 - [Arquitectura de referencia](arquitectura.md): capas, flujos, límites de confianza y orden de activación.
 - [Plan de ejecución](plan-ejecucion.md): fases, gates, costes y limpieza.
 - [Herramientas](herramientas.md): qué se usa en cada caso, por qué y qué alternativas se descartaron.
+- [Alternativa gratuita a los controles de pago](alternativa-gratuita-controles.md): nota de decisión del 2026-12-28 con precios de lista consultados y alternativa local para siete controles.
 - [VM de pruebas](vm-de-pruebas.md): importar Kali, cifrar el disco del perfil y dejar un snapshot base.
 - [Segmentación por VLAN](segmentacion-vlan.md): qué aísla, qué no y cómo se probaría con namespaces y un bridge 802.1Q en Linux; **Diseño**, sin switch gestionado ni despliegue.
 - [Índice de evidencias](evidencias/README.md): qué se ejecutó, cuándo y dónde está la prueba.
