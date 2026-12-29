@@ -1,0 +1,75 @@
+
+
+╭─ STRIX ──────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Penetration test initiated                                                  │
+│                                                                              │
+│  Target  http://host.docker.internal:8080                                    │
+│  Output  strix_runs/host-docker-internal-8080_be59                           │
+│                                                                              │
+│  Vulnerabilities will be displayed in real-time.                             │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+2026-12-29 13:41:15.143 ERROR   host-docker-internal-8080_be59 - strix.core.runner: Strix scan host-docker-internal-8080_be59 failed
+Traceback (most recent call last):
+  File "strix-venv/lib/python3.12/site-packages/strix/core/runner.py", line 769, in run_strix_scan
+    result = await run_agent_loop(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 258, in run_agent_loop
+    return await _run_agent_loop(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 319, in _run_agent_loop
+    result = await _run_until_lifecycle(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 687, in _run_until_lifecycle
+    return await _exhausted_recovery(coordinator, agent_id, result, interactive=interactive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 715, in _exhausted_recovery
+    raise MaxTurnsExceeded(
+agents.exceptions.MaxTurnsExceeded: Agent exhausted recovery attempts without calling finish_scan or agent_finish.
+╭─ STRIX ──────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Penetration test in progress                                                │
+│                                                                              │
+│  Model ollama/llama3.1:8b                                                    │
+│  Vulnerabilities 0                                                           │
+│                                                                              │
+│  Input Tokens 81.9K  ·  Cached Tokens 0                                      │
+│  Output Tokens 1.1K  ·  Cost $0.0000                                         │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯Error during penetration test: Agent exhausted recovery attempts without calling
+finish_scan or agent_finish.
+Traceback (most recent call last):
+  File "strix-venv/bin/strix", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/interface/main.py", line 503, in main
+    asyncio.run(run_cli(args))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/interface/cli.py", line 257, in run_cli
+    await run_strix_scan(
+  File "strix-venv/lib/python3.12/site-packages/strix/core/runner.py", line 769, in run_strix_scan
+    result = await run_agent_loop(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 258, in run_agent_loop
+    return await _run_agent_loop(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 319, in _run_agent_loop
+    result = await _run_until_lifecycle(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 687, in _run_until_lifecycle
+    return await _exhausted_recovery(coordinator, agent_id, result, interactive=interactive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 715, in _exhausted_recovery
+    raise MaxTurnsExceeded(
+agents.exceptions.MaxTurnsExceeded: Agent exhausted recovery attempts without calling finish_scan or agent_finish.

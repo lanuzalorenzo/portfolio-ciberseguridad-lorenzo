@@ -1,0 +1,40 @@
+Configuraciones usadas en los intentos del 2026-12-29 (todas con la VM aislada y la API sintética en http://host.docker.internal:8080):
+
+1. intento-litellm-fallido (13:29 UTC)
+   STRIX_LLM=ollama/llama3.1:8b
+   LLM_API_BASE=http://10.0.2.2:11434
+   --max-turns 5 -m quick, timeout 1800
+   resultado: failed; 5 peticiones; 82 982 tokens.
+
+2. intento-openai-sin-forzar (13:41 UTC)
+   STRIX_LLM=openai/llama3.1:8b
+   LLM_API_BASE=http://10.0.2.2:11434/v1
+   STRIX_API_TYPE=chat_completions
+   sin forzar tool_choice
+   --max-turns 4 -m quick, timeout 420
+   resultado: interrupted; 1 petición; 16 883 tokens.
+
+3. intento-litellm-openai-sin-toolchoice (13:46 UTC)
+   STRIX_LLM=litellm/openai/llama3.1:8b
+   LLM_API_BASE=http://10.0.2.2:11434/v1
+   STRIX_API_TYPE=chat_completions
+   sin LLM_EXTRA_BODY de tool_choice
+   --max-turns 4 -m quick, timeout 420
+   resultado: failed; 4 peticiones; 65 934 tokens.
+
+4. intento-extra-body-interrumpido (13:50 UTC)
+   STRIX_LLM=litellm/openai/llama3.1:8b
+   LLM_API_BASE=http://10.0.2.2:11434/v1
+   STRIX_API_TYPE=chat_completions
+   STRIX_FORCE_REQUIRED_TOOL_CHOICE=true
+   LLM_EXTRA_BODY={"tool_choice":"required"}
+   --max-turns 3 -m quick, timeout 420
+   resultado: interrupted a los ~3 min 24 s, antes de contabilizar peticiones (0 tokens).
+
+El lanzador base del repositorio queda con la configuración del intento 1 (STRIX_LLM=ollama/llama3.1:8b, timeout 1800, --max-turns 5); las variantes 2-4 se cambiaron en la copia de la VM y no se guardan como lanzador.
+
+Mapeo de carpetas y logs de consola (los nombres de carpeta son históricos y no siempre coinciden con la ruta del modelo):
+- intento-litellm-fallido/ -> intento 1, run _be59, STRIX_LLM=ollama/llama3.1:8b; consola: consola-2026-12-29-1329-ollama-be59.log.
+- intento-openai-sin-forzar/ -> intento 2, run _c997, STRIX_LLM=openai/llama3.1:8b; consola: consola-2026-12-29-1341-openai-c997.log.
+- intento-litellm-openai-sin-toolchoice/ -> intento 3, run _5ca3, STRIX_LLM=litellm/openai/llama3.1:8b; sin log de consola copiado, solo strix.log/run.json de la carpeta.
+- intento-extra-body-interrumpido/ -> intento 4, run _4484, STRIX_LLM=litellm/openai/llama3.1:8b con LLM_EXTRA_BODY; consola: consola-2026-12-29-1350-extra-body-4484.log.

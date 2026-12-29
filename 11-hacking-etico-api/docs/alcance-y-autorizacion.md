@@ -18,7 +18,7 @@ En el laboratorio no hay cliente ni contrato: el titular de los sistemas es el p
 | Pruebas de integración | Identidades de test A y B, recursos cruzados y regresión | `tests/EcommerceApi.Tests/` |
 | Configuración JWT | Validación de emisor, audiencia, firma y claims | Configuración de la API |
 | Agente en contenedor | Peticiones HTTP a la API desde un contenedor sin salida, con identidades de test | Red Docker interna; evidencia `2026-11-22-11-api-agente` |
-| Strix en VM desechable | Agente de pentest local con `llama3.1:8b` contra la API sintética, sin salida a Internet | VM VirtualBox propia y desechable; [laboratorio](../lab/strix-local/README.md) |
+| Strix en VM desechable | Agente de pentest local con `llama3.1:8b` contra la API sintética, sin salida a Internet; ejecución fechada 2026-12-29 dentro de 30 min y 100 000 tokens por ejecución, con cobertura OWASP 0 y sin PoC por truncado del prompt | VM VirtualBox propia y desechable; [laboratorio](../lab/strix-local/README.md) |
 
 ## Fuera de alcance
 

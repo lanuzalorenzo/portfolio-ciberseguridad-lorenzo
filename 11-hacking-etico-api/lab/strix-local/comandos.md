@@ -107,7 +107,7 @@ cd "$RUN_DIR"
 nohup ./lanzamiento.sh > "$RUN_DIR/strix.log" 2>&1 &
 ```
 
-El lanzador es [`lanzamiento.sh`](lanzamiento.sh). Arrancó a las 17:24:47 UTC; se envió `SIGINT` a las 17:29:32 UTC tras tres intentos fallidos de `/api/chat`. El detalle del log y de Ollama está en [`artefactos/strix.log`](artefactos/strix.log) y [`artefactos/ollama-extracto.log`](artefactos/ollama-extracto.log).
+En la corrida del 2026-12-28 se usó Ollama dentro de la VM en `127.0.0.1:11434`, `STRIX_LLM=ollama/llama3.1:8b` y `--max-turns 8`. Arrancó a las 17:24:47 UTC; se envió `SIGINT` a las 17:29:32 UTC tras tres intentos fallidos de `/api/chat`. El [`lanzamiento.sh`](lanzamiento.sh) del repositorio se actualizó el 2026-12-29 para Ollama en el anfitrión (`10.0.2.2:11434`, `--max-turns 5`), así que para reproducir la corrida del 28 hay que ajustar `LLM_API_BASE` a `http://127.0.0.1:11434` y `--max-turns 8`. El detalle del log y de Ollama está en [`artefactos/strix.log`](artefactos/strix.log) y [`artefactos/ollama-extracto.log`](artefactos/ollama-extracto.log).
 
 ## 4. Prueba directa de *tool calling*
 
@@ -131,3 +131,10 @@ sudo poweroff
 VBoxManage unregistervm "$VM" --delete
 rm -rf "$VM_DIR" "$LAB_TMP"
 ```
+
+
+## Ejecución 2026-12-29 (GPU en el anfitrión)
+
+Ollama se quedó en el anfitrión con GPU y el modelo `llama3.1:8b`; se creó de nuevo la VM `lab-strix` con el bloqueo de salida salvo `10.0.2.2:11434` y la red interna de Docker (sin volcado de `iptables` fechado del 2026-12-29 en el lote). El lanzador base quedó con `STRIX_LLM=ollama/llama3.1:8b`, `LLM_API_BASE=http://10.0.2.2:11434`, `LLM_PREFLIGHT_TIMEOUT=180`, `LITELLM_LOCAL_MODEL_COST_MAP=True`, `LLM_STREAM_FIRST_EVENT_TIMEOUT=600`, `LLM_STREAM_TOTAL_TIMEOUT=1800`, `LLM_STREAM_IDLE_TIMEOUT=300` y `--max-turns 5` dentro de `timeout 1800`.
+
+El primer intento (lanzado a las 13:29:31 UTC; `run.json` de 13:29:35 a 13:41:17) terminó en `failed`: 5 peticiones, 81 930 tokens de entrada, 1 052 de salida y 82 982 totales, con `coverage.json` en 0 superficies y `findings.sarif` con 0 resultados. Después se probaron rutas compatibles OpenAI contra `/v1/chat/completions`: `openai/llama3.1:8b` sin forzar `tool_choice` se interrumpió con 16 883 tokens (1 petición, `max_turns=4`); `litellm/openai/llama3.1:8b` sin `LLM_EXTRA_BODY` acabó en `failed` con 65 934 tokens (4 peticiones, `max_turns=4`); y `litellm/openai/llama3.1:8b` con `STRIX_FORCE_REQUIRED_TOOL_CHOICE=true` y `LLM_EXTRA_BODY={"tool_choice":"required"}` se interrumpió a los ~3 min 24 s sin contabilizar peticiones (`max_turns=3`). Las configuraciones exactas están en [`artefactos/2026-12-29/comandos-intentos.txt`](artefactos/2026-12-29/comandos-intentos.txt) y los logs y reportes en [`artefactos/2026-12-29/`](artefactos/2026-12-29/). La prueba directa de *tool calling* con Ollama del 2026-12-28 (`ping` devuelve `tool_calls`) está en la sección 4; del 2026-12-29 no se guardó una respuesta directa de `/v1/chat/completions`.
