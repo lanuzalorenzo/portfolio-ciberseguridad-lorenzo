@@ -4,7 +4,7 @@
 >
 > **Qué vas a encontrar:** el orden recomendado, un glosario mínimo y el enlace al mapa de los doce módulos. La guía no sustituye a la documentación de cada módulo: la ordena.
 >
-> **Última revisión:** 2026-12-28. Ver [mantenimiento](#10-mantenimiento).
+> **Última revisión:** 2026-12-29. Ver [mantenimiento](#10-mantenimiento).
 
 ## 1. La idea en cinco líneas
 
@@ -100,7 +100,7 @@ Cada módulo sigue el mismo patrón, con las piezas que tenga: hay módulos sin 
 
 1. [Arquitectura de referencia](../laboratorio-final/arquitectura.md).
 2. [Módulo 01 — OAuth 2.0, PKCE y JWT](../01-seguridad-azure/README.md): documentos 01, 02 y 03.
-3. [Módulo 11 — Hacking ético de APIs](../11-hacking-etico-api/README.md): práctica 01 y sus evidencias [BOLA](../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md), [BFLA con rol](../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md), [JWT RS256 y permisos](../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md) y [auditoría de peticiones con identidad](../laboratorio-final/evidencias/2026-12-24-11-api-audit-identity/README.md), práctica 03 con sus evidencias [secuencial](../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit/README.md), [de carga](../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit-carga/README.md), [SLO local y `Retry-After`](../laboratorio-final/evidencias/2026-12-23-11-api-rate-limit-slo/README.md) y [límite de cuerpo en catálogo](../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md), [límites en pedidos](../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md), el [baseline DAST](../laboratorio-final/evidencias/2026-11-08-11-api-dast/README.md), el [DAST autenticado](../laboratorio-final/evidencias/2026-12-23-11-api-dast-autenticado/README.md), el [laboratorio de inclusión de ficheros](../11-hacking-etico-api/lab/upload-progress-include/README.md), el [agente autónomo contra la API](../laboratorio-final/evidencias/2026-11-22-11-api-agente/README.md) y el [laboratorio Strix en VM aislada](../11-hacking-etico-api/lab/strix-local/README.md) (Parcial: aislamiento y *tool calling* validados; ejecución de Strix interrumpida sin respuestas).
+3. [Módulo 11 — Hacking ético de APIs](../11-hacking-etico-api/README.md): práctica 01 y sus evidencias [BOLA](../laboratorio-final/evidencias/2026-10-21-11-api-bola/README.md), [BFLA con rol](../laboratorio-final/evidencias/2026-12-23-11-api-bfla-roles/README.md), [JWT RS256 y permisos](../laboratorio-final/evidencias/2026-12-23-11-api-jwt-rs256-scopes/README.md) y [auditoría de peticiones con identidad](../laboratorio-final/evidencias/2026-12-24-11-api-audit-identity/README.md), práctica 03 con sus evidencias [secuencial](../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit/README.md), [de carga](../laboratorio-final/evidencias/2026-11-05-11-api-rate-limit-carga/README.md), [SLO local y `Retry-After`](../laboratorio-final/evidencias/2026-12-23-11-api-rate-limit-slo/README.md) y [límite de cuerpo en catálogo](../laboratorio-final/evidencias/2026-11-12-11-api-body-limit/README.md), [límites en pedidos](../laboratorio-final/evidencias/2026-12-23-11-api-orders-limits/README.md), el [baseline DAST](../laboratorio-final/evidencias/2026-11-08-11-api-dast/README.md), el [DAST autenticado](../laboratorio-final/evidencias/2026-12-23-11-api-dast-autenticado/README.md), el [laboratorio de inclusión de ficheros](../11-hacking-etico-api/lab/upload-progress-include/README.md), el [agente autónomo contra la API](../laboratorio-final/evidencias/2026-11-22-11-api-agente/README.md) y el [laboratorio Strix en VM aislada](../11-hacking-etico-api/lab/strix-local/README.md) (Parcial: aislamiento y *tool calling* validados; ejecución del 2026-12-29 con respuesta del modelo pero sin llamadas a herramienta, 82 982 tokens, 0 hallazgos, 0 PoC y 0 cobertura OWASP).
 4. [Módulo 12 — Forense y respuesta](../12-forense-cloud-respuesta/README.md): el playbook, el runbook, su [acta de tabletop](../laboratorio-final/evidencias/2026-10-22-12-tabletop/README.md) y la [recolección local sintética con hash y custodia](../12-forense-cloud-respuesta/practicas/01-recoleccion-logs-azure/evidencias/2026-12-28-recoleccion-local/README.md).
 
 **Al terminar:** entenderás cómo se autentica una petición, cómo se autoriza por propietario y qué se puede demostrar con una prueba local.
@@ -164,7 +164,7 @@ Si puedes responderlas sin mirar, ya tienes el hilo. Si no, vuelve a la Ruta 1.
 
 ## 10. Mantenimiento
 
-- **Última revisión:** 2026-12-28.
+- **Última revisión:** 2026-12-29.
 - **Actualizar cuando:** cambie el estado de un módulo, se añada o retire una evidencia o un caso de estudio, cambie la estructura de módulos o enlaces, o se añada una ruta de lectura.
 - **No actualizar por:** cambios internos que no afecten a lo que el lector necesita para orientarse.
 - **Fuente única:** el mapa y los estados están en el README; esta guía es la referencia para leerlos, y la web y el perfil resumen y enlazan.

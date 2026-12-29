@@ -1,0 +1,26 @@
+
+
+╭─ STRIX ──────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Penetration test initiated                                                  │
+│                                                                              │
+│  Target  http://host.docker.internal:8080                                    │
+│  Output  strix_runs/host-docker-internal-8080_4484                           │
+│                                                                              │
+│  Vulnerabilities will be displayed in real-time.                             │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+╭─ STRIX ──────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Penetration test in progress                                                │
+│                                                                              │
+│  Waiting for the first model response...                                     │
+│                                                                              │
+│  Model litellm/openai/llama3.1:8b                                            │
+│  Vulnerabilities 0                                                           │
+│                                                                              │
+│  Cost $0.0000 · Tokens 0                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯

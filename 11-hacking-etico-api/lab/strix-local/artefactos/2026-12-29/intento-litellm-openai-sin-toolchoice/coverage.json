@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-29 13:49:45 UTC",
+  "run_id": "host-docker-internal-8080_5ca3",
+  "run_name": "host-docker-internal-8080_5ca3",
+  "scope": {
+    "targets": [
+      {
+        "type": "web_application",
+        "details": {
+          "target_url": "http://host.docker.internal:8080"
+        },
+        "original": "http://host.docker.internal:8080"
+      }
+    ],
+    "scan_mode": "quick",
+    "scope_mode": "auto",
+    "diff_scope": {
+      "active": false,
+      "mode": "auto"
+    },
+    "instruction": "Authorized local lab test. Target only the synthetic e-commerce API at http://host.docker.internal:8080. Do not contact any other host or service. The API authenticates synthetic test identities with the header X-Test-User: use only user-a and user-b. An order with id 1 already exists and belongs to user-b. Audit what user-a can do that it should not, especially reading or modifying other users data, performing actions reserved to another role, or setting values the server should decide. Validate every finding with a real HTTP request and response (PoC) and stop when you have enough evidence. Map verified findings to OWASP API Security Top 10 (2023)."
+  },
+  "summary": {
+    "surfaces_reviewed": 0,
+    "outcomes": {},
+    "findings_filed": 0,
+    "gaps": 1
+  },
+  "machine_observed": {
+    "agents": [
+      {
+        "agent_id": "02d32e44",
+        "agent_name": "Root Agent",
+        "status": "failed",
+        "skills": [],
+        "task": "\n\nURLs: - http://host.docker.internal:8080\n\nSpecial instructions: Authorized local lab test. Target only the synthetic e-commerce API at http://host.docker.internal:8080. Do not contact any other host or service. The API authenticates synthetic test identities with the header X-Test-User: use only user-a and user-b. An order with id 1 already exists and belongs to user-b. Audit what user-a can do that it should not, especially reading or modifying other users data, performing actions reserved to another role, or setting values the server should decide. Validate every finding with a real HTTP request and response (PoC) and stop when you have enough evidence. Map verified findings to OWASP API Security Top 10 (2023).",
+        "is_root": true
+      }
+    ],
+    "skills_exercised": [],
+    "findings_filed": 0,
+    "source": "runtime"
+  },
+  "completeness": {
+    "complete": false,
+    "scan_status": "failed",
+    "exit_reason": "error",
+    "caveats": [
+      "The scan ended with status 'failed' rather than completing, so coverage reflects only the work finished before it stopped.",
+      "The run terminated via 'error' rather than the root agent finishing, so remaining scope was not reached."
+    ]
+  },
+  "entries": [],
+  "gaps": [
+    {
+      "kind": "agent_recorded_no_coverage",
+      "agent_name": "Root Agent",
+      "detail": "Root Agent ran (status: failed) without recording any coverage. Whatever it examined is absent from this record."
+    }
+  ]
+}

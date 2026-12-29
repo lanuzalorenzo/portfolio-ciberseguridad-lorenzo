@@ -4,7 +4,12 @@
 set -u
 cd "$HOME/strix-run"
 export STRIX_LLM="ollama/llama3.1:8b"
-export LLM_API_BASE="http://127.0.0.1:11434"
+export LLM_API_BASE="http://10.0.2.2:11434"
+export LLM_PREFLIGHT_TIMEOUT="180"
+export LITELLM_LOCAL_MODEL_COST_MAP="True"
+export LLM_STREAM_FIRST_EVENT_TIMEOUT="600"
+export LLM_STREAM_TOTAL_TIMEOUT="1800"
+export LLM_STREAM_IDLE_TIMEOUT="300"
 export STRIX_TELEMETRY="false"
 export STRIX_REASONING_EFFORT="none"
 export STRIX_SANDBOX_MEM_LIMIT="2g"
@@ -17,4 +22,4 @@ INSTRUCCION="Authorized local lab test. Target only the synthetic e-commerce API
 exec timeout 1800 "$HOME/strix-venv/bin/strix" -n \
   -t http://host.docker.internal:8080 \
   --instruction "$INSTRUCCION" \
-  --max-turns 8 -m quick
+  --max-turns 5 -m quick

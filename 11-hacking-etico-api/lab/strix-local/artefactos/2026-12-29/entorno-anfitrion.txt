@@ -1,0 +1,5 @@
+fecha_utc=2026-12-29
+anfitrion=Linux 7.0.0-44-generic x86_64 GNU/Linux
+gpu=NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 595.112.07
+ollama_version=0.40.18
+nota=Volcado tomado en el anfitrion al cerrar la sesion, despues de retirar la VM y el modelo; la version de Ollama es la de la ejecucion.

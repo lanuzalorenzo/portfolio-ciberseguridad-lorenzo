@@ -1,0 +1,118 @@
+2026-12-29 13:46:26.275 INFO    host-docker-internal-8080_5ca3 - strix.core.runner: Starting Strix scan host-docker-internal-8080_5ca3 (image=ghcr.io/usestrix/strix-sandbox:1.4.2, max_turns=4, interactive=False, run_dir=strix-run/strix_runs/host-docker-internal-8080_5ca3)
+2026-12-29 13:46:26.275 INFO    host-docker-internal-8080_5ca3 - strix.config.models: OpenAI API route for litellm/openai/llama3.1:8b: chat_completions
+2026-12-29 13:46:26.275 INFO    host-docker-internal-8080_5ca3 - strix.core.runner: LLM model resolved: litellm/openai/llama3.1:8b
+2026-12-29 13:46:26.276 INFO    host-docker-internal-8080_5ca3 - strix.core.runner: Bringing up sandbox session for scan host-docker-internal-8080_5ca3
+2026-12-29 13:46:26.276 DEBUG   host-docker-internal-8080_5ca3 - strix.runtime.backends: Selected sandbox backend: docker
+2026-12-29 13:46:26.276 INFO    host-docker-internal-8080_5ca3 - strix.runtime.session_manager: Creating sandbox session for scan host-docker-internal-8080_5ca3 (backend=docker, image=ghcr.io/usestrix/strix-sandbox:1.4.2)
+2026-12-29 13:46:26.480 DEBUG   host-docker-internal-8080_5ca3 - strix.runtime.docker_client: Creating sandbox container: image=ghcr.io/usestrix/strix-sandbox:1.4.2 caps=['NET_ADMIN', 'NET_RAW'] exposed_ports=[48080]
+2026-12-29 13:46:26.759 INFO    host-docker-internal-8080_5ca3 - strix.runtime.docker_client: Sandbox container created: id=0743326a033b image=ghcr.io/usestrix/strix-sandbox:1.4.2
+2026-12-29 13:46:27.674 DEBUG   host-docker-internal-8080_5ca3 - strix.runtime.session_manager: Caido host endpoint resolved: http://127.0.0.1:32770
+2026-12-29 13:46:27.674 INFO    host-docker-internal-8080_5ca3 - strix.runtime.session_manager: Sandbox session for scan host-docker-internal-8080_5ca3 ready and cached
+2026-12-29 13:46:27.674 INFO    host-docker-internal-8080_5ca3 - strix.core.runner: Sandbox ready for scan host-docker-internal-8080_5ca3
+2026-12-29 13:46:27.676 DEBUG   host-docker-internal-8080_5ca3 - strix.skills: Loaded skill: scan_modes/quick -> quick
+2026-12-29 13:46:27.680 DEBUG   host-docker-internal-8080_5ca3 - strix.skills: Loaded skill: tooling/agent_browser -> agent_browser
+2026-12-29 13:46:27.681 DEBUG   host-docker-internal-8080_5ca3 - strix.skills: Loaded skill: tooling/python -> python
+2026-12-29 13:46:27.683 DEBUG   host-docker-internal-8080_5ca3 - strix.skills: Loaded skill: analysis/counterevidence -> counterevidence
+2026-12-29 13:46:27.684 DEBUG   host-docker-internal-8080_5ca3 - strix.skills: Loaded skill: analysis/severity_calibration -> severity_calibration
+2026-12-29 13:46:27.685 DEBUG   host-docker-internal-8080_5ca3 - strix.skills: Loaded skill: coordination/root_agent -> root_agent
+2026-12-29 13:46:27.686 DEBUG   host-docker-internal-8080_5ca3 - strix.skills: load_skills: 6 skill(s) resolved
+2026-12-29 13:46:27.707 DEBUG   host-docker-internal-8080_5ca3 - strix.agents.prompt: render_system_prompt: scan_mode=quick root=True whitebox=False skills=6 prompt_len=107103
+2026-12-29 13:46:27.707 INFO    host-docker-internal-8080_5ca3 - strix.agents.factory: Built root agent 'Root Agent' (skills=0, tools=45, scan_mode=quick, whitebox=False)
+2026-12-29 13:46:27.707 INFO    host-docker-internal-8080_5ca3 - strix.core.agents: agent.register 02d32e44 (Root Agent) parent=-
+2026-12-29 13:46:27.823 INFO    host-docker-internal-8080_5ca3 - strix.runtime.caido_bootstrap: Bootstrapping Caido client (host=http://127.0.0.1:32770, container=http://127.0.0.1:48080)
+2026-12-29 13:46:27.884 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-29 13:46:27.886 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Setting current trace: no-op
+2026-12-29 13:46:27.887 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:46:27.895 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:46:27.895 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-29 13:46:27.895 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:46:27.897 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: No conversation_id available for request
+2026-12-29 13:46:27.897 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:46:27.899 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Calling LLM
+2026-12-29 13:46:28.272 INFO    host-docker-internal-8080_5ca3 - strix.runtime.caido_bootstrap: Caido project selected: 527b2081-910b-4205-a4b0-8e02db24690c
+2026-12-29 13:48:54.655 DEBUG   host-docker-internal-8080_5ca3 - strix.llm.request_log: llm_request route=litellm provider=openai upstream=- upstream_error=- model=llama3.1:8b host=10.0.2.2 outcome=success status=200 request_id=- response_id=chatcmpl-e1bec5a1-b4ae-4648-bdf0-4b09d611fe3a stream=1 duration_ms=146624 ttft_ms=1319 req_bytes=247053 res_bytes=528 finish=stop in=16386 out=305 cached=16385 cost=- agent=02d32e44 attempt=0
+2026-12-29 13:48:54.665 DEBUG   host-docker-internal-8080_5ca3 - strix.report.usage: LiteLLM cost estimate unavailable for model openai/llama3.1:8b
+2026-12-29 13:48:54.680 INFO    host-docker-internal-8080_5ca3 - strix.report.coverage: Saved coverage record to: strix-run/strix_runs/host-docker-internal-8080_5ca3/coverage.json (0 surface(s), 1 gap(s))
+2026-12-29 13:48:54.681 INFO    host-docker-internal-8080_5ca3 - strix.report.sarif: Wrote SARIF 2.1.0 report: strix-run/strix_runs/host-docker-internal-8080_5ca3/findings.sarif (0 results)
+2026-12-29 13:48:54.682 INFO    host-docker-internal-8080_5ca3 - strix.report.state: Essential scan data saved to: strix-run/strix_runs/host-docker-internal-8080_5ca3
+2026-12-29 13:48:54.683 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-29 13:48:54.683 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Turn 1 complete, next_step type=NextStepFinalOutput
+2026-12-29 13:48:54.725 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Resetting current trace
+2026-12-29 13:48:54.727 WARNING host-docker-internal-8080_5ca3 - strix.core.execution: agent 02d32e44 ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (1/4): Based on the provided documentation, I can help you generate the Python code for the specified use case.  Here's a Python code snippet that implements the functionality described in the documentation: ```python from caido import Caiedo  # Set up the Caiedo client client = Caiedo()  # Define the targ
+2026-12-29 13:48:54.773 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-29 13:48:54.776 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Setting current trace: no-op
+2026-12-29 13:48:54.776 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:48:54.786 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:48:54.786 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-29 13:48:54.786 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:48:54.787 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: No conversation_id available for request
+2026-12-29 13:48:54.788 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:48:54.790 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Calling LLM
+2026-12-29 13:49:21.930 DEBUG   host-docker-internal-8080_5ca3 - strix.llm.request_log: llm_request route=litellm provider=openai upstream=- upstream_error=- model=llama3.1:8b host=10.0.2.2 outcome=success status=200 request_id=- response_id=chatcmpl-ccb37636-9411-4a70-90f3-473fef7fe860 stream=1 duration_ms=27124 ttft_ms=1642 req_bytes=249034 res_bytes=526 finish=stop in=16386 out=57 cached=16385 cost=- agent=02d32e44 attempt=0
+2026-12-29 13:49:21.931 DEBUG   host-docker-internal-8080_5ca3 - strix.report.usage: LiteLLM cost estimate unavailable for model openai/llama3.1:8b
+2026-12-29 13:49:21.950 INFO    host-docker-internal-8080_5ca3 - strix.report.coverage: Saved coverage record to: strix-run/strix_runs/host-docker-internal-8080_5ca3/coverage.json (0 surface(s), 1 gap(s))
+2026-12-29 13:49:21.951 INFO    host-docker-internal-8080_5ca3 - strix.report.sarif: Wrote SARIF 2.1.0 report: strix-run/strix_runs/host-docker-internal-8080_5ca3/findings.sarif (0 results)
+2026-12-29 13:49:21.951 INFO    host-docker-internal-8080_5ca3 - strix.report.state: Essential scan data saved to: strix-run/strix_runs/host-docker-internal-8080_5ca3
+2026-12-29 13:49:21.952 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-29 13:49:21.952 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Turn 1 complete, next_step type=NextStepFinalOutput
+2026-12-29 13:49:22.007 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Resetting current trace
+2026-12-29 13:49:22.008 WARNING host-docker-internal-8080_5ca3 - strix.core.execution: agent 02d32e44 ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (2/4): In this case, the instruction is to call a tool if the previous response ended the autonomous run without a lifecycle tool call. Since the work is not complete, the appropriate tool to call is `list_reports` to retrieve the list of vulnerability reports filed so far in this scan.
+2026-12-29 13:49:22.063 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-29 13:49:22.065 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Setting current trace: no-op
+2026-12-29 13:49:22.065 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:49:22.073 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:49:22.073 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-29 13:49:22.073 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:49:22.074 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: No conversation_id available for request
+2026-12-29 13:49:22.075 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:49:22.077 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Calling LLM
+2026-12-29 13:49:32.581 DEBUG   host-docker-internal-8080_5ca3 - strix.llm.request_log: llm_request route=litellm provider=openai upstream=- upstream_error=- model=llama3.1:8b host=10.0.2.2 outcome=success status=200 request_id=- response_id=chatcmpl-5f34ae60-1766-458c-a81b-787f0f33c5ba stream=1 duration_ms=10483 ttft_ms=4043 req_bytes=249772 res_bytes=526 finish=stop in=16386 out=15 cached=16377 cost=- agent=02d32e44 attempt=0
+2026-12-29 13:49:32.582 DEBUG   host-docker-internal-8080_5ca3 - strix.report.usage: LiteLLM cost estimate unavailable for model openai/llama3.1:8b
+2026-12-29 13:49:32.598 INFO    host-docker-internal-8080_5ca3 - strix.report.coverage: Saved coverage record to: strix-run/strix_runs/host-docker-internal-8080_5ca3/coverage.json (0 surface(s), 1 gap(s))
+2026-12-29 13:49:32.599 INFO    host-docker-internal-8080_5ca3 - strix.report.sarif: Wrote SARIF 2.1.0 report: strix-run/strix_runs/host-docker-internal-8080_5ca3/findings.sarif (0 results)
+2026-12-29 13:49:32.600 INFO    host-docker-internal-8080_5ca3 - strix.report.state: Essential scan data saved to: strix-run/strix_runs/host-docker-internal-8080_5ca3
+2026-12-29 13:49:32.600 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-29 13:49:32.601 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Turn 1 complete, next_step type=NextStepFinalOutput
+2026-12-29 13:49:32.655 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Resetting current trace
+2026-12-29 13:49:32.656 WARNING host-docker-internal-8080_5ca3 - strix.core.execution: agent 02d32e44 ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (3/4): I will call the `finish_scan` tool to conclude the scan.
+2026-12-29 13:49:32.710 DEBUG   host-docker-internal-8080_5ca3 - strix.llm.context_budget: No LiteLLM model info for 'litellm/openai/llama3.1:8b'; using configured fallbacks
+2026-12-29 13:49:32.745 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-29 13:49:32.747 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Setting current trace: no-op
+2026-12-29 13:49:32.747 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:49:32.756 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:49:32.756 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-29 13:49:32.757 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:49:32.758 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: No conversation_id available for request
+2026-12-29 13:49:32.759 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:49:32.761 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Calling LLM
+2026-12-29 13:49:42.664 DEBUG   host-docker-internal-8080_5ca3 - strix.llm.request_log: llm_request route=litellm provider=openai upstream=- upstream_error=- model=llama3.1:8b host=10.0.2.2 outcome=success status=200 request_id=- response_id=chatcmpl-ce412ebb-59a1-41ca-9fc5-58388ae99d97 stream=1 duration_ms=9892 ttft_ms=4269 req_bytes=250286 res_bytes=526 finish=stop in=16386 out=13 cached=16377 cost=- agent=02d32e44 attempt=0
+2026-12-29 13:49:42.665 DEBUG   host-docker-internal-8080_5ca3 - strix.report.usage: LiteLLM cost estimate unavailable for model openai/llama3.1:8b
+2026-12-29 13:49:42.690 INFO    host-docker-internal-8080_5ca3 - strix.report.coverage: Saved coverage record to: strix-run/strix_runs/host-docker-internal-8080_5ca3/coverage.json (0 surface(s), 1 gap(s))
+2026-12-29 13:49:42.691 INFO    host-docker-internal-8080_5ca3 - strix.report.sarif: Wrote SARIF 2.1.0 report: strix-run/strix_runs/host-docker-internal-8080_5ca3/findings.sarif (0 results)
+2026-12-29 13:49:42.691 INFO    host-docker-internal-8080_5ca3 - strix.report.state: Essential scan data saved to: strix-run/strix_runs/host-docker-internal-8080_5ca3
+2026-12-29 13:49:42.692 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-29 13:49:42.692 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Turn 1 complete, next_step type=NextStepFinalOutput
+2026-12-29 13:49:42.744 DEBUG   host-docker-internal-8080_5ca3 - openai.agents: Resetting current trace
+2026-12-29 13:49:42.744 WARNING host-docker-internal-8080_5ca3 - strix.core.execution: agent 02d32e44 ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (4/4): I will call the finish_scan tool to finalize the scan.
+2026-12-29 13:49:42.744 INFO    host-docker-internal-8080_5ca3 - strix.core.agents: agent.status 02d32e44=crashed
+2026-12-29 13:49:42.745 ERROR   host-docker-internal-8080_5ca3 - strix.core.runner: Strix scan host-docker-internal-8080_5ca3 failed
+Traceback (most recent call last):
+  File "strix-venv/lib/python3.12/site-packages/strix/core/runner.py", line 769, in run_strix_scan
+    result = await run_agent_loop(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 258, in run_agent_loop
+    return await _run_agent_loop(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 319, in _run_agent_loop
+    result = await _run_until_lifecycle(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 687, in _run_until_lifecycle
+    return await _exhausted_recovery(coordinator, agent_id, result, interactive=interactive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 715, in _exhausted_recovery
+    raise MaxTurnsExceeded(
+agents.exceptions.MaxTurnsExceeded: Agent exhausted recovery attempts without calling finish_scan or agent_finish.
+2026-12-29 13:49:42.746 INFO    host-docker-internal-8080_5ca3 - strix.core.agents: agent.status 02d32e44=failed
+2026-12-29 13:49:42.746 INFO    host-docker-internal-8080_5ca3 - strix.core.runner: Tearing down sandbox session for scan host-docker-internal-8080_5ca3
+2026-12-29 13:49:43.982 INFO    host-docker-internal-8080_5ca3 - strix.runtime.session_manager: Cleaned up sandbox session for scan host-docker-internal-8080_5ca3
+2026-12-29 13:49:43.982 INFO    host-docker-internal-8080_5ca3 - strix.core.runner: Strix scan host-docker-internal-8080_5ca3 done

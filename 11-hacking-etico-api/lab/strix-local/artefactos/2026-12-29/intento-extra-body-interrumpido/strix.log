@@ -1,0 +1,42 @@
+2026-12-29 13:50:51.292 INFO    host-docker-internal-8080_4484 - strix.core.runner: Starting Strix scan host-docker-internal-8080_4484 (image=ghcr.io/usestrix/strix-sandbox:1.4.2, max_turns=3, interactive=False, run_dir=strix-run/strix_runs/host-docker-internal-8080_4484)
+2026-12-29 13:50:51.292 INFO    host-docker-internal-8080_4484 - strix.config.models: OpenAI API route for litellm/openai/llama3.1:8b: chat_completions
+2026-12-29 13:50:51.292 INFO    host-docker-internal-8080_4484 - strix.core.runner: LLM model resolved: litellm/openai/llama3.1:8b
+2026-12-29 13:50:51.292 INFO    host-docker-internal-8080_4484 - strix.core.runner: Bringing up sandbox session for scan host-docker-internal-8080_4484
+2026-12-29 13:50:51.292 DEBUG   host-docker-internal-8080_4484 - strix.runtime.backends: Selected sandbox backend: docker
+2026-12-29 13:50:51.293 INFO    host-docker-internal-8080_4484 - strix.runtime.session_manager: Creating sandbox session for scan host-docker-internal-8080_4484 (backend=docker, image=ghcr.io/usestrix/strix-sandbox:1.4.2)
+2026-12-29 13:50:51.510 DEBUG   host-docker-internal-8080_4484 - strix.runtime.docker_client: Creating sandbox container: image=ghcr.io/usestrix/strix-sandbox:1.4.2 caps=['NET_ADMIN', 'NET_RAW'] exposed_ports=[48080]
+2026-12-29 13:50:51.790 INFO    host-docker-internal-8080_4484 - strix.runtime.docker_client: Sandbox container created: id=c02fdb2dd7f6 image=ghcr.io/usestrix/strix-sandbox:1.4.2
+2026-12-29 13:50:52.376 DEBUG   host-docker-internal-8080_4484 - strix.runtime.session_manager: Caido host endpoint resolved: http://127.0.0.1:32771
+2026-12-29 13:50:52.376 INFO    host-docker-internal-8080_4484 - strix.runtime.session_manager: Sandbox session for scan host-docker-internal-8080_4484 ready and cached
+2026-12-29 13:50:52.376 INFO    host-docker-internal-8080_4484 - strix.core.runner: Sandbox ready for scan host-docker-internal-8080_4484
+2026-12-29 13:50:52.378 DEBUG   host-docker-internal-8080_4484 - strix.skills: Loaded skill: scan_modes/quick -> quick
+2026-12-29 13:50:52.383 DEBUG   host-docker-internal-8080_4484 - strix.skills: Loaded skill: tooling/agent_browser -> agent_browser
+2026-12-29 13:50:52.383 DEBUG   host-docker-internal-8080_4484 - strix.skills: Loaded skill: tooling/python -> python
+2026-12-29 13:50:52.385 DEBUG   host-docker-internal-8080_4484 - strix.skills: Loaded skill: analysis/counterevidence -> counterevidence
+2026-12-29 13:50:52.386 DEBUG   host-docker-internal-8080_4484 - strix.skills: Loaded skill: analysis/severity_calibration -> severity_calibration
+2026-12-29 13:50:52.388 DEBUG   host-docker-internal-8080_4484 - strix.skills: Loaded skill: coordination/root_agent -> root_agent
+2026-12-29 13:50:52.388 DEBUG   host-docker-internal-8080_4484 - strix.skills: load_skills: 6 skill(s) resolved
+2026-12-29 13:50:52.410 DEBUG   host-docker-internal-8080_4484 - strix.agents.prompt: render_system_prompt: scan_mode=quick root=True whitebox=False skills=6 prompt_len=107103
+2026-12-29 13:50:52.410 INFO    host-docker-internal-8080_4484 - strix.agents.factory: Built root agent 'Root Agent' (skills=0, tools=45, scan_mode=quick, whitebox=False)
+2026-12-29 13:50:52.410 INFO    host-docker-internal-8080_4484 - strix.core.agents: agent.register dd32d3b8 (Root Agent) parent=-
+2026-12-29 13:50:52.523 INFO    host-docker-internal-8080_4484 - strix.runtime.caido_bootstrap: Bootstrapping Caido client (host=http://127.0.0.1:32771, container=http://127.0.0.1:48080)
+2026-12-29 13:50:52.582 DEBUG   host-docker-internal-8080_4484 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-29 13:50:52.585 DEBUG   host-docker-internal-8080_4484 - openai.agents: Setting current trace: no-op
+2026-12-29 13:50:52.585 DEBUG   host-docker-internal-8080_4484 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:50:52.593 DEBUG   host-docker-internal-8080_4484 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:50:52.593 DEBUG   host-docker-internal-8080_4484 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-29 13:50:52.593 DEBUG   host-docker-internal-8080_4484 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:50:52.595 DEBUG   host-docker-internal-8080_4484 - openai.agents: No conversation_id available for request
+2026-12-29 13:50:52.595 DEBUG   host-docker-internal-8080_4484 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:50:52.597 DEBUG   host-docker-internal-8080_4484 - openai.agents: Calling LLM
+2026-12-29 13:50:52.997 INFO    host-docker-internal-8080_4484 - strix.runtime.caido_bootstrap: Caido project selected: 4b08dd81-f0f4-4b77-8755-cd1aaf85f030
+2026-12-29 13:54:15.738 INFO    - - strix.report.coverage: Saved coverage record to: strix-run/strix_runs/host-docker-internal-8080_4484/coverage.json (0 surface(s), 1 gap(s))
+2026-12-29 13:54:15.740 INFO    - - strix.report.sarif: Wrote SARIF 2.1.0 report: strix-run/strix_runs/host-docker-internal-8080_4484/findings.sarif (0 results)
+2026-12-29 13:54:15.741 INFO    - - strix.report.state: Essential scan data saved to: strix-run/strix_runs/host-docker-internal-8080_4484
+2026-12-29 13:54:15.747 WARNING host-docker-internal-8080_4484 - strix.llm.request_log: llm_request route=litellm provider=- upstream=- upstream_error=- model=litellm/openai/llama3.1:8b host=10.0.2.2 outcome=error status=- request_id=- response_id=- stream=1 duration_ms=203151 ttft_ms=1182 req_bytes=244873 res_bytes=- finish=- in=- out=- cached=- cost=- agent=dd32d3b8 attempt=0 error=CancelledError: attempt cancelled before the reply was consumed
+2026-12-29 13:54:15.747 DEBUG   host-docker-internal-8080_4484 - openai.agents: Resetting current trace
+2026-12-29 13:54:15.748 INFO    host-docker-internal-8080_4484 - strix.core.runner: Scan host-docker-internal-8080_4484 interrupted by the user
+2026-12-29 13:54:15.748 INFO    host-docker-internal-8080_4484 - strix.core.agents: agent.status dd32d3b8=running
+2026-12-29 13:54:15.750 INFO    host-docker-internal-8080_4484 - strix.core.runner: Tearing down sandbox session for scan host-docker-internal-8080_4484
+2026-12-29 13:54:16.936 INFO    host-docker-internal-8080_4484 - strix.runtime.session_manager: Cleaned up sandbox session for scan host-docker-internal-8080_4484
+2026-12-29 13:54:16.937 INFO    host-docker-internal-8080_4484 - strix.core.runner: Strix scan host-docker-internal-8080_4484 done

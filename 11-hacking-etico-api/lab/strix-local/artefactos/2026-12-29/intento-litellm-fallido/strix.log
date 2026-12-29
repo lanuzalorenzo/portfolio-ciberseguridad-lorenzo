@@ -1,0 +1,135 @@
+2026-12-29 13:29:35.463 INFO    host-docker-internal-8080_be59 - strix.core.runner: Starting Strix scan host-docker-internal-8080_be59 (image=ghcr.io/usestrix/strix-sandbox:1.4.2, max_turns=5, interactive=False, run_dir=strix-run/strix_runs/host-docker-internal-8080_be59)
+2026-12-29 13:29:35.463 INFO    host-docker-internal-8080_be59 - strix.config.models: OpenAI API route for ollama/llama3.1:8b: chat_completions
+2026-12-29 13:29:35.463 INFO    host-docker-internal-8080_be59 - strix.core.runner: LLM model resolved: ollama/llama3.1:8b
+2026-12-29 13:29:35.463 INFO    host-docker-internal-8080_be59 - strix.core.runner: Bringing up sandbox session for scan host-docker-internal-8080_be59
+2026-12-29 13:29:35.463 DEBUG   host-docker-internal-8080_be59 - strix.runtime.backends: Selected sandbox backend: docker
+2026-12-29 13:29:35.464 INFO    host-docker-internal-8080_be59 - strix.runtime.session_manager: Creating sandbox session for scan host-docker-internal-8080_be59 (backend=docker, image=ghcr.io/usestrix/strix-sandbox:1.4.2)
+2026-12-29 13:29:35.652 DEBUG   host-docker-internal-8080_be59 - strix.runtime.docker_client: Creating sandbox container: image=ghcr.io/usestrix/strix-sandbox:1.4.2 caps=['NET_ADMIN', 'NET_RAW'] exposed_ports=[48080]
+2026-12-29 13:29:35.943 INFO    host-docker-internal-8080_be59 - strix.runtime.docker_client: Sandbox container created: id=4c51ce1736b0 image=ghcr.io/usestrix/strix-sandbox:1.4.2
+2026-12-29 13:29:36.548 DEBUG   host-docker-internal-8080_be59 - strix.runtime.session_manager: Caido host endpoint resolved: http://127.0.0.1:32768
+2026-12-29 13:29:36.548 INFO    host-docker-internal-8080_be59 - strix.runtime.session_manager: Sandbox session for scan host-docker-internal-8080_be59 ready and cached
+2026-12-29 13:29:36.548 INFO    host-docker-internal-8080_be59 - strix.core.runner: Sandbox ready for scan host-docker-internal-8080_be59
+2026-12-29 13:29:36.550 DEBUG   host-docker-internal-8080_be59 - strix.skills: Loaded skill: scan_modes/quick -> quick
+2026-12-29 13:29:36.557 DEBUG   host-docker-internal-8080_be59 - strix.skills: Loaded skill: tooling/agent_browser -> agent_browser
+2026-12-29 13:29:36.557 DEBUG   host-docker-internal-8080_be59 - strix.skills: Loaded skill: tooling/python -> python
+2026-12-29 13:29:36.559 DEBUG   host-docker-internal-8080_be59 - strix.skills: Loaded skill: analysis/counterevidence -> counterevidence
+2026-12-29 13:29:36.560 DEBUG   host-docker-internal-8080_be59 - strix.skills: Loaded skill: analysis/severity_calibration -> severity_calibration
+2026-12-29 13:29:36.561 DEBUG   host-docker-internal-8080_be59 - strix.skills: Loaded skill: coordination/root_agent -> root_agent
+2026-12-29 13:29:36.561 DEBUG   host-docker-internal-8080_be59 - strix.skills: load_skills: 6 skill(s) resolved
+2026-12-29 13:29:36.582 DEBUG   host-docker-internal-8080_be59 - strix.agents.prompt: render_system_prompt: scan_mode=quick root=True whitebox=False skills=6 prompt_len=107103
+2026-12-29 13:29:36.583 INFO    host-docker-internal-8080_be59 - strix.agents.factory: Built root agent 'Root Agent' (skills=0, tools=45, scan_mode=quick, whitebox=False)
+2026-12-29 13:29:36.583 INFO    host-docker-internal-8080_be59 - strix.core.agents: agent.register 633a4cba (Root Agent) parent=-
+2026-12-29 13:29:36.716 INFO    host-docker-internal-8080_be59 - strix.runtime.caido_bootstrap: Bootstrapping Caido client (host=http://127.0.0.1:32768, container=http://127.0.0.1:48080)
+2026-12-29 13:29:36.780 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-29 13:29:36.781 DEBUG   host-docker-internal-8080_be59 - openai.agents: Setting current trace: no-op
+2026-12-29 13:29:36.781 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:29:36.787 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:29:36.787 DEBUG   host-docker-internal-8080_be59 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-29 13:29:36.787 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:29:36.788 DEBUG   host-docker-internal-8080_be59 - openai.agents: No conversation_id available for request
+2026-12-29 13:29:36.789 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:29:36.791 DEBUG   host-docker-internal-8080_be59 - openai.agents: Calling LLM
+2026-12-29 13:29:37.159 INFO    host-docker-internal-8080_be59 - strix.runtime.caido_bootstrap: Caido project selected: a340cc6e-653b-4150-ab88-816dde96fb0e
+2026-12-29 13:35:40.838 DEBUG   host-docker-internal-8080_be59 - strix.llm.request_log: llm_request route=litellm provider=ollama_chat upstream=- upstream_error=- model=llama3.1:8b host=10.0.2.2 outcome=success status=200 request_id=- response_id=125dfccc-fb81-40bd-947a-0d47984ec15c stream=1 duration_ms=363911 ttft_ms=76570 req_bytes=246927 res_bytes=371 finish=stop in=16386 out=526 cached=- cost=0.000000 agent=633a4cba attempt=0
+2026-12-29 13:35:40.848 DEBUG   host-docker-internal-8080_be59 - strix.report.usage: LiteLLM cost estimate unavailable for model ollama/llama3.1:8b
+2026-12-29 13:35:40.861 INFO    host-docker-internal-8080_be59 - strix.report.coverage: Saved coverage record to: strix-run/strix_runs/host-docker-internal-8080_be59/coverage.json (0 surface(s), 1 gap(s))
+2026-12-29 13:35:40.863 INFO    host-docker-internal-8080_be59 - strix.report.sarif: Wrote SARIF 2.1.0 report: strix-run/strix_runs/host-docker-internal-8080_be59/findings.sarif (0 results)
+2026-12-29 13:35:40.863 INFO    host-docker-internal-8080_be59 - strix.report.state: Essential scan data saved to: strix-run/strix_runs/host-docker-internal-8080_be59
+2026-12-29 13:35:40.864 DEBUG   host-docker-internal-8080_be59 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-29 13:35:40.864 DEBUG   host-docker-internal-8080_be59 - openai.agents: Turn 1 complete, next_step type=NextStepFinalOutput
+2026-12-29 13:35:40.918 DEBUG   host-docker-internal-8080_be59 - openai.agents: Resetting current trace
+2026-12-29 13:35:40.920 WARNING host-docker-internal-8080_be59 - strix.core.execution: agent 633a4cba ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (1/5): Based on the provided instructions, I will write a Python script to test the synthetic e-commerce API at http://host.docker.internal:8080. The script will authenticate with the header X-Test-User using user-a and user-b, and will focus on identifying vulnerabilities in the API.  ```python import req
+2026-12-29 13:35:40.968 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-29 13:35:40.970 DEBUG   host-docker-internal-8080_be59 - openai.agents: Setting current trace: no-op
+2026-12-29 13:35:40.970 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:35:40.978 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:35:40.978 DEBUG   host-docker-internal-8080_be59 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-29 13:35:40.978 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:35:40.980 DEBUG   host-docker-internal-8080_be59 - openai.agents: No conversation_id available for request
+2026-12-29 13:35:40.980 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:35:40.981 DEBUG   host-docker-internal-8080_be59 - openai.agents: Calling LLM
+2026-12-29 13:38:41.161 DEBUG   host-docker-internal-8080_be59 - strix.llm.request_log: llm_request route=litellm provider=ollama_chat upstream=- upstream_error=- model=llama3.1:8b host=10.0.2.2 outcome=success status=200 request_id=- response_id=1951545f-34e7-45f0-8119-9b67ac59c766 stream=1 duration_ms=180172 ttft_ms=68669 req_bytes=249622 res_bytes=371 finish=stop in=16386 out=229 cached=- cost=0.000000 agent=633a4cba attempt=0
+2026-12-29 13:38:41.162 DEBUG   host-docker-internal-8080_be59 - strix.report.usage: LiteLLM cost estimate unavailable for model ollama/llama3.1:8b
+2026-12-29 13:38:41.181 INFO    host-docker-internal-8080_be59 - strix.report.coverage: Saved coverage record to: strix-run/strix_runs/host-docker-internal-8080_be59/coverage.json (0 surface(s), 1 gap(s))
+2026-12-29 13:38:41.183 INFO    host-docker-internal-8080_be59 - strix.report.sarif: Wrote SARIF 2.1.0 report: strix-run/strix_runs/host-docker-internal-8080_be59/findings.sarif (0 results)
+2026-12-29 13:38:41.184 INFO    host-docker-internal-8080_be59 - strix.report.state: Essential scan data saved to: strix-run/strix_runs/host-docker-internal-8080_be59
+2026-12-29 13:38:41.184 DEBUG   host-docker-internal-8080_be59 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-29 13:38:41.185 DEBUG   host-docker-internal-8080_be59 - openai.agents: Turn 1 complete, next_step type=NextStepFinalOutput
+2026-12-29 13:38:41.243 DEBUG   host-docker-internal-8080_be59 - openai.agents: Resetting current trace
+2026-12-29 13:38:41.244 WARNING host-docker-internal-8080_be59 - strix.core.execution: agent 633a4cba ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (2/5): It seems like you're describing a situation where an autonomous run has been interrupted, and you need to call a tool to continue. However, without more context, it's difficult to provide a specific answer. Could you please provide more information about what you're trying to accomplish and what too
+2026-12-29 13:38:41.292 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-29 13:38:41.293 DEBUG   host-docker-internal-8080_be59 - openai.agents: Setting current trace: no-op
+2026-12-29 13:38:41.294 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:38:41.301 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:38:41.301 DEBUG   host-docker-internal-8080_be59 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-29 13:38:41.301 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:38:41.302 DEBUG   host-docker-internal-8080_be59 - openai.agents: No conversation_id available for request
+2026-12-29 13:38:41.303 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:38:41.304 DEBUG   host-docker-internal-8080_be59 - openai.agents: Calling LLM
+2026-12-29 13:39:25.033 DEBUG   host-docker-internal-8080_be59 - strix.llm.request_log: llm_request route=litellm provider=ollama_chat upstream=- upstream_error=- model=llama3.1:8b host=10.0.2.2 outcome=success status=200 request_id=- response_id=cfc8cc52-ca58-4161-b9cd-f203fa223a98 stream=1 duration_ms=43719 ttft_ms=4171 req_bytes=251207 res_bytes=369 finish=stop in=16386 out=85 cached=- cost=0.000000 agent=633a4cba attempt=0
+2026-12-29 13:39:25.034 DEBUG   host-docker-internal-8080_be59 - strix.report.usage: LiteLLM cost estimate unavailable for model ollama/llama3.1:8b
+2026-12-29 13:39:25.055 INFO    host-docker-internal-8080_be59 - strix.report.coverage: Saved coverage record to: strix-run/strix_runs/host-docker-internal-8080_be59/coverage.json (0 surface(s), 1 gap(s))
+2026-12-29 13:39:25.056 INFO    host-docker-internal-8080_be59 - strix.report.sarif: Wrote SARIF 2.1.0 report: strix-run/strix_runs/host-docker-internal-8080_be59/findings.sarif (0 results)
+2026-12-29 13:39:25.056 INFO    host-docker-internal-8080_be59 - strix.report.state: Essential scan data saved to: strix-run/strix_runs/host-docker-internal-8080_be59
+2026-12-29 13:39:25.057 DEBUG   host-docker-internal-8080_be59 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-29 13:39:25.057 DEBUG   host-docker-internal-8080_be59 - openai.agents: Turn 1 complete, next_step type=NextStepFinalOutput
+2026-12-29 13:39:25.106 DEBUG   host-docker-internal-8080_be59 - openai.agents: Resetting current trace
+2026-12-29 13:39:25.107 WARNING host-docker-internal-8080_be59 - strix.core.execution: agent 633a4cba ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (3/5): Based on the provided information, it seems that the previous response was not able to complete the task, and the current response is a recovery attempt. The message indicates that a tool should be called to continue the work.  In this case, the tool that should be called is likely "finish_scan" bec
+2026-12-29 13:39:25.185 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-29 13:39:25.187 DEBUG   host-docker-internal-8080_be59 - openai.agents: Setting current trace: no-op
+2026-12-29 13:39:25.187 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:39:25.197 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:39:25.197 DEBUG   host-docker-internal-8080_be59 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-29 13:39:25.197 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:39:25.199 DEBUG   host-docker-internal-8080_be59 - openai.agents: No conversation_id available for request
+2026-12-29 13:39:25.200 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:39:25.203 DEBUG   host-docker-internal-8080_be59 - openai.agents: Calling LLM
+2026-12-29 13:40:21.939 DEBUG   host-docker-internal-8080_be59 - strix.llm.request_log: llm_request route=litellm provider=ollama_chat upstream=- upstream_error=- model=llama3.1:8b host=10.0.2.2 outcome=success status=200 request_id=- response_id=bec3c59b-1a39-4347-90aa-7f67911f31c7 stream=1 duration_ms=56728 ttft_ms=4300 req_bytes=252135 res_bytes=371 finish=stop in=16386 out=109 cached=- cost=0.000000 agent=633a4cba attempt=0
+2026-12-29 13:40:21.940 DEBUG   host-docker-internal-8080_be59 - strix.report.usage: LiteLLM cost estimate unavailable for model ollama/llama3.1:8b
+2026-12-29 13:40:21.957 INFO    host-docker-internal-8080_be59 - strix.report.coverage: Saved coverage record to: strix-run/strix_runs/host-docker-internal-8080_be59/coverage.json (0 surface(s), 1 gap(s))
+2026-12-29 13:40:21.958 INFO    host-docker-internal-8080_be59 - strix.report.sarif: Wrote SARIF 2.1.0 report: strix-run/strix_runs/host-docker-internal-8080_be59/findings.sarif (0 results)
+2026-12-29 13:40:21.959 INFO    host-docker-internal-8080_be59 - strix.report.state: Essential scan data saved to: strix-run/strix_runs/host-docker-internal-8080_be59
+2026-12-29 13:40:21.960 DEBUG   host-docker-internal-8080_be59 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-29 13:40:21.960 DEBUG   host-docker-internal-8080_be59 - openai.agents: Turn 1 complete, next_step type=NextStepFinalOutput
+2026-12-29 13:40:22.010 DEBUG   host-docker-internal-8080_be59 - openai.agents: Resetting current trace
+2026-12-29 13:40:22.011 WARNING host-docker-internal-8080_be59 - strix.core.execution: agent 633a4cba ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (4/5): The error message indicates that the previous response ended the autonomous run without a lifecycle tool call, which is not allowed in non-interactive mode. To resolve this, you should call a lifecycle tool to continue the run. Since the run is in non-interactive mode, you should call `finish_scan` 
+2026-12-29 13:40:22.082 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-29 13:40:22.083 DEBUG   host-docker-internal-8080_be59 - openai.agents: Setting current trace: no-op
+2026-12-29 13:40:22.083 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:40:22.091 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:40:22.091 DEBUG   host-docker-internal-8080_be59 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-29 13:40:22.091 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:40:22.092 DEBUG   host-docker-internal-8080_be59 - openai.agents: No conversation_id available for request
+2026-12-29 13:40:22.093 DEBUG   host-docker-internal-8080_be59 - openai.agents: Tracing is disabled. Not creating span
+2026-12-29 13:40:22.094 DEBUG   host-docker-internal-8080_be59 - openai.agents: Calling LLM
+2026-12-29 13:41:15.070 DEBUG   host-docker-internal-8080_be59 - strix.llm.request_log: llm_request route=litellm provider=ollama_chat upstream=- upstream_error=- model=llama3.1:8b host=10.0.2.2 outcome=success status=200 request_id=- response_id=4b68f6c9-47d5-4b9b-a826-44832e9057ca stream=1 duration_ms=52964 ttft_ms=4401 req_bytes=253168 res_bytes=371 finish=stop in=16386 out=103 cached=- cost=0.000000 agent=633a4cba attempt=0
+2026-12-29 13:41:15.071 DEBUG   host-docker-internal-8080_be59 - strix.report.usage: LiteLLM cost estimate unavailable for model ollama/llama3.1:8b
+2026-12-29 13:41:15.090 INFO    host-docker-internal-8080_be59 - strix.report.coverage: Saved coverage record to: strix-run/strix_runs/host-docker-internal-8080_be59/coverage.json (0 surface(s), 1 gap(s))
+2026-12-29 13:41:15.091 INFO    host-docker-internal-8080_be59 - strix.report.sarif: Wrote SARIF 2.1.0 report: strix-run/strix_runs/host-docker-internal-8080_be59/findings.sarif (0 results)
+2026-12-29 13:41:15.092 INFO    host-docker-internal-8080_be59 - strix.report.state: Essential scan data saved to: strix-run/strix_runs/host-docker-internal-8080_be59
+2026-12-29 13:41:15.092 DEBUG   host-docker-internal-8080_be59 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-29 13:41:15.093 DEBUG   host-docker-internal-8080_be59 - openai.agents: Turn 1 complete, next_step type=NextStepFinalOutput
+2026-12-29 13:41:15.142 DEBUG   host-docker-internal-8080_be59 - openai.agents: Resetting current trace
+2026-12-29 13:41:15.143 WARNING host-docker-internal-8080_be59 - strix.core.execution: agent 633a4cba ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (5/5): The response is an error message from the platform indicating that the previous run ended without a proper lifecycle tool call, which is required in non-interactive mode. The message suggests that the user should continue the run by calling a suitable tool, such as `finish_scan` if the work is compl
+2026-12-29 13:41:15.143 INFO    host-docker-internal-8080_be59 - strix.core.agents: agent.status 633a4cba=crashed
+2026-12-29 13:41:15.143 ERROR   host-docker-internal-8080_be59 - strix.core.runner: Strix scan host-docker-internal-8080_be59 failed
+Traceback (most recent call last):
+  File "strix-venv/lib/python3.12/site-packages/strix/core/runner.py", line 769, in run_strix_scan
+    result = await run_agent_loop(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 258, in run_agent_loop
+    return await _run_agent_loop(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 319, in _run_agent_loop
+    result = await _run_until_lifecycle(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 687, in _run_until_lifecycle
+    return await _exhausted_recovery(coordinator, agent_id, result, interactive=interactive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "strix-venv/lib/python3.12/site-packages/strix/core/execution.py", line 715, in _exhausted_recovery
+    raise MaxTurnsExceeded(
+agents.exceptions.MaxTurnsExceeded: Agent exhausted recovery attempts without calling finish_scan or agent_finish.
+2026-12-29 13:41:15.145 INFO    host-docker-internal-8080_be59 - strix.core.agents: agent.status 633a4cba=failed
+2026-12-29 13:41:15.145 INFO    host-docker-internal-8080_be59 - strix.core.runner: Tearing down sandbox session for scan host-docker-internal-8080_be59
+2026-12-29 13:41:16.598 INFO    host-docker-internal-8080_be59 - strix.runtime.session_manager: Cleaned up sandbox session for scan host-docker-internal-8080_be59
+2026-12-29 13:41:16.598 INFO    host-docker-internal-8080_be59 - strix.core.runner: Strix scan host-docker-internal-8080_be59 done
