@@ -15,7 +15,7 @@ Se usa la imagen oficial de VirtualBox en lugar de la ISO porque evita el instal
 ## 1. Descargar y verificar la imagen
 
 ```bash
-mkdir -p ~/Descargas/kali && cd ~/Descargas/kali
+mkdir -p "$HOME/Descargas/kali" && cd "$HOME/Descargas/kali"
 f=$(curl -fsSL https://cdimage.kali.org/current/SHA256SUMS | grep -oE 'kali-linux-[0-9.]+-virtualbox-amd64\.7z' | head -1)
 echo "$f"
 curl -L# -o "$f" "https://cdimage.kali.org/current/$f"
@@ -31,7 +31,7 @@ El `-L` no es opcional: `cdimage.kali.org/current` responde con una redirección
 No se extrae en `/tmp`: en muchas distribuciones es un `tmpfs` en memoria y la extracción aborta con la cuota agotada. Se extrae en la carpeta de máquinas virtuales.
 
 ```bash
-cd ~/Descargas/kali
+cd "$HOME/Descargas/kali"
 VB="$HOME/Maquinas virtuales"
 base="${f%.7z}"
 7z x "$f" -o"$VB"
@@ -62,9 +62,9 @@ lsblk
 sudo cryptsetup luksFormat --verify-passphrase /dev/sdb
 sudo cryptsetup open /dev/sdb perfil
 sudo mkfs.ext4 /dev/mapper/perfil
-sudo mkdir -p /home/kali/perfil
-sudo mount /dev/mapper/perfil /home/kali/perfil
-sudo chown kali:kali /home/kali/perfil
+sudo mkdir -p "$HOME/perfil"
+sudo mount /dev/mapper/perfil "$HOME/perfil"
+sudo chown kali:kali "$HOME/perfil"
 ```
 
 `luksFormat` pide confirmación con `YES` en mayúsculas; `--verify-passphrase` hace escribir la frase dos veces, porque un error en una sola pasada no se descubre hasta el primer `open`. Comprobar el dispositivo con `lsblk` antes: el cifrado destruye lo que haya en `/dev/sdb`.
@@ -73,7 +73,7 @@ La apertura y el montaje se repiten después de cada arranque:
 
 ```bash
 sudo cryptsetup open /dev/sdb perfil
-sudo mount /dev/mapper/perfil /home/kali/perfil
+sudo mount /dev/mapper/perfil "$HOME/perfil"
 ```
 
 No se automatiza con `/etc/crypttab` y un fichero de clave: ese fichero viviría en el disco sin cifrar y anularía la defensa que se quiere medir.
@@ -93,21 +93,21 @@ Con la VM apagada, para que la instantánea no arrastre la memoria:
 
 ```bash
 VBoxManage snapshot "Kali pruebas" take "base" \
-  --description "Imagen oficial; login cambiado; sdb LUKS montado en /home/kali/perfil"
+  --description 'Imagen oficial; login cambiado; sdb LUKS montado en $HOME/perfil'
 ```
 
 Un `snapshot` (instantánea) guarda el estado del disco en ese momento; no es una copia de seguridad fuera del equipo y no cubre la pérdida del equipo.
 
 ## 6. Perfil sobre el volumen cifrado — Pendiente
 
-Sin este paso, el navegador sigue escribiendo en `~/.mozilla`, que está en el disco sin cifrar, y el cifrado no protege lo que se quiere medir.
+Sin este paso, el navegador sigue escribiendo en `$HOME/.mozilla`, que está en el disco sin cifrar, y el cifrado no protege lo que se quiere medir.
 
 ```bash
-firefox --CreateProfile "perfil /home/kali/perfil/firefox"
+firefox --CreateProfile "perfil $HOME/perfil/firefox"
 firefox -P perfil
 ```
 
-La comprobación es que `~/.mozilla` no crece al navegar y que el perfil aparece bajo `/home/kali/perfil`.
+La comprobación es que `$HOME/.mozilla` no crece al navegar y que el perfil aparece bajo `$HOME/perfil`.
 
 ## Verificación
 
@@ -115,11 +115,11 @@ La comprobación es que `~/.mozilla` no crece al navegar y que el perfil aparece
 |---|---|---|
 | `sha256sum -c` de la imagen | `OK` | Observado |
 | `VBoxManage list vms` | la VM nueva registrada, sin tocar las demás | Observado |
-| `lsblk -f` dentro de la VM | `sdb` con `crypto_LUKS`; `perfil` en `ext4` montado en `/home/kali/perfil` | Observado |
+| `lsblk -f` dentro de la VM | `sdb` con `crypto_LUKS`; `perfil` en `ext4` montado en `$HOME/perfil` | Observado |
 | `ps -ef \| grep keyring` | `gnome-keyring-daemon` con `secrets` | Observado; **Parcial** sin `secret-tool` |
 | `VBoxManage snapshot "Kali pruebas" list` | `base` presente | Observado |
 | Tras `sudo cryptsetup close perfil`, leer el montaje | el punto de montaje queda vacío y los datos no son legibles | Pendiente |
-| Tras reiniciar | hay que abrir y montar a mano; `/home/kali/perfil` vacío antes de hacerlo | Pendiente |
+| Tras reiniciar | hay que abrir y montar a mano; `$HOME/perfil` vacío antes de hacerlo | Pendiente |
 
 ## Límites y lo no ejecutado
 
@@ -133,7 +133,7 @@ La comprobación es que `~/.mozilla` no crece al navegar y que el perfil aparece
 
 ```bash
 VBoxManage unregistervm "Kali pruebas" --delete
-rm -rf ~/Descargas/kali
+rm -rf "$HOME/Descargas/kali"
 ```
 
 Elimina la VM y sus discos. Las claves del gestor de contraseñas se borran a mano.

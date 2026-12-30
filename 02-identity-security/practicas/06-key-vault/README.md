@@ -1,6 +1,6 @@
 # 06 | Gestión y protección de secretos en Azure Key Vault
 
-> **Estado:** **Validado** en laboratorio (evidencia documental).
+> **Estado:** Validado (2026-09-11) en laboratorio (evidencia documental).
 >
 > **Referencias:** MCSB DP-1, DP-2, BR-1 · NIST SP 800-53 SC-28.
 

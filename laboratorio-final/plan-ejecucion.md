@@ -1,6 +1,6 @@
 # Plan de ejecución
 
-> **Estado:** Parcial (2026-12-23). Fase 0 cerrada el 2026-10-22. Fase 1 ejecutada en la capa gratuita el 2026-11-26 y retirada al eliminar el grupo de recursos el 2026-11-28; la capa de pago sigue en Diseño. Evidencias de ejecución y documentales, con fecha y resultado, en el [índice](evidencias/README.md).
+> **Estado:** Parcial (2026-12-28). Fase 0 cerrada el 2026-10-22. Fase 1 ejecutada en la capa gratuita el 2026-11-26 y retirada al eliminar el grupo de recursos el 2026-11-28; la capa de pago sigue en Diseño. Evidencias de ejecución y documentales, con fecha y resultado, en el [índice](evidencias/README.md).
 
 ## Principios
 

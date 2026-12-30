@@ -28,7 +28,7 @@ En [`comandos.md`](comandos.md), con la salida redactada: sumas de la imagen, re
 | Verificar la imagen descargada | `sha256sum -c` termina en `OK` | `OK` para el archivo de VirtualBox 2026.3 | PASS |
 | Registrar sin tocar las VM existentes | la lista crece en una y las demás siguen | una VM nueva; las dos anteriores intactas | PASS |
 | Cifrar el segundo disco | `sdb` con tipo `crypto_LUKS` | `sdb crypto_LUKS` con `perfil` en `ext4` | PASS |
-| Montar el volumen | `ext4` montado en `/home/kali/perfil` | montado, 9,2 GB disponibles | PASS |
+| Montar el volumen | `ext4` montado en `$HOME/perfil` | montado, 9,2 GB disponibles | PASS |
 | Navegador instalado | binario de Firefox presente | `/usr/bin/firefox` y `/usr/bin/firefox-esr` | PASS |
 | Llavero operativo | demonio con componente `secrets` | `gnome-keyring-daemon` con `pkcs11,secrets` | Parcial |
 | Snapshot base | `base` en la lista, VM apagada | `base` presente, VM apagada | PASS |
@@ -57,5 +57,5 @@ El llavero se declara **Parcial** porque la comprobación con `ps` demuestra que
 
 ```bash
 VBoxManage unregistervm "Kali pruebas" --delete
-rm -rf ~/Descargas/kali
+rm -rf "$HOME/Descargas/kali"
 ```

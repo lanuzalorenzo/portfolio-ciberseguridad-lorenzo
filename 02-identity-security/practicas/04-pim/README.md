@@ -1,6 +1,6 @@
 # 04 | Privileged Identity Management (PIM)
 
-> **Estado:** **Parcial**. La asignación elegible y las políticas de activación se comprobaron; la elevación efectiva no se completó porque exige licencia Microsoft Entra ID P2. Evidencia documental.
+> **Estado:** Parcial (2026-09-07). La asignación elegible y las políticas de activación se comprobaron; la elevación efectiva no se completó porque exige licencia Microsoft Entra ID P2. Evidencia documental.
 >
 > **Referencias:** MCSB PA-1, PA-2, PA-3, LT-1.
 

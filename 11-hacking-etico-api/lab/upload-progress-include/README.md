@@ -4,7 +4,7 @@ Una aplicación web guarda en disco una ficha por visitante. Si esa ficha puede 
 
 Este laboratorio monta ese escenario en local, con dos contenedores, sin salida a Internet, y deja registrado qué se ejecutó y qué se observó. No reproduce PHP2Shell: ese es un fallo del motor de PHP y aquí el fallo está en el código de la aplicación. La sección [Caso real](#caso-real-php2shell) explica la diferencia.
 
-> **Estado:** Validado en local.
+> **Estado:** Validado (2026-11-02) en local.
 >
 > **Evidencia:** [2026-11-02-11-upload-progress-include](../../../laboratorio-final/evidencias/2026-11-02-11-upload-progress-include/README.md).
 

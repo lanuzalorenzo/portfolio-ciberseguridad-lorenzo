@@ -1,6 +1,6 @@
 # Comandos ejecutados — 2026-11-05
 
-Todos los comandos se ejecutaron en el equipo local, en la sesión del 2026-11-05, desde el clon de `lab-api-local-azure` en `~/lab-api-local-azure` y con la imagen reconstruida en esa misma sesión.
+Todos los comandos se ejecutaron en el equipo local, en la sesión del 2026-11-05, desde el clon de `lab-api-local-azure` en `$HOME/lab-api-local-azure` y con la imagen reconstruida en esa misma sesión.
 
 ## 1. Estado del repositorio y construcción
 

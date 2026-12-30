@@ -42,10 +42,10 @@ VBoxManage storageattach "$VM" --storagectl IDE --port 0 --device 0 \
 VBoxManage startvm "$VM" --type headless
 
 # Copia del binario de Ollama, del modelo y de las imágenes a la VM
-scp -P 2222 -i "$VM_DIR/id_ed25519" "$OLLAMA_BIN" lab@127.0.0.1:~/ollama/bin/ollama
+scp -P 2222 -i "$VM_DIR/id_ed25519" "$OLLAMA_BIN" lab@127.0.0.1:ollama/bin/ollama
 tar -C "$OLLAMA_MODELS_DIR" -cf - . | \
   ssh -p 2222 -i "$VM_DIR/id_ed25519" lab@127.0.0.1 \
-    "mkdir -p ~/.ollama/models && tar -C ~/.ollama/models -xf -"
+    'mkdir -p "$HOME/.ollama/models" && tar -C "$HOME/.ollama/models" -xf -'
 docker save ghcr.io/usestrix/strix-sandbox:1.4.2 | \
   ssh -p 2222 -i "$VM_DIR/id_ed25519" lab@127.0.0.1 "docker load"
 docker save p06a-api:f0c7990 | \

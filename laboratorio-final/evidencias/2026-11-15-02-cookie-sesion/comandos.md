@@ -9,7 +9,7 @@ $ python3 extraer_cookie.py --sin-cookie
 /privado sin cookie: 302 /login
 
 $ python3 extraer_cookie.py --url http://127.0.0.1:8011 --logout
-perfil: ~/.config/BraveSoftware/Brave-Browser/Default/Cookies
+perfil: $HOME/.config/BraveSoftware/Brave-Browser/Default/Cookies
 llavero: sí
 host 127.0.0.1
 cifrada: v10/v11

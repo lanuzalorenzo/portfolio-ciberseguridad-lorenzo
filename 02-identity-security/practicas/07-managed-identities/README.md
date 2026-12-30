@@ -1,6 +1,6 @@
 # 07 | Identidades administradas en Azure
 
-> **Estado:** **Validado** en laboratorio (evidencia documental).
+> **Estado:** Validado (2026-09-11) en laboratorio (evidencia documental).
 >
 > **Referencias:** MCSB IA-1, PA-1 · OWASP A10:2021.
 

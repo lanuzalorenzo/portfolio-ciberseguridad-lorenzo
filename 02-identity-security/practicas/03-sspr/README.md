@@ -1,6 +1,6 @@
 # 03 | Autoservicio de restablecimiento de contraseña (SSPR)
 
-> **Estado:** **Validado** en laboratorio (evidencia documental). Tenant de prueba, sin datos reales.
+> **Estado:** Validado (evidencia documental, 2026-09-08; ejecución sin fecha registrada) en laboratorio. Tenant de prueba, sin datos reales.
 >
 > **Referencias:** MCSB IA-1 · NIST SP 800-63B · CIS Microsoft 365.
 

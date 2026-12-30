@@ -47,9 +47,9 @@ Dentro del invitado:
 sudo cryptsetup luksFormat --batch-mode /dev/sdb
 sudo cryptsetup open /dev/sdb perfil
 sudo mkfs.ext4 /dev/mapper/perfil
-sudo mkdir -p /home/kali/perfil
-sudo mount /dev/mapper/perfil /home/kali/perfil
-sudo chown kali:kali /home/kali/perfil
+sudo mkdir -p "$HOME/perfil"
+sudo mount /dev/mapper/perfil "$HOME/perfil"
+sudo chown kali:kali "$HOME/perfil"
 lsblk -f
 ```
 
@@ -61,7 +61,7 @@ sda
 └─sda1 ext4   1.0   root  <uuid>  58,2G  21% /
 sdb    crypto 2           <uuid>
 └─perfil
-       ext4   1.0          <uuid>   9,2G   0% /home/kali/perfil
+       ext4   1.0          <uuid>   9,2G   0% $HOME/perfil
 sr0
 ```
 
@@ -84,7 +84,7 @@ kali  914  888  0 08:18 ?  00:00:00 /usr/bin/gnome-keyring-daemon --foreground -
 
 ```bash
 VBoxManage snapshot "Kali pruebas" take "base" \
-  --description "Imagen oficial; login cambiado; sdb LUKS montado en /home/kali/perfil"
+  --description 'Imagen oficial; login cambiado; sdb LUKS montado en $HOME/perfil'
 VBoxManage snapshot "Kali pruebas" list
 ```
 
@@ -92,5 +92,5 @@ VBoxManage snapshot "Kali pruebas" list
 
 ```text
    Name: base (UUID: <uuid>) *
-   Description: Imagen oficial; login cambiado; sdb LUKS montado en /home/kali/perfil
+   Description: Imagen oficial; login cambiado; sdb LUKS montado en $HOME/perfil
 ```

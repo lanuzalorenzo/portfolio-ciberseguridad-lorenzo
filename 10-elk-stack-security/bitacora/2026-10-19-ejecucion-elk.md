@@ -17,7 +17,7 @@ Ejecutar de principio a fin el laboratorio ELK local: levantar la pila, ingerir 
 
 - Instalación de Docker nativo de Ubuntu (`docker.io` y `docker-compose-v2`) y preparación del usuario para ejecutar Docker.
 - Ejecución de `preflight.sh`, `down.sh --yes`, `up.sh` y `verify.sh`.
-- Verificación de 15 eventos, 10 fallos, 5 éxitos, 4 errores web y 10 fallos desde `203.0.113.45`.
+- Verificación de 15 eventos: 10 fallos y 5 éxitos; entre ellos, 4 errores web y 1 actividad `sudo`. La consulta por IP devuelve 10 fallos desde `203.0.113.45`.
 - Creación de la vista de datos `Lab Security` con el patrón `lab-security-*` y el campo temporal `@timestamp`.
 - Validación de 6 consultas KQL: fallos totales, fallos SSH, fallos por IP, errores web ≥400, actividad `sudo` y accesos a `/admin`.
 - Creación de cinco paneles: métrica de fallos, barras por servicio, línea temporal, tabla de IPs y búsqueda guardada de errores web.

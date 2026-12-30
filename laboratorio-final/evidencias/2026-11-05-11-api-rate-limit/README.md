@@ -27,7 +27,7 @@
 El detalle está en [comandos.md](comandos.md). Resumen:
 
 ```bash
-git -C ~/lab-api-local-azure rev-parse --short HEAD
+git -C "$HOME/lab-api-local-azure" rev-parse --short HEAD
 docker compose build && docker compose up -d
 sleep 65
 for i in $(seq 1 130); do

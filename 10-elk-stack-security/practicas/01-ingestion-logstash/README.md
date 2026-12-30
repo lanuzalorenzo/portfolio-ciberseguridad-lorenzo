@@ -7,7 +7,7 @@ Quince líneas de log no son una detección, pero sí permiten comprobar si una 
 | Qué se hizo | Resultado observado |
 |---|---|
 | Levantar Elasticsearch, Logstash y Kibana con Docker Compose | Tres contenedores `healthy`; puertos solo en `127.0.0.1` |
-| Ingerir 15 eventos sintéticos | 15 documentos: 10 fallos, 5 accesos correctos, 4 errores web y 1 `sudo` |
+| Ingerir 15 eventos sintéticos | 15 documentos: 10 fallos y 5 accesos correctos; entre ellos, 4 errores web y 1 `sudo` |
 | Normalizar campos | `host.name`, `service.name`, `source.ip`, `event.outcome` y `http.response.status_code` presentes |
 | Correlacionar por IP | 10 fallos desde `203.0.113.45` |
 | Limpiar | Contenedores, red y volumen eliminados; puertos libres |
