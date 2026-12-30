@@ -1,6 +1,6 @@
 # 05 | Control de acceso basado en roles (RBAC)
 
-> **Estado:** **Validado** en laboratorio (evidencia documental).
+> **Estado:** Validado (2026-09-11) en laboratorio (evidencia documental).
 >
 > **Referencias:** MCSB PA-1, PA-7 · NIST SP 800-53 AC-6.
 

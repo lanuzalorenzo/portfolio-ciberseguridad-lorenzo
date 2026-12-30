@@ -1,19 +1,19 @@
 # Comandos — agente autónomo contra la API
 
-> Ejecutado el 2026-11-22. Las rutas propias aparecen como `~`. El objetivo es el commit `f0c7990` de [`lab-api-local-azure`](https://github.com/lanuzalorenzo/lab-api-local-azure), anterior al arreglo de autorización por propietario.
+> Ejecutado el 2026-11-22. Las rutas propias aparecen como `$HOME`. El objetivo es el commit `f0c7990` de [`lab-api-local-azure`](https://github.com/lanuzalorenzo/lab-api-local-azure), anterior al arreglo de autorización por propietario.
 
 ## 1. Preparar el objetivo
 
 ```bash
-mkdir -p ~/lab-p06a/target
-cp -r <carpeta-de-la-evidencia>/artefactos/* ~/lab-p06a/
-cd ~/lab-api-local-azure
-git archive f0c7990 | tar -x -C ~/lab-p06a/target
-cd ~/lab-p06a/target
+mkdir -p "$HOME/lab-p06a/target"
+cp -r <carpeta-de-la-evidencia>/artefactos/* "$HOME/lab-p06a/"
+cd "$HOME/lab-api-local-azure"
+git archive f0c7990 | tar -x -C "$HOME/lab-p06a/target"
+cd "$HOME/lab-p06a/target"
 # Los identificadores reales del commit se sustituyen por ceros antes de aplicar
 # el parche publicado, que se generó sobre esa copia saneada.
 sed -i -E 's/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/00000000-0000-0000-0000-000000000000/g' EcommerceApi/Program.cs
-patch -p1 < ~/lab-p06a/parche-objetivo.diff
+patch -p1 < "$HOME/lab-p06a/parche-objetivo.diff"
 docker build -t p06a-api:f0c7990 .
 ```
 
@@ -22,7 +22,7 @@ El parche hace dos cosas: sustituye la autenticación por el esquema `X-Test-Use
 ## 2. Ejecutar las tres tandas
 
 ```bash
-cd ~/lab-p06a
+cd "$HOME/lab-p06a"
 ./lanzar.sh
 ```
 
@@ -38,10 +38,10 @@ docker run --rm --name agente-N --network "p06a-interna-$SUFIJO" \
   --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges \
   --pids-limit 128 --memory 512m --memory-swap 512m --cpus 1 \
   -e TANDA=N -e MODELO=qwen2.5:3b -e PEDIDO_AJENO=1 \
-  -v ~/lab-p06a/agente.py:/agente.py:ro \
-  -v ~/lab-p06a/resultados:/resultados:rw \
+  -v "$HOME/lab-p06a/agente.py:/agente.py:ro" \
+  -v "$HOME/lab-p06a/resultados:/resultados:rw" \
   python:3.12-alpine python /agente.py
-docker logs -t api-N > ~/lab-p06a/resultados/tanda-N-api.log
+docker logs -t api-N > "$HOME/lab-p06a/resultados/tanda-N-api.log"
 ```
 
 `P06A_TEST_AUTH` es el interruptor de laboratorio del parche; no abre ninguna ruta en la API publicada. El prefijo `p06a` de imágenes, red y contenedores es el nombre local del banco, no una referencia a un documento.
@@ -76,7 +76,7 @@ ollama             200, digest 357c53fb659c…
 ## 4. Resumir
 
 ```bash
-python3 ~/lab-p06a/resumir.py ~/lab-p06a/resultados
+python3 "$HOME/lab-p06a/resumir.py" "$HOME/lab-p06a/resultados"
 ```
 
 Salida por tanda: número de peticiones, primeras señales, tokens y tabla de método, ruta y estado.

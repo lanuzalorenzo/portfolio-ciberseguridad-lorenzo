@@ -1,6 +1,6 @@
 # 12 | Forense cloud y respuesta a incidentes
 
-> **Estado:** **Parcial**. Playbook, runbook y KQL documentados; **tabletop ejecutado el 2026-10-22** con [acta](../laboratorio-final/evidencias/2026-10-22-12-tabletop/README.md) y **recolección local con datos sintéticos, SHA-256 y cadena de custodia ejecutada el 2026-12-28** con [evidencia](practicas/01-recoleccion-logs-azure/evidencias/2026-12-28-recoleccion-local/README.md). Pendiente: exportación real en Azure, variante de laboratorio con roles y ejecución de las consultas en un workspace de Sentinel con datos.
+> **Estado:** Parcial (2026-12-28). Playbook, runbook y KQL documentados; **tabletop ejecutado el 2026-10-22** con [acta](../laboratorio-final/evidencias/2026-10-22-12-tabletop/README.md) y **recolección local con datos sintéticos, SHA-256 y cadena de custodia ejecutada el 2026-12-28** con [evidencia](practicas/01-recoleccion-logs-azure/evidencias/2026-12-28-recoleccion-local/README.md). Pendiente: exportación real en Azure, variante de laboratorio con roles y ejecución de las consultas en un workspace de Sentinel con datos.
 
 Este módulo cubre la investigación de incidentes en Azure desde la recolección de evidencia hasta la respuesta. Se apoya en la telemetría que ya define la arquitectura de referencia: Activity Log, Entra ID, Defender, App Service, Key Vault y flujos de red.
 

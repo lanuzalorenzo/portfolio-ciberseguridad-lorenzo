@@ -1,6 +1,6 @@
 # 02 | Autenticación Passwordless en Microsoft Entra ID
 
-> **Estado:** **Validado** en laboratorio (evidencia documental, 2026-09-08; ejecución sin fecha registrada). Tenant de prueba, sin datos reales.
+> **Estado:** Validado (evidencia documental, 2026-09-08; ejecución sin fecha registrada) en laboratorio. Tenant de prueba, sin datos reales.
 >
 > **Evidencia:** [informe técnico](informe.md) · [bitácora del módulo](../../bitacora/2026-09-08-identity-security.md).
 >

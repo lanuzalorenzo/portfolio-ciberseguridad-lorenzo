@@ -6,7 +6,7 @@
 >
 > **Runbooks:** [01 — Ingestión y normalización](../../../10-elk-stack-security/practicas/01-ingestion-logstash/runbook.md) · [02 — Visualización y detección](../../../10-elk-stack-security/practicas/02-kibana-deteccion/runbook.md)
 
-> Se levantaron tres programas en un portátil, se les dieron 15 eventos falsos y se comprobó que se veían, se buscaban y se dibujaban en un panel. Al terminar se apagó y se borró todo.
+> Se levantaron tres programas en un portátil, se les dieron 15 eventos falsos —10 fallos de autenticación y 5 accesos correctos; entre ellos, 4 errores web y 1 actividad `sudo`— y se comprobó que se veían, se buscaban y se dibujaban en un panel. Al terminar se apagó y se borró todo.
 
 ## 1. Contexto
 

@@ -5,7 +5,7 @@ Centralizar logs sirve de poco si no se puede responder con ellos a una pregunta
 ## Qué se ejecutó
 
 - Elasticsearch, Logstash y Kibana 8.19.23 en local, con los puertos ligados solo a `127.0.0.1`.
-- Quince eventos: diez fallos de autenticación, cinco accesos correctos, cuatro errores web y una actividad con `sudo`.
+- Quince eventos: diez fallos de autenticación y cinco accesos correctos; cuatro de los eventos son errores web y uno es una actividad con `sudo`.
 - Normalización a campos tipo ECS y seis consultas en Kibana sobre la vista `Lab Security`.
 - Un dashboard de cinco paneles y la exportación de siete objetos en NDJSON.
 - Limpieza completa: contenedores, red y volumen eliminados.

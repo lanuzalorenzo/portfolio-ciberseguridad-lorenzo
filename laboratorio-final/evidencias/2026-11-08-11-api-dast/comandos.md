@@ -27,7 +27,7 @@ Healthy
 La etiqueta `stable` resolvió al digest `sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af` (ZAP 2.17.0).
 
 ```bash
-mkdir -p ~/zap-dast && cd ~/zap-dast
+mkdir -p "$HOME/zap-dast" && cd "$HOME/zap-dast"
 docker run --rm --network host -v "$PWD:/zap/wrk:rw" \
   ghcr.io/zaproxy/zaproxy:stable \
   zap-baseline.py -t http://localhost:8080/health \

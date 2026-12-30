@@ -1,6 +1,6 @@
 # 01 | MFA en Microsoft Entra ID
 
-> **Estado:** **Validado** en laboratorio (evidencia documental). Tenant de prueba, sin datos reales.
+> **Estado:** Validado (2026-09-04) en laboratorio (evidencia documental). Tenant de prueba, sin datos reales.
 >
 > **Referencias:** MCSB IA-2, IA-3 · CIS 1.1 · RFC 6238.
 

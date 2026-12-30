@@ -108,7 +108,7 @@ Los datos de consola se conservan en [`artefactos/carga-console.txt`](artefactos
 uname -srm
 docker --version
 docker run --rm grafana/k6 version
-git -C ~/lab-api-local-azure rev-parse --short HEAD
+git -C "$HOME/lab-api-local-azure" rev-parse --short HEAD
 docker compose images
 ```
 
@@ -117,7 +117,7 @@ La salida está en [`artefactos/entorno.txt`](artefactos/entorno.txt).
 ## 8. Limpieza
 
 ```bash
-cd ~/lab-api-local-azure
+cd "$HOME/lab-api-local-azure"
 docker compose down
 ```
 

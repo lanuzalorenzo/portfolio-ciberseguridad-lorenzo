@@ -12,7 +12,7 @@ Prerrequisitos, comandos y límites para repetir el escaneo pasivo de la superfi
 ## Variables y nombres
 
 - API: `http://localhost:8080`.
-- Directorio de trabajo: `~/zap-dast`.
+- Directorio de trabajo: `$HOME/zap-dast`.
 - Imagen de ZAP fijada por digest: `ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af` (2.17.0).
 
 ## Comandos
@@ -23,7 +23,7 @@ docker compose up -d
 sleep 3
 curl -i http://localhost:8080/health
 
-mkdir -p ~/zap-dast && cd ~/zap-dast
+mkdir -p "$HOME/zap-dast" && cd "$HOME/zap-dast"
 docker run --rm --network host -v "$PWD:/zap/wrk:rw" \
   ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af \
   zap-baseline.py -t http://localhost:8080/health \
