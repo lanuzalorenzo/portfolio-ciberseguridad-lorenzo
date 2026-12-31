@@ -27,7 +27,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Validate commit subjects
-        uses: lanuzalorenzo/core/actions/commit-format@v1.12
+        uses: lanuzalorenzo/core/actions/commit-format@v1.13
         with:
           event-name: ${{ github.event_name == 'workflow_dispatch' && 'pull_request' || github.event_name }}
           pr-title: ${{ github.event_name == 'workflow_dispatch' && inputs.pr-title || github.event.pull_request.title }}
